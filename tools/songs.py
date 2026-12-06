@@ -1,0 +1,85 @@
+"""오르골 캐럴 악보. 펌웨어(fw/src/songs.h)와 미리보기가 같은 음표를 쓴다.
+
+모두 저작권이 끝난 전통 곡이다. 가락은 "음:박", 화음은 "이름:박"으로 쓰고, 반주는 화음에서 만든다.
+python tools/songs.py 폴더   ->  곡마다 wav를 만들어 들어 본다
+"""
+import math, re, sys
+
+TUNES = [
+    dict(name="징글벨", bpm=196, up=0, bar=4, style="walk", melody="""E5:1 E5:1 E5:2 E5:1 E5:1 E5:2 E5:1 G5:1 C5:1.5 D5:.5 E5:4 F5:1 F5:1 F5:1.5 F5:.5 F5:1 E5:1 E5:1 E5:.5 E5:.5 E5:1 D5:1 D5:1 E5:1 D5:2 G5:2
+        E5:1 E5:1 E5:2 E5:1 E5:1 E5:2 E5:1 G5:1 C5:1.5 D5:.5 E5:4 F5:1 F5:1 F5:1.5 F5:.5 F5:1 E5:1 E5:1 E5:.5 E5:.5 G5:1 G5:1 F5:1 D5:1 C5:4""",
+         chords="C:16 F:4 C:4 D7:4 G7:4 C:16 F:4 C:4 G7:4 C:4"),
+    dict(name="소나무야", bpm=104, up=0, bar=3, style="waltz", pickup=1, melody="""C5:1 F5:.75 F5:.25 F5:1 G5:1 A5:.75 A5:.25 A5:1.5 A5:.5 G5:.5 A5:.5 Bb5:1 E5:1 G5:1 F5:1 R:.5 C6:.5
+        C6:.5 A5:.5 D6:1.5 C6:.5 C6:.5 Bb5:.5 Bb5:1.5 Bb5:.5 Bb5:.5 G5:.5 C6:1.5 Bb5:.5 Bb5:.5 A5:.5 A5:1 C5:1
+        F5:.75 F5:.25 F5:1 G5:1 A5:.75 A5:.25 A5:1.5 A5:.5 G5:.5 A5:.5 Bb5:1 E5:1 G5:1 F5:2""",
+         chords="F:6 C7:3 F:3 Dm:3 Gm:3 C7:3 F:3 F:6 C7:3 F:3"),
+    dict(name="고요한 밤 거룩한 밤", bpm=100, up=0, bar=3, style="arp", melody="""G5:1.5 A5:.5 G5:1 E5:3 G5:1.5 A5:.5 G5:1 E5:3 D6:2 D6:1 B5:3 C6:2 C6:1 G5:3 A5:2 A5:1 C6:1.5 B5:.5 A5:1 G5:1.5 A5:.5 G5:1 E5:3
+        A5:2 A5:1 C6:1.5 B5:.5 A5:1 G5:1.5 A5:.5 G5:1 E5:3 D6:2 D6:1 F6:1.5 D6:.5 B5:1 C6:3 E6:3 C6:1.5 G5:.5 E5:1 G5:1.5 F5:.5 D5:1 C5:6""",
+         chords="C:12 G7:6 C:6 F:6 C:6 F:6 C:6 G7:6 C:6 C:3 G7:3 C:6"),
+    dict(name="위 위시 유 어 메리 크리스마스", bpm=176, up=7, bar=3, style="waltz", pickup=1, melody="""G4:1 C5:1 C5:.5 D5:.5 C5:.5 B4:.5 A4:1 A4:1 A4:1 D5:1 D5:.5 E5:.5 D5:.5 C5:.5 B4:1 G4:1 G4:1 E5:1 E5:.5 F5:.5 E5:.5 D5:.5 C5:1 A4:1 G4:.5 G4:.5 A4:1 D5:1 B4:1 C5:2
+        G4:1 C5:1 C5:1 C5:1 B4:2 B4:1 C5:1 B4:1 A4:1 G4:2 D5:1 E5:1 D5:1 C5:1 G5:1 G4:1 G4:.5 G4:.5 A4:1 D5:1 B4:1 C5:2
+        G4:1 C5:1 C5:.5 D5:.5 C5:.5 B4:.5 A4:1 A4:1 A4:1 D5:1 D5:.5 E5:.5 D5:.5 C5:.5 B4:1 G4:1 G4:1 E5:1 E5:.5 F5:.5 E5:.5 D5:.5 C5:1 A4:1 G4:.5 G4:.5 A4:1 D5:1 B4:1 C5:2""",
+         chords="C:3 F:3 D7:3 G7:3 E7:3 Am:3 G7:3 C:3 C:3 G7:3 D7:3 G7:3 C:3 C:3 G7:3 C:3 C:3 F:3 D7:3 G7:3 E7:3 Am:3 G7:3 C:3"),
+    dict(name="데크 더 홀", bpm=184, up=2, bar=4, style="walk", melody="""G5:1.5 F5:.5 E5:1 D5:1 C5:1 D5:1 E5:1 C5:1 D5:.5 E5:.5 F5:.5 D5:.5 E5:1.5 D5:.5 C5:1 B4:1 C5:2 G5:1.5 F5:.5 E5:1 D5:1 C5:1 D5:1 E5:1 C5:1 D5:.5 E5:.5 F5:.5 D5:.5 E5:1.5 D5:.5 C5:1 B4:1 C5:2
+        D5:1.5 E5:.5 F5:1 D5:1 E5:1.5 F5:.5 G5:1 D5:1 E5:.5 F#5:.5 G5:1 A5:.5 B5:.5 C6:1 B5:1 A5:1 G5:2 G5:1.5 F5:.5 E5:1 D5:1 C5:1 D5:1 E5:1 C5:1 A5:.5 A5:.5 A5:.5 A5:.5 G5:1.5 F5:.5 E5:1 D5:1 C5:2""",
+         chords="C:8 G7:2 C:2 C:1 G7:1 C:2 C:8 G7:2 C:2 C:1 G7:1 C:2 G7:4 C:2 G:2 C:2 D7:2 G:1 D7:1 G:2 C:8 F:2 C:2 C:1 G7:1 C:2"),
+]
+STEP = dict(C=0, D=2, E=4, F=5, G=7, A=9, B=11)
+KIND = {"": (0, 4, 7), "m": (0, 3, 7), "7": (0, 4, 10)}
+
+
+def midi(n): m = re.fullmatch(r"([A-G])([#b]?)(\d)", n); return 12 * (int(m[3]) + 1) + STEP[m[1]] + {"#": 1, "b": -1, "": 0}[m[2]]
+def chord(n): m = re.fullmatch(r"([A-G])([#b]?)(m|7|)", n); r = STEP[m[1]] + {"#": 1, "b": -1, "": 0}[m[2]]; return r, KIND[m[3]]
+
+
+def notes(s):
+    """[(초, 음, 세기, 가락인지)] 시간순, 곡 길이(초)."""
+    beat = 60 / s["bpm"]; out = []; t = 0
+    for tok in s["melody"].split():
+        n, d = tok.split(":"); d = float(d)
+        if n != "R": strong = (t - s.get("pickup", 0)) % s["bar"] < .01; out.append((t * beat, midi(n) + s["up"], 112 if strong else 98, 1))
+        t += d
+    end = t; b = s.get("pickup", 0); fold = lambda p, lo: lo + (p - lo) % 12
+    for tok in s["chords"].split():
+        n, d = tok.split(":"); d = float(d); r, k = chord(n); r += s["up"]; lo = 55; root = fold(r, lo); up = sorted(fold(r + i, 60) for i in k[1:]); q = 0
+        while q < d - 1e-6:                                           # 반주: 왼손 흉내
+            pos = (b + q - s.get("pickup", 0)) % s["bar"]
+            if s["style"] == "arp":
+                out += [((b + q + i * .5) * beat, p, 44, 0) for i, p in enumerate((root, up[0], up[1]))]
+                q += 1.5; continue
+            if pos < .01: out.append(((b + q) * beat, root, 60, 0))
+            elif s["style"] == "walk" and abs(pos - 2) < .01: out.append(((b + q) * beat, fold(r + 7, lo), 54, 0))
+            else: out += [((b + q) * beat, p, 38, 0) for p in up]
+            q += 1
+        b += d
+    assert abs(b - end) < 1e-6 or abs(b - end - s.get("pickup", 0)) < 1.01, (s["name"], "가락과 화음의 길이가 다름", end, b)
+    assert abs((end - s.get("pickup", 0)) % s["bar"]) < 1e-6 or s.get("pickup"), (s["name"], end)
+    out = sorted(q for q in out if q[0] < end * beat - .01); return [(round(a, 3), p, v, m) for a, p, v, m in out], round(end * beat + 2.2, 3)
+
+
+def lightup():
+    """점등식: 불이 올라가는 동안 한 음씩 올라가다 별에서 화음."""
+    up = (60, 64, 67, 69, 72, 76, 79, 81, 84, 88); n = [(round(.35 + .46 * i, 3), p, 70 + 4 * i, 1) for i, p in enumerate(up)]; return n + [(5.1, p, v, 1) for p, v in ((72, 80), (79, 90), (84, 100), (88, 112))] + [(5.45, 91, 80, 1), (5.75, 96, 90, 1)], 9.0
+
+
+SONGS = [(s["name"], *notes(s)) for s in TUNES]; LIGHT = ("점등식", *lightup())
+
+
+def render(ev, length, fs=32000):
+    """fw/src/music.hpp와 같은 소리(wav로 들어 보기용)."""
+    import numpy as np
+    x = np.zeros(int(length * fs) + fs)
+    for t, p, v, _ in ev:
+        f = 440 * 2 ** ((p - 69) / 12); i = int(t * fs); n = min(len(x) - i, int(3 * fs)); q = np.arange(n) / fs; T = .85 * (523 / f) ** .5
+        for r, a, d in ((1, 1, 1), (2, .16, .55), (3.93, .20, .22), (6.27, .12, .07)):
+            if f * r < fs * .45: x[i:i + n] += (v / 127) ** 1.5 * a * np.exp(-q / (T * d)) * np.sin(2 * np.pi * f * r * q)
+    return x
+
+
+if __name__ == "__main__":
+    for n, ev, L in SONGS + [LIGHT]: print(f"{n:12s} {L:5.1f}초, 음표 {len(ev)}개 (가락 {sum(m for *_, m in ev)}), 음 높이 {min(p for _, p, _, _ in ev)}~{max(p for _, p, _, _ in ev)}")
+    if len(sys.argv) > 1:
+        import numpy as np, pathlib, wave
+        for i, (n, ev, L) in enumerate(SONGS + [LIGHT]):
+            x = render(ev, L); x = np.tanh(x * .45) * .9
+            with wave.open(str(pathlib.Path(sys.argv[1]) / f"song{i + 1}.wav"), "wb") as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(32000); w.writeframes((x * 32000).astype("<i2").tobytes())

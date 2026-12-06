@@ -1,0 +1,476 @@
+{
+ "Tree": {
+  "kind": "Standard",
+  "types": 4,
+  "paid": 4,
+  "joints": 12720,
+  "parts": [
+   {
+    "c": "C41413181",
+    "name": "XL-0807",
+    "mpn": "XL-0807RGBC-2812B-S",
+    "n": 1680,
+    "price": 0.0227,
+    "sum": 38.14,
+    "stock": 138541,
+    "free": false
+   },
+   {
+    "c": "C51933368",
+    "name": "GL5050",
+    "mpn": "GL5050RGB01H-W",
+    "n": 420,
+    "price": 0.0315,
+    "sum": 13.23,
+    "stock": 18518,
+    "free": false
+   },
+   {
+    "c": "C1525",
+    "name": "100nF",
+    "mpn": "CL05B104KO5NNNC",
+    "n": 2100,
+    "price": 0.0016,
+    "sum": 3.36,
+    "stock": 35551918,
+    "free": false
+   },
+   {
+    "c": "C20610213",
+    "name": "PIN HEADER",
+    "mpn": "KH-2.54PH-1X4P-L13.5-WT",
+    "n": 30,
+    "price": 0.0559,
+    "sum": 1.68,
+    "stock": 1824,
+    "free": false
+   }
+  ],
+  "pcb": 23.95,
+  "setup": 51.5,
+  "stencil": 16.54,
+  "parts_sum": 56.74,
+  "feeder": 6.2,
+  "smt": 21.81,
+  "confirm": 0.45,
+  "more": 0.55,
+  "total": 177.74,
+  "bake": 7.94
+ },
+ "Base": {
+  "kind": "Economic",
+  "types": 33,
+  "paid": 10,
+  "joints": 1555,
+  "parts": [
+   {
+    "c": "C2934560",
+    "name": "ESP32-C3-WROOM-02-N4",
+    "mpn": "ESP32-C3-WROOM-02-N4",
+    "n": 5,
+    "price": 3.0433,
+    "sum": 15.22,
+    "stock": 4592,
+    "free": false
+   },
+   {
+    "c": "C55218895",
+    "name": "0 deg",
+    "mpn": "PM2.54-1x4PLT-H8.5-R",
+    "n": 30,
+    "price": 0.143,
+    "sum": 4.29,
+    "stock": 738,
+    "free": false
+   },
+   {
+    "c": "C5378731",
+    "name": "SK6812MINI-EA",
+    "mpn": "SK6812MINI-EA",
+    "n": 60,
+    "price": 0.0639,
+    "sum": 3.83,
+    "stock": 24432,
+    "free": false
+   },
+   {
+    "c": "C15127",
+    "name": "AO3401A",
+    "mpn": "AO3401A",
+    "n": 15,
+    "price": 0.0793,
+    "sum": 1.19,
+    "stock": 1332921,
+    "free": true
+   },
+   {
+    "c": "C20917",
+    "name": "AO3400A",
+    "mpn": "AO3400A",
+    "n": 15,
+    "price": 0.0754,
+    "sum": 1.13,
+    "stock": 1057480,
+    "free": true
+   },
+   {
+    "c": "C15850",
+    "name": "10uF",
+    "mpn": "CL21A106KAYNNNE",
+    "n": 45,
+    "price": 0.0222,
+    "sum": 1.0,
+    "stock": 8986204,
+    "free": true
+   },
+   {
+    "c": "C94599",
+    "name": "MLT-8530",
+    "mpn": "MLT-8530",
+    "n": 5,
+    "price": 0.1971,
+    "sum": 0.99,
+    "stock": 84923,
+    "free": false
+   },
+   {
+    "c": "C165948",
+    "name": "TYPE-C-31-M-12",
+    "mpn": "TYPE-C-31-M-12",
+    "n": 5,
+    "price": 0.1871,
+    "sum": 0.94,
+    "stock": 362595,
+    "free": false
+   },
+   {
+    "c": "C46061768",
+    "name": "18650 HOLDER",
+    "mpn": "HX PM2.54-1x4P WT",
+    "n": 5,
+    "price": 0.1837,
+    "sum": 0.92,
+    "stock": 4914,
+    "free": false
+   },
+   {
+    "c": "C16581",
+    "name": "TP4056",
+    "mpn": "TP4056-42-ESOP8",
+    "n": 5,
+    "price": 0.1837,
+    "sum": 0.92,
+    "stock": 45311,
+    "free": true
+   },
+   {
+    "c": "C51118",
+    "name": "AP2112K-3.3",
+    "mpn": "AP2112K-3.3TRG1",
+    "n": 5,
+    "price": 0.1669,
+    "sum": 0.83,
+    "stock": 25838,
+    "free": false
+   },
+   {
+    "c": "C431541",
+    "name": "ON",
+    "mpn": "MSK12C02-HB",
+    "n": 5,
+    "price": 0.0615,
+    "sum": 0.31,
+    "stock": 57350,
+    "free": false
+   },
+   {
+    "c": "C2888932",
+    "name": "MODE",
+    "mpn": "TSA002A3512A02",
+    "n": 10,
+    "price": 0.0246,
+    "sum": 0.25,
+    "stock": 3132,
+    "free": false
+   },
+   {
+    "c": "C20615829",
+    "name": "SRV05-4A",
+    "mpn": "SRV05-4A",
+    "n": 5,
+    "price": 0.0485,
+    "sum": 0.24,
+    "stock": 38833,
+    "free": true
+   },
+   {
+    "c": "C20069150",
+    "name": "HJ8205",
+    "mpn": "HJ8205",
+    "n": 5,
+    "price": 0.0372,
+    "sum": 0.19,
+    "stock": 26702,
+    "free": true
+   },
+   {
+    "c": "C351410",
+    "name": "DW01A",
+    "mpn": "DW01A",
+    "n": 5,
+    "price": 0.0376,
+    "sum": 0.19,
+    "stock": 71470,
+    "free": false
+   },
+   {
+    "c": "C1525",
+    "name": "100nF",
+    "mpn": "CL05B104KO5NNNC",
+    "n": 80,
+    "price": 0.0021,
+    "sum": 0.17,
+    "stock": 35551918,
+    "free": true
+   },
+   {
+    "c": "C8678",
+    "name": "SS34",
+    "mpn": "SS34",
+    "n": 5,
+    "price": 0.0344,
+    "sum": 0.17,
+    "stock": 1868005,
+    "free": true
+   },
+   {
+    "c": "C19077499",
+    "name": "SMF6.0A",
+    "mpn": "SMF6.0A",
+    "n": 5,
+    "price": 0.0318,
+    "sum": 0.16,
+    "stock": 514782,
+    "free": true
+   },
+   {
+    "c": "C7420339",
+    "name": "BSS138",
+    "mpn": "BSS138",
+    "n": 5,
+    "price": 0.0266,
+    "sum": 0.13,
+    "stock": 576577,
+    "free": true
+   },
+   {
+    "c": "C2297",
+    "name": "GREEN",
+    "mpn": "KT-0805G",
+    "n": 5,
+    "price": 0.0164,
+    "sum": 0.08,
+    "stock": 2546063,
+    "free": true
+   },
+   {
+    "c": "C81598",
+    "name": "1N4148W",
+    "mpn": "1N4148W",
+    "n": 5,
+    "price": 0.0123,
+    "sum": 0.06,
+    "stock": 3669881,
+    "free": true
+   },
+   {
+    "c": "C23137",
+    "name": "330k",
+    "mpn": "0603WAF3303T5E",
+    "n": 30,
+    "price": 0.0017,
+    "sum": 0.05,
+    "stock": 603222,
+    "free": true
+   },
+   {
+    "c": "C15849",
+    "name": "1uF",
+    "mpn": "CL10A105KB8NNNC",
+    "n": 5,
+    "price": 0.0087,
+    "sum": 0.04,
+    "stock": 14282927,
+    "free": true
+   },
+   {
+    "c": "C2286",
+    "name": "RED",
+    "mpn": "KT-0603R",
+    "n": 5,
+    "price": 0.0077,
+    "sum": 0.04,
+    "stock": 7699632,
+    "free": true
+   },
+   {
+    "c": "C21190",
+    "name": "1k",
+    "mpn": "0603WAF1001T5E",
+    "n": 25,
+    "price": 0.0015,
+    "sum": 0.04,
+    "stock": 31377616,
+    "free": true
+   },
+   {
+    "c": "C25804",
+    "name": "10k",
+    "mpn": "0603WAF1002T5E",
+    "n": 25,
+    "price": 0.0017,
+    "sum": 0.04,
+    "stock": 50552715,
+    "free": true
+   },
+   {
+    "c": "C23138",
+    "name": "330",
+    "mpn": "0603WAF3300T5E",
+    "n": 35,
+    "price": 0.0012,
+    "sum": 0.04,
+    "stock": 2114407,
+    "free": true
+   },
+   {
+    "c": "C25803",
+    "name": "100k",
+    "mpn": "0603WAF1003T5E",
+    "n": 20,
+    "price": 0.002,
+    "sum": 0.04,
+    "stock": 15476791,
+    "free": true
+   },
+   {
+    "c": "C15195",
+    "name": "10nF",
+    "mpn": "CL05B103KB5NNNC",
+    "n": 5,
+    "price": 0.0038,
+    "sum": 0.02,
+    "stock": 6893719,
+    "free": true
+   },
+   {
+    "c": "C23186",
+    "name": "5.1k",
+    "mpn": "0603WAF5101T5E",
+    "n": 10,
+    "price": 0.0015,
+    "sum": 0.01,
+    "stock": 15307239,
+    "free": true
+   },
+   {
+    "c": "C22975",
+    "name": "2k",
+    "mpn": "0603WAF2001T5E",
+    "n": 5,
+    "price": 0.0016,
+    "sum": 0.01,
+    "stock": 7907031,
+    "free": true
+   },
+   {
+    "c": "C25805",
+    "name": "110k",
+    "mpn": "0603WAF1103T5E",
+    "n": 5,
+    "price": 0.0019,
+    "sum": 0.01,
+    "stock": 155031,
+    "free": true
+   }
+  ],
+  "pcb": 6.35,
+  "setup": 8.24,
+  "stencil": 1.55,
+  "parts_sum": 35.08,
+  "feeder": 30.9,
+  "smt": 3.03,
+  "confirm": 0.45,
+  "more": 0.91,
+  "total": 86.52,
+  "bake": 0
+ },
+ "date": "2026-12-05",
+ "sub": 272.2,
+ "ship": {
+  "UPS": 9.8,
+  "SF": 20.5,
+  "FedEx": 28.5,
+  "DHL": 63.0
+ },
+ "vat": 28.2,
+ "usd": 310.2,
+ "krw": 1350,
+ "boards_won": 419000.0,
+ "buy": [
+  {
+   "name": "18650 한 칸 홀더 (점퍼핀)",
+   "count": 5,
+   "won": 7650,
+   "basis": "판매가",
+   "note": "디바이스마트 VLT-BH066. 990원씩에 배송 2,700원. 크기 75.6 x 21.1 x 18.4 mm, 전선 15 cm"
+  },
+  {
+   "name": "18650 셀",
+   "count": 5,
+   "won": 0,
+   "basis": "있는 것",
+   "note": "길이 65 mm인 보통 알맹이 셀. 없어도 USB로 켜진다"
+  },
+  {
+   "name": "M3 x 10 렌치볼트",
+   "count": 45,
+   "won": 0,
+   "basis": "있는 것",
+   "note": "한 세트에 9개(금테 4, 기둥 1, 받침단 3, 배터리 뚜껑 1). 머리 지름 5.5 mm인 보통 것. 조이는 도구는 2.5 mm 육각렌치"
+  },
+  {
+   "name": "투명 접착제",
+   "count": 1,
+   "won": 4000,
+   "basis": "어림",
+   "note": "B-7000 같은 것. 덮개, 이름판, 선물 상자"
+  },
+  {
+   "name": "PLA",
+   "count": 1,
+   "won": 20000,
+   "basis": "어림",
+   "note": "1 kg쯤. 있는 필라멘트를 쓰면 0원"
+  },
+  {
+   "name": "고무발",
+   "count": 30,
+   "won": 3000,
+   "basis": "어림",
+   "optional": true,
+   "note": "지름 10 mm 이하. 없어도 선다"
+  },
+  {
+   "name": "USB-C 어댑터",
+   "count": 5,
+   "won": 35000,
+   "basis": "어림",
+   "optional": true,
+   "note": "5 V 2 A 이상. 쓰던 휴대폰 충전기면 된다"
+  }
+ ],
+ "buy_won": 31650,
+ "sets": 5,
+ "won": 450650.0
+}

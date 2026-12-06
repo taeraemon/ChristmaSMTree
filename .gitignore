@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.pyc
+
+# Editor
+.vscode/
+
+# KiCad local state and caches
+*.kicad_prl
+*-backups/
+fp-info-cache
+*.lck
+\#auto_saved_files#
+_autosave-*
+
+# LaTeX build leftovers
+*.aux
+*.log
+*.out
+*.toc
+*.nav
+*.snm
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.xdv

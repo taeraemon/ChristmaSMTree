@@ -1,0 +1,492 @@
+{
+ "pot": {
+  "color": "red",
+  "count": 1,
+  "cm3": 31.09,
+  "size": [
+   107.4,
+   93.0,
+   35.9
+  ]
+ },
+ "liner": {
+  "color": "white",
+  "count": 1,
+  "cm3": 16.63,
+  "size": [
+   91.1,
+   83.1,
+   33.4
+  ]
+ },
+ "rim": {
+  "color": "gold",
+  "count": 1,
+  "cm3": 30.34,
+  "size": [
+   113.6,
+   98.4,
+   18.5
+  ]
+ },
+ "plinth": {
+  "color": "white",
+  "count": 1,
+  "cm3": 38.29,
+  "size": [
+   109.7,
+   95.0,
+   24.0
+  ]
+ },
+ "lid": {
+  "color": "white",
+  "count": 1,
+  "cm3": 4.22,
+  "size": [
+   73.6,
+   36.2,
+   5.6
+  ]
+ },
+ "core": {
+  "color": "white",
+  "count": 1,
+  "cm3": 3.6,
+  "size": [
+   15.1,
+   17.4,
+   73.4
+  ]
+ },
+ "snow": {
+  "color": "white",
+  "count": 6,
+  "cm3": 2.33,
+  "size": [
+   40.7,
+   34.9,
+   19.8
+  ]
+ },
+ "window1_white": {
+  "color": "white",
+  "count": 1,
+  "cm3": 0.67,
+  "size": [
+   46.0,
+   28.4,
+   0.5
+  ]
+ },
+ "window1_black": {
+  "color": "black",
+  "count": 1,
+  "cm3": 0.6,
+  "size": [
+   46.0,
+   28.4,
+   1.1
+  ]
+ },
+ "window2_white": {
+  "color": "white",
+  "count": 1,
+  "cm3": 0.68,
+  "size": [
+   46.0,
+   28.4,
+   0.5
+  ]
+ },
+ "window2_black": {
+  "color": "black",
+  "count": 1,
+  "cm3": 0.61,
+  "size": [
+   46.0,
+   28.4,
+   1.1
+  ]
+ },
+ "window3_white": {
+  "color": "white",
+  "count": 1,
+  "cm3": 0.68,
+  "size": [
+   46.0,
+   28.4,
+   0.5
+  ]
+ },
+ "window3_black": {
+  "color": "black",
+  "count": 1,
+  "cm3": 0.53,
+  "size": [
+   46.0,
+   28.4,
+   1.1
+  ]
+ },
+ "window4_white": {
+  "color": "white",
+  "count": 1,
+  "cm3": 0.67,
+  "size": [
+   46.0,
+   28.4,
+   0.5
+  ]
+ },
+ "window4_black": {
+  "color": "black",
+  "count": 1,
+  "cm3": 0.44,
+  "size": [
+   46.0,
+   28.4,
+   1.1
+  ]
+ },
+ "window5_white": {
+  "color": "white",
+  "count": 1,
+  "cm3": 0.68,
+  "size": [
+   46.0,
+   28.4,
+   0.5
+  ]
+ },
+ "window5_black": {
+  "color": "black",
+  "count": 1,
+  "cm3": 0.65,
+  "size": [
+   46.0,
+   28.4,
+   1.1
+  ]
+ },
+ "window6_white": {
+  "color": "white",
+  "count": 1,
+  "cm3": 0.68,
+  "size": [
+   46.0,
+   28.4,
+   0.5
+  ]
+ },
+ "window6_black": {
+  "color": "black",
+  "count": 1,
+  "cm3": 0.63,
+  "size": [
+   46.0,
+   28.4,
+   1.1
+  ]
+ },
+ "plate1_red": {
+  "color": "red",
+  "count": 1,
+  "cm3": 0.45,
+  "size": [
+   51.0,
+   10.6,
+   0.8
+  ]
+ },
+ "plate1_gold": {
+  "color": "gold",
+  "count": 1,
+  "cm3": 0.15,
+  "size": [
+   51.0,
+   10.6,
+   0.8
+  ]
+ },
+ "plate2_red": {
+  "color": "red",
+  "count": 1,
+  "cm3": 0.45,
+  "size": [
+   51.0,
+   10.6,
+   0.8
+  ]
+ },
+ "plate2_gold": {
+  "color": "gold",
+  "count": 1,
+  "cm3": 0.15,
+  "size": [
+   51.0,
+   10.6,
+   0.8
+  ]
+ },
+ "plate3_red": {
+  "color": "red",
+  "count": 1,
+  "cm3": 0.45,
+  "size": [
+   51.0,
+   10.6,
+   0.8
+  ]
+ },
+ "plate3_gold": {
+  "color": "gold",
+  "count": 1,
+  "cm3": 0.16,
+  "size": [
+   51.0,
+   10.6,
+   0.8
+  ]
+ },
+ "tag_white": {
+  "color": "white",
+  "count": 1,
+  "cm3": 0.87,
+  "size": [
+   42.6,
+   55.6,
+   0.5
+  ]
+ },
+ "tag_black": {
+  "color": "black",
+  "count": 1,
+  "cm3": 2.62,
+  "size": [
+   42.5,
+   55.5,
+   1.1
+  ]
+ },
+ "nose": {
+  "color": "red",
+  "count": 1,
+  "cm3": 0.01,
+  "size": [
+   3.9,
+   3.9,
+   1.6
+  ]
+ },
+ "button": {
+  "color": "gold",
+  "count": 2,
+  "cm3": 0.08,
+  "size": [
+   7.0,
+   5.2,
+   5.2
+  ]
+ },
+ "switch": {
+  "color": "gold",
+  "count": 1,
+  "cm3": 0.15,
+  "size": [
+   7.7,
+   12.5,
+   4.2
+  ]
+ },
+ "plug": {
+  "color": "gold",
+  "count": 6,
+  "cm3": 0.44,
+  "size": [
+   8.8,
+   8.8,
+   10.7
+  ]
+ },
+ "clamp": {
+  "color": "gold",
+  "count": 6,
+  "cm3": 0.64,
+  "size": [
+   13.2,
+   16.0,
+   9.2
+  ]
+ },
+ "neck_ring": {
+  "color": "gold",
+  "count": 2,
+  "cm3": 0.18,
+  "size": [
+   16.5,
+   10.4,
+   3.0
+  ]
+ },
+ "ornament1": {
+  "color": "clear",
+  "count": 24,
+  "cm3": 0.13,
+  "size": [
+   10.3,
+   10.3,
+   4.4
+  ]
+ },
+ "ornament2": {
+  "color": "clear",
+  "count": 24,
+  "cm3": 0.08,
+  "size": [
+   8.9,
+   8.9,
+   3.7
+  ]
+ },
+ "ornament3": {
+  "color": "clear",
+  "count": 36,
+  "cm3": 0.04,
+  "size": [
+   7.4,
+   7.4,
+   3.0
+  ]
+ },
+ "gift1": {
+  "color": "mixed",
+  "count": 2,
+  "cm3": 0.86,
+  "size": [
+   10.8,
+   10.8,
+   10.5
+  ]
+ },
+ "gift2": {
+  "color": "mixed",
+  "count": 2,
+  "cm3": 0.77,
+  "size": [
+   9.3,
+   9.3,
+   12.4
+  ]
+ },
+ "gift3": {
+  "color": "mixed",
+  "count": 2,
+  "cm3": 0.67,
+  "size": [
+   11.8,
+   9.3,
+   9.1
+  ]
+ },
+ "window1": {
+  "color": "white/black",
+  "count": 1,
+  "cm3": 1.27,
+  "size": [
+   46.0,
+   28.4,
+   1.6
+  ]
+ },
+ "window2": {
+  "color": "white/black",
+  "count": 1,
+  "cm3": 1.29,
+  "size": [
+   46.0,
+   28.4,
+   1.6
+  ]
+ },
+ "window3": {
+  "color": "white/black",
+  "count": 1,
+  "cm3": 1.21,
+  "size": [
+   46.0,
+   28.4,
+   1.6
+  ]
+ },
+ "window4": {
+  "color": "white/black",
+  "count": 1,
+  "cm3": 1.11,
+  "size": [
+   46.0,
+   28.4,
+   1.6
+  ]
+ },
+ "window5": {
+  "color": "white/black",
+  "count": 1,
+  "cm3": 1.33,
+  "size": [
+   46.0,
+   28.4,
+   1.6
+  ]
+ },
+ "window6": {
+  "color": "white/black",
+  "count": 1,
+  "cm3": 1.31,
+  "size": [
+   46.0,
+   28.4,
+   1.6
+  ]
+ },
+ "plate1": {
+  "color": "red/gold",
+  "count": 1,
+  "cm3": 0.6,
+  "size": [
+   51.0,
+   10.6,
+   1.6
+  ]
+ },
+ "plate2": {
+  "color": "red/gold",
+  "count": 1,
+  "cm3": 0.6,
+  "size": [
+   51.0,
+   10.6,
+   1.6
+  ]
+ },
+ "plate3": {
+  "color": "red/gold",
+  "count": 1,
+  "cm3": 0.61,
+  "size": [
+   51.0,
+   10.6,
+   1.6
+  ]
+ },
+ "tag": {
+  "color": "white/black",
+  "count": 1,
+  "cm3": 3.5,
+  "size": [
+   42.6,
+   55.6,
+   1.6
+  ]
+ }
+}

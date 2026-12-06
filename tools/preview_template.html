@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ChristmaSMTree 미리보기</title>
+<style>
+  :root{color-scheme:dark}
+  *{box-sizing:border-box}
+  body{margin:0;background:#080a10;color:#f1ece2;font:14px/1.45 "Malgun Gothic","Segoe UI",sans-serif;overflow:hidden}
+  canvas#c{position:fixed;inset:0;width:100vw;height:100vh;display:block;cursor:grab;touch-action:none}
+  canvas#c:active{cursor:grabbing}
+  #ui{position:fixed;left:16px;top:16px;width:268px;max-height:calc(100vh - 32px);overflow:auto;background:rgba(18,17,20,.86);border:1px solid #35302c;border-radius:8px;padding:14px 16px}
+  h1{font-size:17px;margin:0 0 10px;font-weight:700}
+  h1 b{color:#f0525a}h1 i{color:#3fb970;font-style:normal}
+  label{display:flex;justify-content:space-between;margin:11px 0 5px;color:#b8afa2;font-size:12.5px}
+  output{color:#f1ece2;font-variant-numeric:tabular-nums}
+  select,button{width:100%;background:#221f20;color:#f1ece2;border:1px solid #443d37;border-radius:6px;padding:7px 9px;font:inherit}
+  button{cursor:pointer}button:hover,select:hover{border-color:#7d6f60}
+  button[aria-pressed=true]{background:#5c1f22;border-color:#c5484d}
+  :focus-visible{outline:2px solid #ffc36b;outline-offset:1px}
+  input[type=range]{width:100%;margin:0;accent-color:#d9a520}
+  .row{display:flex;gap:6px}
+  dl{display:grid;grid-template-columns:1fr auto;gap:3px 10px;margin:14px 0 0;padding-top:11px;border-top:1px solid #35302c;font-size:13px}
+  dt{color:#b8afa2}dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+  #err{position:fixed;inset:0;display:none;place-items:center;font-size:16px}
+  @media(max-width:640px){#ui{left:8px;right:8px;top:auto;bottom:8px;width:auto;max-height:38vh}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="크리스마스 트리 3D 미리보기"></canvas>
+<div id="err">이 브라우저에서는 WebGL2를 쓸 수 없어 미리보기를 그리지 못합니다.</div>
+<div id="ui">
+  <h1>Christma<b>S</b><i>MT</i>ree</h1>
+  <label for="fx">조명 효과</label>
+  <select id="fx"></select>
+  <label for="song">캐럴 (버저 소리 흉내)</label>
+  <div class="row"><select id="song"></select><button id="snd" aria-pressed="false" style="width:74px;flex:none">듣기</button></div>
+  <label for="mask">보드 색</label>
+  <select id="mask"><option value="green">초록</option><option value="navy">남색</option><option value="white">흰색</option></select>
+  <label for="lim">LED 전류 제한 <output id="limo"></output></label>
+  <input type="range" id="lim" min="300" max="900" step="50" value="900">
+  <label for="room">방 밝기 <output id="roomo"></output></label>
+  <input type="range" id="room" min="0" max="100" value="24">
+  <label for="ex">조립 풀어 보기</label>
+  <input type="range" id="ex" min="0" max="100" value="0">
+  <div class="row" style="margin-top:12px"><button id="spin" aria-pressed="true">돌려 보기</button><button id="reset">시점 초기화</button></div>
+  <dl>
+    <dt>LED 개수</dt><dd id="n"></dd>
+    <dt>LED 전류</dt><dd id="ma"></dd>
+    <dt>배터리로</dt><dd id="run"></dd>
+  </dl>
+</div>
+<script>
+"use strict";
+const G = /*GEOMETRY*/null;
+const $ = id => document.getElementById(id), cv = $("c"), gl = cv.getContext("webgl2", {antialias:true, preserveDrawingBuffer:true});
+if (!gl) { $("err").style.display = "grid"; throw new Error("no webgl2"); }
+const N = G.leds.length, RAD = Math.PI/180, T = G.T, q = new URLSearchParams(location.search);
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), mix = (a, b, t) => a+(b-a)*t, smooth = (a, b, x) => { const t = clamp((x-a)/(b-a), 0, 1); return t*t*(3-2*t); };
+const rand = (() => { let s = 1225; return () => (s = (s*16807)%2147483647)/2147483647; })();
+
+// ---------- LED 목록: 날개 j(0~5), 면 s(+1 = 반시계 쪽). 두 면은 같은 신호를 받아 똑같이 켜진다
+const dir = a => [Math.cos(a), Math.sin(a)], faces = [];
+for (let j = 0; j < 6; j++) for (const s of [1, -1]) {
+  const u = dir(j*60*RAD), n = [-u[1]*s, u[0]*s, 0], twin = s < 0 ? faces[faces.length-1].leds : null;
+  faces.push({j, s, u, n, leds: G.leds.map(([r, z, kind], i) => ({ r, z, i, big: kind === "B", star: z > G.TOP+1,
+    x: r*u[0]+n[0]*(T/2+.9), y: r*u[1]+n[1]*(T/2+.9), az: j*60, h: z/G.TOP, c: [0,0,0], k: twin ? twin[i].k : rand(), k2: twin ? twin[i].k2 : rand(), hue: 0}))});
+}
+const all = faces.flatMap(f => f.leds.map(l => (l.f = f, l))), LAMPS = 12;
+const bigs = all.filter(l => l.big), nBig = G.leds.filter(l => l[2] === "B").length;
+const SIZE = G.capd.map(d => d/2);
+faces.forEach((f, a) => f.leds.filter(l => l.big).forEach((l, b) => { l.hue = (f.j+b)%3; l.rad = SIZE[G.caps[b]]; }));
+
+// ---------- 크리스마스 색 (채널 0~1)
+const C = {warm:[1,.50,.15], gold:[1,.43,.05], candle:[1,.30,.03], red:[1,.018,.012], green:[.03,.72,.06], snow:[.72,.84,1], deer:[1,.34,.05]};
+const ORN = [C.red, C.gold, C.green], add = (c, d, k) => { c[0]+=d[0]*k; c[1]+=d[1]*k; c[2]+=d[2]*k; return c; };
+const wrap = d => ((d+540)%360+360)%360-180, tw = (l, t, p=8) => Math.pow(Math.max(0, Math.sin(t*(.7+l.k*1.3)+l.k2*50)), p), flick = (l, t) => .72+.16*Math.sin(t*7.3+l.k*40)+.12*Math.sin(t*12.7+l.k2*60)*Math.sin(t*3.1+l.k*9);
+const gauss = (x, w) => Math.exp(-x*x/(w*w));
+// 캐럴의 가락을 종으로 (펌웨어의 carol과 같다)
+const carol = (g, t) => { const b = []; let m = 0; const mel = g.mel || (g.mel = g.notes.filter(n => n[3]), g.lo = Math.min(...g.mel.map(n => n[1])), g.hi = Math.max(...g.mel.map(n => n[1])), g.mel); for (const n of mel) { if (n[0]/1000 > t) break; b[m%5] = {e: t-n[0]/1000, h: .18+.72*(n[1]-g.lo)/(g.hi-g.lo), a: m*137.5%360, top: n[1] === g.hi}; m++; } return b; };
+const SANTA = {ride: 4.5, fly: 9, end: 5.5}, santaT = t => t%(SANTA.ride+SANTA.fly+SANTA.end);
+const warmTree = (l, t, g) => l.star ? add([0,0,0], C.gold, g*(.75+.25*Math.sin(t*2+l.k*6))) : l.big ? add([0,0,0], ORN[l.hue], g*(.42+.22*Math.sin(t*.8+l.k*6.3))) : add([0,0,0], C.warm, g*(.13+.75*tw(l, t)));
+const FX = {
+  "꼬마전구": (l, t) => warmTree(l, t, 1),
+  "산타 썰매": (l, t) => { const s = santaT(t), night = add([0,.0015,.006], C.snow, .10*tw(l, t, 24)); if (s < SANTA.ride) return l.star ? add(night, C.gold, .05) : night;
+    const f = (s-SANTA.ride)/SANTA.fly, TURN = 900, now = f*(TURN+150);                         // 나무를 2바퀴 반 돌며 올라감
+    if (f > 1) { const e = s-SANTA.ride-SANTA.fly, g = smooth(0, .8, e)*(1-smooth(4.3, 5.5, e)); const c = warmTree(l, t, g); if (l.star) add(c, C.gold, 1.6*Math.exp(-e*1.4)); else add(c, C.gold, .9*Math.exp(-Math.pow((1-l.h)*5-e*3.2, 2)*2)); return c; }
+    if (l.star) return add(night, C.gold, .05+.95*smooth(TURN-40, TURN+60, now));
+    let best = 9, lag = 0; for (let k = 0; k < 4; k++) { const A = l.az+360*k, h = .16+.76*A/TURN, d = l.h-h; if (A <= TURN+60 && Math.abs(d) < Math.abs(best)) { best = d; lag = now-A; } }
+    const c = night, band = gauss(best, .085);
+    add(c, C.red, 1.5*band*gauss(lag-4, 7));                                                     // 루돌프 코
+    add(c, C.deer, .50*band*(gauss(lag-24, 9)+gauss(lag-47, 9)));                                // 순록
+    add(c, best > .02 ? C.snow : C.red, .95*band*gauss(lag-76, 10)); add(c, C.gold, .7*gauss(best+.07, .045)*gauss(lag-78, 15)); // 산타와 썰매
+    if (lag > 88) add(c, C.gold, band*Math.exp(-(lag-88)/85)*(Math.sin(l.k*300+t*9) > .1 ? .75 : .12)); // 별가루
+    if (l.big && lag > 80) add(c, ORN[l.hue], .55+.9*Math.exp(-(lag-80)/25));                    // 지나간 자리에 오너먼트가 켜짐
+    return c; },
+  "함박눈": (l, t) => { if (l.star) return add([0,0,0], C.snow, .45+.15*Math.sin(t*1.3+l.k*6)); if (l.big) return add([0,0,0], C.red, .20+.05*Math.sin(t+l.k*6));
+    const c = [.002,.005,.016]; for (let m = 0; m < 2; m++) { const col = Math.floor(l.az/24)+m*31, p = Math.abs(Math.sin(col*12.9898)*43758.5)%1, v = .07+.045*(p*7%1), y = 1.15-((t*v+p)%1.25), sway = .03*Math.sin(t*1.1+p*20); add(c, C.snow, .85*gauss(l.h-y-sway, .045)); }
+    return add(c, C.snow, .10*tw(l, t*.8, 6)); },
+  "촛불": (l, t) => l.star ? add([0,0,0], C.gold, .30+.05*Math.sin(t)) : l.big ? add([0,0,0], C.candle, .85*flick(l, t)) : add([0,0,0], C.candle, .035+.03*flick(l, t*.5)),
+  "캐럴": (l, t, bells) => { const c = add([0,0,0], l.star ? C.gold : C.warm, l.star ? .4 : l.big ? 0 : .05+.12*tw(l, t)); if (l.big) add(c, ORN[l.hue], .10);
+    for (const b of bells) { if (!b || b.e > 4) continue; const d = Math.hypot((l.h-b.h)*3.2, wrap(l.az-b.a)/75); if (l.big) add(c, ORN[l.hue], 1.3*gauss(d, .75)*Math.exp(-b.e*2.6)); else add(c, C.gold, .9*gauss(d-b.e*1.6, .22)*Math.exp(-b.e*2.2)); if (l.star && b.top) add(c, C.gold, Math.exp(-b.e*2)); } return c; },
+  "점등식": (l, t) => { const s = t%17, f = s*.22, out = 1-smooth(15, 17, s), hh = l.star ? 1.12 : l.h, d = f-hh*1.0; if (d < -.12) return add([0,.001,.004], C.snow, .05*tw(l, t, 20)); const c = warmTree(l, t, smooth(0, .35, d)*out); return add(c, l.star ? C.gold : C.warm, gauss(d, .06)*(l.k > .35 ? 1 : .2) + (l.star ? 1.4*gauss(d-.1, .25) : 0)); },
+};
+const NAMES = Object.keys(FX), LEN = [14, 19, 14, 14, 0, 17], tunes = G.songs.reduce((a, s) => a+s.len, 0), rest = LEN.reduce((a, b) => a+b, 0);
+// 지금 보여 줄 장면 [효과, 곡, 시각] (펌웨어의 pick과 같다)
+const pick = (want, t) => { if (want === "캐럴") { t %= tunes; for (let i = 0; i < G.songs.length; i++) { if (t < G.songs[i].len) return [want, i, t]; t -= G.songs[i].len; } } if (want !== "auto") return [want, 0, t%3600];
+  t %= tunes+G.songs.length*rest; for (let c = 0; c < G.songs.length; c++) for (let f = 0; f < 6; f++) { const L = f === 4 ? G.songs[c].len : LEN[f]; if (t < L) return [NAMES[f], c, t]; t -= L; } return [NAMES[0], 0, 0]; };
+const fx = $("fx"); fx.add(new Option("차례로 보기", "auto")); NAMES.forEach(k => fx.add(new Option(k, k)));
+if (q.get("fx")) fx.value = NAMES.find(o => o.startsWith(q.get("fx"))) || "auto";
+for (const k of ["mask", "ex", "room", "lim"]) if (q.get(k)) $(k).value = q.get(k);
+if (q.get("ui") === "0") $("ui").style.display = "none";
+// ---------- 캐럴: 펌웨어의 buzzer.hpp와 같은 음을 같은 듀티로 울린다. 버저의 울림은 2.7 kHz에서 가장 큰 산 하나로 흉내 냈다
+const FS = 32000; let ac = null, node = null, sound = false, jam = -1, jam0 = 0, playing = ""; const bufs = {};
+G.songs.forEach((s, i) => $("song").add(new Option(s.name, i)));
+const hits = g => { const mel = g.notes.filter(n => n[3]), lo = Math.min(...mel.map(n => n[1])), hi = Math.max(...mel.map(n => n[1])), a = 90-lo, b = 107-hi, up = [12,24,36,48].find(o => o >= a && o <= b) ?? Math.max(a, Math.min(b, 99-Math.floor((lo+hi)/2))), out = []; let last = -1e4, tick = -1, same = 0;
+  g.notes.forEach(([ms, p, v, m], i) => { if (m) { same = ms === last ? same+1 : 0; last = ms; out.push([ms+same*60, p+up, v]); } else { const nx = (g.notes.slice(i).find(n => n[3]) || [65535])[0]; if (ms-last >= 550 && nx-ms >= 250) { let k = p+up; while (k < 90) k += 12; while (k > 107) k -= 12; if (ms === tick) out[out.length-1][1] = k; else out.push([ms, k, 50]); tick = ms; } } }); return out; };
+const tuneBuf = i => bufs[i] || (bufs[i] = (() => { const g = G.songs[i], n = Math.ceil(g.len*FS), x = new Float32Array(n), h = hits(g);
+  h.forEach(([ms, p, v], k) => { const f = 440*2**((p-69)/12), tau = .42*Math.sqrt(2700/f), amp = (v/127)**1.5, s = ms*32, e = Math.min(n, k+1 < h.length ? h[k+1][0]*32 : n); for (let m = s; m < e; m++) { const q = (m-s)/FS, d = .35*amp*Math.exp(-q/tau); let y = 0; for (let a = 1; a < 5; a++) { const F = f*a; if (F < FS*.45) y += 2/(a*Math.PI)*Math.sin(a*Math.PI*d)*(.12+.88*Math.exp(-(((F-2700)/1300)**2)))*Math.sin(2*Math.PI*F*q); } x[m] = y*.55; } });
+  const u = ac.createBuffer(1, n, FS); u.copyToChannel(x, 0); return u; })());
+const hush = () => { if (node) { try { node.stop(); } catch (e) {} node = null; } playing = ""; };
+function music(name, song, t) { const want = sound && name === "캐럴" ? (jam >= 0 ? "j" : "")+song : ""; if (want === playing) return; hush(); if (!want) return; playing = want; node = ac.createBufferSource(); node.buffer = tuneBuf(song); node.connect(ac.destination); node.start(0, Math.min(t, G.songs[song].len-.01)); }
+$("snd").onclick = () => { sound = !sound; if (sound) { ac = ac || new AudioContext({sampleRate: FS}); ac.resume(); tuneBuf(+$("song").value); jam = +$("song").value; jam0 = performance.now(); } else { jam = -1; hush(); } $("snd").setAttribute("aria-pressed", sound); $("snd").textContent = sound ? "멈춤" : "듣기"; };
+$("song").onchange = () => { if (sound) { hush(); tuneBuf(+$("song").value); jam = +$("song").value; jam0 = performance.now(); } };
+fx.onchange = () => { jam = -1; t0 = performance.now(); tPrev = 0; };
+// 화분 랜턴: 12개 등. 빛이 한 바퀴 돌면 썰매 행렬이 지나간다
+function lantern(name, t) { const out = [], santa = name === "산타 썰매", s = santaT(t);
+  for (let i = 0; i < LAMPS; i++) { const a = Math.floor(i/2)*60+30+(i%2 ? 1 : -1)*20; let v = .05, sky = [.035,.13,.62], sweep;
+    if (santa) { sweep = s < SANTA.ride ? 1.15*gauss(wrap(a-(s/SANTA.ride*400-30)), 62) : .25; v = s < SANTA.ride ? .03 : .10; } else sweep = .85*gauss(wrap(a-t*26), 58);
+    const warm = a > 240 && a < 300 ? .35 : 0, c = add([0,0,0], sky, v+sweep*.55); add(c, C.warm, warm*(.10+sweep*.25)+sweep*.035); out.push(c); }
+  return out; }
+
+// ---------- WebGL
+const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, "#version 300 es\nprecision highp float;\n"+s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; };
+const prog = (v, f) => { const p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, v)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, f)); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p)); const u = {}; for (let i = 0; i < gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i++) { const n = gl.getActiveUniform(p, i).name; u[n.replace("[0]", "")] = gl.getUniformLocation(p, n); } return {p, u}; };
+const TONE = "vec3 tone(vec3 c){c=c/(1.+c*.5);return pow(clamp(c,0.,1.),vec3(1./2.2));}\n";
+const pf = prog(`layout(location=0) in vec3 p; uniform mat4 M; uniform vec3 off,n; uniform float lift; out vec3 v; void main(){v=p; gl_Position=M*vec4(p+off+n*lift,1.);}`,
+`#define N ${N}
+in vec3 v; out vec4 o; uniform vec3 n,base,fn,eye; uniform float amb,met; uniform vec3 oP[N],oC[N],fP[N],fC[N];
+${TONE}void main(){ vec3 c=vec3(0.);
+ for(int i=0;i<N;i++){ vec3 d=oP[i]-v; float r=dot(d,d); c+=oC[i]*(1.0*exp(-r/9.)+2.4/(r+30.)); }
+ for(int i=0;i<N;i++){ vec3 d=fP[i]-v; float r=dot(d,d); vec3 l=d/sqrt(r+.01); c+=fC[i]*max(dot(n,l),0.)*max(dot(-l,fn),0.)*13./(r+30.); }
+ vec3 L=normalize(vec3(.45,-.6,.8)), V=normalize(eye-v); float sp=pow(max(dot(n,normalize(L+V)),0.),40.);
+ float fr=met*(.35+.65*pow(1.-abs(dot(n,V)),2.)); o=vec4(tone(base*(amb*(.35+.65*abs(dot(n,L)))*(1.+.6*met)+c*(1.5+1.2*fr))+vec3(.05)*sp*amb+base*sp*met*(amb*2.+.1)+c*.03),1.); }`);
+const ps = prog(`layout(location=0) in vec3 p; layout(location=1) in vec3 n; layout(location=2) in vec3 c; uniform mat4 M; uniform vec3 off; out vec3 v,vn,vc; void main(){v=p+off; vn=n; vc=c; gl_Position=M*vec4(v,1.);}`,
+`in vec3 v,vn,vc; out vec4 o; uniform float amb; uniform vec3 avg[6],lamp[12],bgc;
+${TONE}void main(){ vec3 N=normalize(vn), L=normalize(vec3(.45,-.6,.8)), c=vec3(0.);
+ for(int i=0;i<6;i++){ float a=radians(float(i)*60.+30.); vec3 d=vec3(cos(a)*26.,sin(a)*26.,40.)-v; float r=dot(d,d); c+=avg[i]*(max(dot(N,d/sqrt(r)),0.)*.9+.1)*1100./(r+700.); }
+ float f=1.; if(v.z<-61.4){ for(int i=0;i<12;i++){ float a=radians(floor(float(i)/2.)*60.+30.+(mod(float(i),2.)>.5?20.:-20.)); vec3 d=vec3(cos(a)*47.,sin(a)*47.,-20.)-v; c+=lamp[i]*max(dot(normalize(v.xy),vec2(cos(a),sin(a))),0.)*70./(dot(d,d)+160.); } f=1.-smoothstep(70.,330.,length(v.xy)); }
+ o=vec4(mix(bgc,tone(vc*(amb*(.35+.65*max(dot(N,L),0.))+c*1.1)),f),1.); }`);
+const pl = prog(`layout(location=0) in vec3 p; layout(location=1) in vec2 t; uniform mat4 M; out vec2 u; out vec3 v; void main(){u=t; v=p; gl_Position=M*vec4(p,1.);}`,
+`in vec2 u; in vec3 v; out vec4 o; uniform sampler2D tex; uniform vec3 lamp[12]; uniform float amb,nose;
+${TONE}void main(){ float k=floor(u.x), x=fract(u.x); vec2 w=vec2(x,u.y); vec3 c; vec3 red=vec3(.30,.025,.03);
+ if(w.x<0.||w.x>1.||w.y<0.||w.y>1.) c=red*(amb*1.1+.02); else { vec4 s=texture(tex,vec2((k+w.x)/6.,w.y)); vec3 l=vec3(0.);
+  for(int i=0;i<2;i++){ float d=(w.x-(i==0?.22:.78))*1.9; l+=lamp[int(k)*2+i]*lamp[int(k)*2+i]*exp(-d*d)*1.25; } l*=.62*(1.15-.4*w.y); float lum=max(l.r,max(l.g,l.b));
+  vec3 sky=vec3(.45,.49,.56)*amb*.5+l*1.25; c=mix(sky,vec3(.030,.024,.022)*(amb*1.4+.1)+l*.012,s.r); c=mix(c,vec3(1.,.80,.42)*(lum*2.6+.05)+amb*.2,s.g); c=mix(c,vec3(1.,.03,.015)*(nose+lum*1.6),s.b); }
+ o=vec4(tone(c),1.); }`);
+const pb = prog(`layout(location=0) in vec2 q; layout(location=1) in vec3 p; layout(location=2) in vec4 c; uniform mat4 M; uniform vec3 R,U,F; uniform vec2 S; out vec2 u; out vec4 k; void main(){u=q;k=c; float s=c.a>1.5?S.y*(c.a-1.)/4.:S.x; gl_Position=M*vec4(p+(R*q.x+U*q.y)*s-F*1.4,1.);}`,
+`in vec2 u; in vec4 k; out vec4 o; uniform float mode; void main(){ float r=length(u); if(r>1.||k.a<.5)discard; float e=1.-r; vec3 c; if(mode<.5){ if(k.a>1.5)discard; float core=smoothstep(.36,.12,r); c=k.rgb*(e*e*e*.9)+mix(k.rgb,vec3(max(k.r,max(k.g,k.b))),.45)*core; } else c=k.rgb*e*e*(k.a>1.5?.22:.12); o=vec4(c,1.); }`);
+const pd = prog(`layout(location=0) in vec2 q; layout(location=1) in vec3 p; layout(location=2) in vec4 c; uniform mat4 M; uniform vec3 R,U; out vec2 u; out vec3 ce; out vec4 k; void main(){u=q;k=c;ce=p; gl_Position=c.a>1.5?M*vec4(p+(R*q.x+U*q.y)*(c.a-1.),1.):vec4(2.,2.,2.,1.);}`,
+`in vec2 u; in vec3 ce; in vec4 k; out vec4 o; uniform mat4 M; uniform vec3 R,U,F; uniform float amb; ${TONE}
+void main(){ float r=dot(u,u); if(r>1.)discard; float z=sqrt(1.-r); vec3 n=R*u.x+U*u.y-F*z, w=ce+n*(k.a-1.); vec4 c=M*vec4(w,1.); gl_FragDepth=c.z/c.w*.5+.5; vec3 L=normalize(vec3(.45,-.6,.8));
+ float sp=pow(max(dot(n,normalize(L-F)),0.),60.); vec3 e=k.rgb*k.rgb*.75; vec3 g=vec3(.50,.47,.43)*amb*(.25+.75*max(dot(n,L),0.))+e*(.42+1.5*z*z*z)+vec3(sp)*(amb*.7+.05); o=vec4(tone(g),1.); }`);
+
+const buf = d => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(d), gl.STATIC_DRAW); return b; };
+const attr = (i, s, st, of, dv=0) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, s, gl.FLOAT, false, st*4, of*4); gl.vertexAttribDivisor(i, dv); };
+for (const f of faces) {
+  const mk = t => { const P = []; for (let i = 0; i < t.length; i += 2) P.push(t[i]*f.u[0]+f.n[0]*T/2, t[i]*f.u[1]+f.n[1]*T/2, t[i+1]); const v = gl.createVertexArray(); gl.bindVertexArray(v); buf(P); attr(0, 3, 3, 0); return {v, n: P.length/3}; };
+  f.body = mk(G.tris); { const sd = G.side[f.s < 0 ? 0 : 1]; f.silk = mk(sd.silk); f.gold = mk(sd.gold); }
+  f.oP = new Float32Array(f.leds.flatMap(l => [l.x, l.y, l.z])); f.oC = new Float32Array(N*3);
+}
+for (const f of faces) f.opp = faces.find(g => g.j === (f.j + f.s + 6)%6 && g.s === -f.s);
+const solid = V => { const a = gl.createVertexArray(); gl.bindVertexArray(a); buf(V); attr(0,3,9,0); attr(1,3,9,3); attr(2,3,9,6); return {a, n: V.length/9}; };
+const tri = (V, a, b, c, col) => { const e = b.map((x,i)=>x-a[i]), g = c.map((x,i)=>x-a[i]); let n = [e[1]*g[2]-e[2]*g[1], e[2]*g[0]-e[0]*g[2], e[0]*g[1]-e[1]*g[0]]; const L = Math.hypot(...n)||1; n = n.map(x=>x/L); for (const p of [a,b,c]) V.push(...p, ...n, ...col); };
+const quad3 = (V, a, b, c, d, col) => { tri(V, a, b, c, col); tri(V, a, c, d, col); };
+const edges = [0,1,2,3,4,5].map(k => { const V = [], u = dir(k*60*RAD), n = [-u[1], u[0]], pt = (s, z, d) => [s*u[0]+n[0]*d*T/2, s*u[1]+n[1]*d*T/2, z];
+  G.half.forEach((p, i) => { const b = G.half[(i+1)%G.half.length]; quad3(V, pt(p[0],p[1],1), pt(p[0],p[1],-1), pt(b[0],b[1],-1), pt(b[0],b[1],1), [.42,.36,.2]); }); return solid(V); });
+// 3D 프린팅 부품 (print_parts.py가 만든 실제 모양)
+const meshOf = f => { const V = []; for (const m of G.mesh) if (f(m.n)) for (let i = 0; i < m.t.length; i += 3) { const P = [0,1,2].map(k => m.v.slice(m.t[i+k]*3, m.t[i+k]*3+3)); tri(V, ...P, m.c); } return solid(V); };
+const collar = meshOf(n => n.startsWith("neck")), pot = meshOf(n => !n.startsWith("neck"));
+const floor = (() => { const V = [], s = 340; quad3(V, [-s,-s,-61.6], [s,-s,-61.6], [s,s,-61.6], [-s,s,-61.6], [.26,.17,.11]); return solid(V); })();
+// 랜턴 그림
+const lan = (() => { const P = []; for (let k = 0; k < 6; k++) { const q = (s, z) => { const n = dir((30+60*k)*RAD); return [n[0]*45.0-n[1]*s, n[1]*45.0+n[0]*s, z]; }, h = G.LW/2, a = q(-h,-34), b = q(h,-34), c = q(h,-34+G.LH), d = q(-h,-34+G.LH); const v = (p, x, y) => P.push(...p, k+x*.9999, y); v(a,0,0); v(b,1,0); v(c,1,1); v(a,0,0); v(c,1,1); v(d,0,1); }
+  const a = gl.createVertexArray(); gl.bindVertexArray(a); buf(P); attr(0,3,5,0); attr(1,2,5,3);
+  const c2 = document.createElement("canvas"), px = 14; c2.width = 6*G.LW*px; c2.height = G.LH*px; const g = c2.getContext("2d"); g.fillStyle = "#000"; g.fillRect(0,0,c2.width,c2.height); g.globalCompositeOperation = "lighter";
+  G.panels.forEach((p, i) => [["dark","#f00"],["bright","#0f0"],["nose","#00f"]].forEach(([k, col]) => { g.beginPath(); for (const r of p[k]) { r.forEach(([x, y], m) => { const X = (i*G.LW+x)*px, Y = (G.LH-y)*px; m ? g.lineTo(X, Y) : g.moveTo(X, Y); }); g.closePath(); } g.fillStyle = col; g.fill("evenodd"); }));
+  const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, c2); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); return {a, n: P.length/5, t}; })();
+const bb = gl.createVertexArray(); gl.bindVertexArray(bb); buf([-1,-1,1,-1,-1,1,1,1]); attr(0,2,2,0);
+const inst = gl.createBuffer(), idata = new Float32Array(all.length*7); gl.bindBuffer(gl.ARRAY_BUFFER, inst); gl.bufferData(gl.ARRAY_BUFFER, idata.byteLength, gl.DYNAMIC_DRAW); attr(1,3,7,0,1); attr(2,4,7,3,1);
+
+// ---------- 카메라
+const view0 = {yaw: +(q.get("yaw") ?? 100), pitch: +(q.get("pitch") ?? 9), dist: +(q.get("dist") ?? 570)}; let cam = {...view0}, spin = q.get("spin") !== "0", drag = null;
+cv.addEventListener("pointerdown", e => { drag = [e.clientX, e.clientY]; cv.setPointerCapture(e.pointerId); });
+cv.addEventListener("pointermove", e => { if (!drag) return; cam.yaw -= (e.clientX-drag[0])*.4; cam.pitch = clamp(cam.pitch + (e.clientY-drag[1])*.3, -5, 88); drag = [e.clientX, e.clientY]; });
+cv.addEventListener("pointerup", () => drag = null); cv.addEventListener("pointercancel", () => drag = null);
+cv.addEventListener("wheel", e => { e.preventDefault(); cam.dist = clamp(cam.dist*Math.exp(e.deltaY*.001), 130, 900); }, {passive:false});
+const setSpin = () => $("spin").setAttribute("aria-pressed", spin); setSpin();
+$("spin").onclick = () => { spin = !spin; setSpin(); }; $("reset").onclick = () => cam = {...view0};
+const mul = (a, b) => { const o = new Float32Array(16); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) for (let k = 0; k < 4; k++) o[j*4+i] += a[k*4+i]*b[j*4+k]; return o; }, dot = (a, b) => a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+const exOff = j => { const e = +$("ex").value, d = dir(j*60*RAD); return [d[0]*e*.45, d[1]*e*.45, e*1.1]; };                    // 날개를 위로 뽑아 바깥으로 벌린다
+
+// ---------- 매 프레임
+const MASK = {green: [.018,.13,.05], white: [.72,.73,.72], navy: [.012,.030,.10]}, SNOW = [.82,.85,.88], TIN = [.72,.74,.78];
+let t0 = performance.now(), tPrev = 0, stat = 0; const fixed = q.get("t");
+function frame(now) {
+  let t = fixed !== null ? +fixed : (now-t0)/1000; const dt = Math.min(.1, Math.max(0, t-tPrev)); tPrev = t;
+  let name, song; if (jam >= 0 && now-jam0 > G.songs[jam].len*1000) { jam = -1; sound = false; hush(); $("snd").setAttribute("aria-pressed", false); $("snd").textContent = "듣기"; t0 = now; tPrev = 0; t = 0; }
+  if (jam >= 0) { name = "캐럴"; song = jam; t = Math.max(0, now-jam0)/1000; } else [name, song, t] = pick(fx.value, t); music(name, song, t);
+  const bells = name === "캐럴" ? carol(G.songs[song], t) : null; let sum = 0; for (const l of all) { l.c = FX[name](l, t, bells).map(v => clamp(v, 0, 1)); sum += (l.big ? 11.5 : 5)*(l.c[0]+l.c[1]+l.c[2]); }
+  const lamps = lantern(name, t); for (const c of lamps) sum += 12*(Math.min(1, c[0])+Math.min(1, c[1])+Math.min(1, c[2]));
+  const want = sum, lim = +$("lim").value, k = Math.min(1, lim/Math.max(1, want)), avg = new Float32Array(18), g = v => Math.pow(v*k, .62)*1.25;
+  let i = 0; for (const f of faces) { const eo = exOff(f.j); f.leds.forEach((l, m) => { const c = [g(l.c[0]), g(l.c[1]), g(l.c[2])], w = l.big ? 1.7 : 1; f.oC.set([c[0]*w, c[1]*w, c[2]*w], m*3); const sec = (f.j + (f.s > 0 ? 0 : 5))%6; if (l.h < .6) for (let a = 0; a < 3; a++) avg[sec*3+a] += c[a]*w/N*1.5; idata.set([l.x+eo[0], l.y+eo[1], l.z+eo[2], ...c, l.big ? 1+l.rad : 1], i*7); i++; }); }
+  const ex = +$("ex").value, lampF = new Float32Array(lamps.flatMap(c => c.map(g)));
+  if (spin && !drag && fixed === null) cam.yaw -= dt*360/60;                    // 구경하기 좋게 돌린다. 실물은 돌지 않는다
+  const dpr = Math.min(devicePixelRatio||1, 1.75), W = Math.round(innerWidth*dpr), H = Math.round(innerHeight*dpr); if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+  const a = cam.yaw*RAD, p = cam.pitch*RAD, narrow = innerWidth <= 640 && $("ui").style.display !== "none", D = cam.dist*(W < H ? Math.min(1.7, H/W*.85) : 1)*(1+ex*.008), tgt = [0,0,38+ex*.6], F = [-Math.cos(p)*Math.cos(a), -Math.cos(p)*Math.sin(a), -Math.sin(p)], eye = tgt.map((x, i) => x-F[i]*D);
+  const R = [-Math.sin(a), Math.cos(a), 0], U = [R[1]*F[2]-R[2]*F[1], R[2]*F[0]-R[0]*F[2], R[0]*F[1]-R[1]*F[0]];
+  const V = new Float32Array([R[0],U[0],-F[0],0, R[1],U[1],-F[1],0, R[2],U[2],-F[2],0, -dot(R,eye),-dot(U,eye),dot(F,eye),1]);
+  const f1 = 1/Math.tan(14*RAD), zn = 30, zf = 2600, M = mul(new Float32Array([f1*H/W,0,0,0, 0,f1,0,0, 0,narrow ? -.38 : 0,(zf+zn)/(zn-zf),-1, 0,0,2*zf*zn/(zn-zf),0]), V);
+  const room = +$("room").value/100, amb = room*room*2.6+.004, bg = room*room*.15+.006, bgc = [bg*.95, bg, bg*1.35];
+  gl.depthMask(true); gl.viewport(0,0,W,H); gl.clearColor(...bgc, 1); gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT); gl.enable(gl.DEPTH_TEST); gl.disable(gl.BLEND);
+  const draw = s => { gl.bindVertexArray(s.a); gl.drawArrays(gl.TRIANGLES, 0, s.n); };
+  gl.useProgram(ps.p); gl.uniformMatrix4fv(ps.u.M, false, M); gl.uniform1f(ps.u.amb, amb); gl.uniform3fv(ps.u.avg, avg); gl.uniform3fv(ps.u.lamp, lampF); gl.uniform3f(ps.u.off, 0,0,0); gl.uniform3fv(ps.u.bgc, bgc); draw(floor); draw(pot);
+  edges.forEach((s, j) => { gl.uniform3fv(ps.u.off, exOff(j)); draw(s); }); gl.uniform3f(ps.u.off, 0,0,ex*2.2); draw(collar);
+  gl.useProgram(pl.p); gl.uniformMatrix4fv(pl.u.M, false, M); gl.uniform1f(pl.u.amb, amb); gl.uniform3fv(pl.u.lamp, lampF); gl.uniform1f(pl.u.nose, .35+.25*Math.sin(t*4)); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, lan.t); gl.uniform1i(pl.u.tex, 0); draw(lan);
+  gl.useProgram(pf.p); gl.uniformMatrix4fv(pf.u.M, false, M); gl.uniform1f(pf.u.amb, amb); gl.uniform3fv(pf.u.eye, eye);
+  for (const f of faces) { gl.uniform3fv(pf.u.off, exOff(f.j)); gl.uniform3fv(pf.u.n, f.n); gl.uniform3fv(pf.u.fn, f.opp.n); gl.uniform3fv(pf.u.oP, f.oP); gl.uniform3fv(pf.u.oC, f.oC); gl.uniform3fv(pf.u.fP, f.opp.oP); gl.uniform3fv(pf.u.fC, f.opp.oC);
+    for (const [m, col, lift] of [[f.body, MASK[$("mask").value], 0], [f.silk, SNOW, .12], [f.gold, TIN, .13]]) { gl.uniform3fv(pf.u.base, col); gl.uniform1f(pf.u.met, col === TIN ? 1 : 0); gl.uniform1f(pf.u.lift, lift); gl.bindVertexArray(m.v); gl.drawArrays(gl.TRIANGLES, 0, m.n); } }
+  gl.bindVertexArray(bb); gl.bindBuffer(gl.ARRAY_BUFFER, inst); gl.bufferSubData(gl.ARRAY_BUFFER, 0, idata);
+  gl.useProgram(pd.p); gl.uniformMatrix4fv(pd.u.M, false, M); gl.uniform3fv(pd.u.R, R); gl.uniform3fv(pd.u.U, U); gl.uniform3fv(pd.u.F, F); gl.uniform1f(pd.u.amb, amb); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, all.length);
+  gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.depthMask(false); gl.useProgram(pb.p); gl.uniformMatrix4fv(pb.u.M, false, M); gl.uniform3fv(pb.u.R, R); gl.uniform3fv(pb.u.U, U); gl.uniform3fv(pb.u.F, F);
+  gl.uniform2f(pb.u.S, 3.2, 3.2); gl.uniform1f(pb.u.mode, 0); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, all.length);
+  gl.uniform2f(pb.u.S, 13, 20); gl.uniform1f(pb.u.mode, 1); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, all.length);
+  if (fixed !== null || now-stat > 250) { stat = now; const ma = want*k; $("n").textContent = `작은 ${all.length-bigs.length} + 큰 ${bigs.length} + 랜턴 ${LAMPS}`; $("ma").textContent = Math.round(ma)+" mA"; $("run").textContent = "약 "+(3000*.85/(ma+250)).toFixed(1)+"시간"; $("limo").textContent = lim+" mA"; $("roomo").textContent = $("room").value+"%"; }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
