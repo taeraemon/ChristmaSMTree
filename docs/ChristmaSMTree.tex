@@ -15,11 +15,11 @@
 \usepackage{circuitikz}
 \usepackage[colorlinks,urlcolor=tree,linkcolor=black]{hyperref}
 
-\newcommand\fontroot{C:/Users/tykim/fonts/antares/}
-\setmainfont{Aptos}[Path=\fontroot aptos/, Extension=.ttf, UprightFont=*, BoldFont=*-Bold, ItalicFont=*-Italic]
+% 글꼴은 따로 설치하지 않는 Windows 기본 글꼴만 쓴다: Segoe UI(영문), 맑은 고딕(한글), Consolas(고정폭).
+\setmainfont{segoeui}[Extension=.ttf, BoldFont=segoeuib, ItalicFont=segoeuii, BoldItalicFont=segoeuiz]
 \setmonofont{consola}[Extension=.ttf, BoldFont=consolab, Scale=0.95]
-\setCJKmainfont{NanumSquareR}[Path=\fontroot, Extension=.otf, BoldFont=NanumSquareB]
-\setCJKmonofont{NanumSquareR}[Path=\fontroot, Extension=.otf]
+\setCJKmainfont{malgun}[Extension=.ttf, BoldFont=malgunbd]
+\setCJKmonofont{malgun}[Extension=.ttf]
 \xeCJKsetup{CJKspace=true, CJKglue=\nobreak\hskip 0pt, CJKecglue=\nobreak\hskip 0pt}
 
 \definecolor{tree}{HTML}{1F7A43}
