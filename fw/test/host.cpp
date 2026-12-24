@@ -15,7 +15,7 @@ static void draw(Fx fx, const Scene& s) { memset((void*)tree, 0, sizeof tree); m
 static float amps() { float ma = 0; auto sum = [](const Rgb& c) { return (float)c.r + (float)c.g + (float)c.b; }; for (int j = 0; j < HALVES; j++) for (int i = 0; i < PER_HALF; i++) ma += FACES * sum(tree[j][i]) * (LEDS[j][i].big ? 11.5f : 5); for (Rgb& c : lamp) ma += sum(c) * 12; return ma; }          // finish와 따로 센 전류
 
 static void effects() {
-    const char* N[] = {"꼬마전구", "산타 썰매", "함박눈", "촛불", "캐럴", "점등식"};
+    const char* N[] = {"꼬마전구", "산타 썰매", "함박눈", "촛불", "캐럴", "점등식", "반짝임", "올라가는 빛", "눈", "하얀 숨결", "황금 물결", "반딧불이"};
     for (int f = 0; f < FX_COUNT; f++) {
         float sum = 0, peak = 0, raw = 0, off = 0, capped = 0; int k = 0;
         for (float t = 0; t < 120; t += .02f, k++) {
@@ -28,8 +28,9 @@ static void effects() {
     for (int j = 0; j < HALVES; j++) for (Rgb& c : tree[j]) c = {1, 1, 1};
     for (Rgb& c : lamp) c = {1, 1, 1};
     float all = amps(); finish(1, 900, 900, tree, lamp); printf("전부 흰색       %4.0f mA -> %4.0f mA, 까맣게 켜 두기만 해도 %.0f mA\n", all, amps(), chip_ma()); check(amps() < 900.5f, "흰색 전류 제한");
-    double loop = 0; for (int c = 0; c < SONGS; c++) loop += SONG[c].len + 78; int seen = 0;                                   // 차례로 보기가 빈틈없이 이어지는지
-    for (double t = .0123; t < loop; t += .05) { Pick a = pick(FX_COUNT, t), b = pick(FX_COUNT, t + loop * 1000); seen |= 1 << a.fx; check(a.fx == b.fx && a.song == b.song && fabsf(a.t - b.t) < .01f, "차례로 보기의 순서"); } check(seen == 63, "차례로 보기");
+    double rest = 0; for (float len : FX_LEN) rest += len;
+    double loop = 0; for (int c = 0; c < SONGS; c++) loop += SONG[c].len + rest; int seen = 0;                                   // 차례로 보기가 빈틈없이 이어지는지
+    for (double t = .0123; t < loop; t += .05) { Pick a = pick(FX_COUNT, t), b = pick(FX_COUNT, t + loop * 1000); seen |= 1 << a.fx; check(a.fx == b.fx && a.song == b.song && fabsf(a.t - b.t) < .01f, "차례로 보기의 순서"); } check(seen == (1 << FX_COUNT) - 1, "차례로 보기");
 }
 
 static void signal() {                                                 // SPI 데이터를 LED처럼 읽어 본다

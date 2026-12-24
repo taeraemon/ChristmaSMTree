@@ -27,5 +27,5 @@ struct Buzzer {
     int find(int ms) const { int i = -1; while (i + 1 < count && hit[i + 1].ms <= ms) i++; return i; }                                          // 지금 울리는 음. 아직이면 -1
     struct Tone { float hz = 2000, amp = 0, tau = 1; float at(float s) const { return amp * expf(-s / tau); } };                               // 튕긴 지 s초 된 소리의 세기(0~1)
     static Tone tone(const Hit& h) { float f = 440 * powf(2, (h.midi - 69) / 12.f); return {f, powf(h.vel / 127.f, 1.5f), .42f * sqrtf(2700 / f)}; }          // 높은 음이 빨리 사그라든다
-    static float volume(int v) { return v > 0 ? .055f * powf(18, v / 10.f) : 0; }                                                              // 소리 크기 1~10 -> 0.07~0.99
+    static float volume(int v) { return v > 0 ? .004f * powf(250, v / 100.f) : 0; } // 0~100, 작은 소리부터 세밀하게
 };

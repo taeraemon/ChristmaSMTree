@@ -71,16 +71,17 @@ static void put_frame(const Rgb tree[HALVES][PER_HALF], const Rgb lamp[LAMPS]) {
 
 // ---------- 버저: 그리는 쪽이 곡과 시작 시각을 정하면 거기에 맞춰 연주한다
 static std::atomic<int64_t> g_cue{0};                                  // 시작 시각(us) x 256 + 곡 번호 + 1. 0이면 멈춤
-static int64_t cue(int song, int64_t t0) { return t0 * 256 + song + 1; }
+static int64_t cue(int song, int64_t t0, bool slow = false) { return t0 * 256 + song + 1 + (slow ? 128 : 0); }
 static void sound_task(void*) {
     ledc_timer_config_t tc = {}; tc.speed_mode = LEDC_LOW_SPEED_MODE; tc.duty_resolution = LEDC_TIMER_13_BIT; tc.timer_num = LEDC_TIMER_0; tc.freq_hz = 2700; tc.clk_cfg = LEDC_USE_APB_CLK; ESP_ERROR_CHECK(ledc_timer_config(&tc));
     ledc_channel_config_t cc = {}; cc.gpio_num = PIN_BUZZ; cc.speed_mode = LEDC_LOW_SPEED_MODE; cc.channel = LEDC_CHANNEL_0; cc.timer_sel = LEDC_TIMER_0; ESP_ERROR_CHECK(ledc_channel_config(&cc));          // 듀티 0이면 늘 0 V라 코일에 전류가 흐르지 않는다
     static Buzzer b; Buzzer::Tone tone; int64_t seen = 0, t0 = 0; int cur = -1, last = 0, vol = 0; float gain = 0, loud = 0;
     for (;; vTaskDelay(pdMS_TO_TICKS(seen || last ? 4 : 10))) {
-        if (int64_t q = g_cue; q != seen) { seen = q; if (q) { b.load(SONG[(q & 255) - 1]); t0 = q >> 8; cur = -1; gain = 1; } }
-        int64_t t = now_us(); if (!seen) gain *= .94f; else if (int i = b.find((int)((t - t0) / 1000)); i != cur) { cur = i; if (i >= 0) { tone = Buzzer::tone(b.hit[i]); ledc_set_freq(LEDC_LOW_SPEED_MODE, LEDC_TIMER_0, (uint32_t)(tone.hz + .5f)); } }          // 멈추면 0.3초 동안 사그라든다
+        if (int64_t q = g_cue; q != seen) { seen = q; if (q) { b.load(SONG[(q & 127) - 1]); t0 = q >> 8; cur = -1; gain = 1; } }
+        int64_t elapsed = now_us() - t0; if (seen & 128) elapsed = elapsed * 5 / 6;
+        if (!seen) gain *= .94f; else if (int i = b.find((int)(elapsed / 1000)); i != cur) { cur = i; if (i >= 0) { tone = Buzzer::tone(b.hit[i]); ledc_set_freq(LEDC_LOW_SPEED_MODE, LEDC_TIMER_0, (uint32_t)(tone.hz + .5f)); } }          // 멈추면 0.3초 동안 사그라든다
         if (int v = g_vol; v != vol) vol = v, loud = Buzzer::volume(v);
-        float a = cur < 0 ? 0 : tone.at((t - t0 - b.hit[cur].ms * 1000LL) * 1e-6f) * loud * gain; int duty = (int)(std::min(1.f, a) * Buzzer::DUTY * 8192);
+        float a = cur < 0 ? 0 : tone.at((elapsed - b.hit[cur].ms * 1000LL) * 1e-6f) * loud * gain; int duty = (int)(std::min(1.f, a) * Buzzer::DUTY * 8192);
         if (duty != last) { last = duty; ledc_set_duty(LEDC_LOW_SPEED_MODE, LEDC_CHANNEL_0, duty); ledc_update_duty(LEDC_LOW_SPEED_MODE, LEDC_CHANNEL_0); }
     }
 }
@@ -103,7 +104,7 @@ static void draw_task(void*) {
         else if (g_hello) { p = {LIGHTUP, SONGS, (t - start) * 1e-6f}; loud = true; if (p.t > 9.5f) { g_hello = false; start = t; } }
         else { p = pick(want, (t - start) * 1e-6); loud = p.fx == BELLS && (want == BELLS || g_rot); zero = t - (int64_t)(p.t * 1e6); }
         bool lit = g_on && !g_low && !g_halt; if (p.fx != cur.fx || (p.fx == BELLS && p.song != cur.song) || llabs(zero - zero0) > 200000) { old = cur; cut = t; zero0 = zero; } cur = p;          // 같은 효과라도 시간이 건너뛰면 새 장면으로 본다
-        g_cue = loud && lit && g_vol > 0 && !g_ota ? cue(p.song, zero0) : 0;
+        g_cue = playing >= 0 && lit && g_vol > 0 && !g_ota ? cue(playing, play0) : 0; // 직접 고른 곡만 재생
         auto scene = [](const Pick& q) { Scene s; s.t = ticks(q.t); if (q.fx == BELLS) carol(s, SONG[q.song], s.t); return s; };
         memset((void*)tree, 0, sizeof tree); memset((void*)lamp, 0, sizeof lamp); slide(fade, lit, dt / .8f);                              // 부드럽게 켜고 끈다
         if (fade > 0) {
@@ -112,8 +113,9 @@ static void draw_task(void*) {
             float g = (t - g_gauge) * 1e-6f; if (g < 1.1f) gauge(g_level / 100., Q(1) - fxm::smooth(.7, 1.1, (double)g), tree);
         }
         bool show = t < g_bar && !g_halt; int pct = g_pct; poor = lit && (g_usb ? g_cell == Supply::BAD : pct < (poor ? 18 : 15)); slide(bar, show, dt / .3f); slide(warn, poor, dt / .3f);                        // 배터리 눈금과, 15% 아래에서 4초에 한 번 빨갛게 숨 쉬는 가운데 창
+        brighten_lantern(lamp);
         float own = charge(pct, (double)bar, (double)(warn * fade), Q(.5) - Q(.5) * fxm::sn((Arc)((uint64_t)(t % 4000000) * 4294967296ULL / 4000000) + degrees(90)), lamp, over);
-        cap += .15f * (g_cap - cap); g_ma = (int)(own + finish(fade * fade * g_level / 100.f, g_limit, std::max(10.f, std::min<float>(cap, g_limit) - own), tree, lamp)); for (int i = 0; i < LAMPS; i++) add(lamp[i], over[i], 1);
+        cap += .15f * (g_cap - cap); g_ma = (int)(own + finish_window(fade * fade * g_level / 100.f, fade * fade, std::max(0.f, g_limit - own), std::max(0.f, cap - own), tree, lamp)); for (int i = 0; i < LAMPS; i++) add(lamp[i], over[i], 1);
         bool blink = g_low && !g_halt && fade <= 0 && (t / 1000) % 4000 < 250; if (blink) for (int j = 0; j < HALVES; j++) for (int i = 0; i < PER_HALF; i++) if (LEDS[j][i].star) tree[j][i] = {.10, 0, 0};          // 배터리 부족: 별만 빨갛게 깜빡
         put_frame(tree, lamp); g_want = lit || fade > 0 || blink || show || bar > 0;
     }
@@ -160,9 +162,9 @@ static void ui_task(void*) {
         esp_task_wdt_reset(); int m = mode.poll(), f = fx.poll(); if (!g_on) f = 0;          // 잠들면 EFFECT로 깨울 수 없으니, 깨어 있을 때도 꺼진 트리는 MODE로만 켠다
         if (m || f) { seen_phone(); if (!web::live) web::power(true); }                    // 버튼을 누르면 꺼졌던 Wi-Fi도 다시 켜진다
         if (m == 2) { turn(!g_on); g_timed = false; } else if (m && !g_on) turn(true);
-        else if (m == 1) { if (g_play >= 0) g_play = -1; else g_fx = (g_fx + 1) % (FX_COUNT + 1); g_dirty = now_us(); }
+        else if (m == 1) { if (g_play >= 0) g_play = -1; else { int fx = g_fx; g_fx = fx >= LIGHTUP && fx < FIREFLIES ? fx + 1 : LIGHTUP; } g_dirty = now_us(); }
         else if (f == 1) { int l = g_level; g_level = l < 20 ? 30 : l < 45 ? 60 : l < 80 ? 100 : 15; g_gauge = g_dirty = now_us(); g_ask = 3; }
-        else if (f == 2) { if (g_play >= 0) g_play = -1; else { if (g_vol == 0) g_vol = 4; g_play = tune++ % SONGS; } }
+        else if (f == 2) { if (g_play >= 0) g_play = -1; else { if (g_vol == 0) g_vol = 25; g_play = tune++ % SONGS; } }
         if (g_dirty && since(g_dirty) > 2) { g_dirty = 0; store(); }                                                         // 마지막으로 바꾼 지 2초 뒤에 저장
         if (float v = volt(VBAT, 4); v > 1000) sum += v, n++, lo = std::min(lo, v), hi = std::max(hi, v);                    // 배터리가 없을 때의 톱니를 놓치지 않게 자주 잰다
         ma += g_ma * .1f; if (++tick % 10) continue;
@@ -178,7 +180,7 @@ static void ui_task(void*) {
         float on = since(g_since); int h = g_timer; if (g_on) g_timed = false; if (g_on && h && on > h * 3600) { turn(false); g_timed = true; on = 0; }
         float next = g_timed && g_daily && h ? (24 - h) * 3600.f : 0; if (!g_on && next && on > next) { turn(true); g_timed = false; on = 0; }
         // Wi-Fi: 배터리로 쓸 때 10분 동안 아무도 없으면 끈다
-        if (tick % 100 == 0) { if (web::phones()) seen_phone(); if (g_usb) web::power(true); else if (since(g_phone) > 600) web::power(false); }
+        if (tick % 100 == 0) { if (web::phones()) seen_phone(); if (g_usb || web::has_saved()) web::power(true); else if (since(g_phone) > 600) web::power(false); }
         if (!sure && now_us() > 20000000 && web::live) { sure = true; esp_ota_mark_app_valid_cancel_rollback(); }                          // 20초 동안 잘 돌면 새 펌웨어를 믿는다
         // 잠들기
         if (g_usb || g_ota || mode.down || fx.down || g_ask || now_us() < g_bar) continue;

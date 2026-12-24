@@ -32,8 +32,8 @@ struct Rgb { Q r, g, b; };
 inline void add(Rgb& c, const Rgb& d, Q k) { c.r.v += (d.r * k).v; c.g.v += (d.g * k).v; c.b.v += (d.b * k).v; }
 constexpr Rgb WARM{1, .50, .15}, GOLD{1, .43, .05}, CANDLE{1, .30, .03}, RED{1, .018, .012}, GREEN{.03, .72, .06}, AMBER{1, .30, 0}, SNOW{.72, .84, 1}, DEER{1, .34, .05}, ORN[3] = {RED, GOLD, GREEN};
 
-enum Fx { BULBS, SANTA, SNOWFALL, CANDLES, BELLS, LIGHTUP, FX_COUNT };
-constexpr float FX_LEN[FX_COUNT] = {14, 19, 14, 14, 0, 17};           // 차례로 보기에서 효과마다 머무는 시간(초). 캐럴은 곡 길이만큼
+enum Fx { BULBS, SANTA, SNOWFALL, CANDLES, BELLS, LIGHTUP, FESTIVE, SPIRAL, SOFT_SNOW, WHITE_BREATH, GOLD_WAVE, FIREFLIES, FX_COUNT };
+constexpr float FX_LEN[FX_COUNT] = {14, 19, 14, 14, 0, 17, 14, 14, 14, 14, 14, 14};
 constexpr double RIDE = 4.5, FLY = 9, FIN = 5.5;                      // 산타: 랜턴 한 바퀴, 나무 오르기, 마무리
 
 using Arc = uint32_t;                                                  // 각도. 한 바퀴가 2^32이라 넘치면 저절로 0도부터 다시 센다
@@ -74,6 +74,79 @@ inline Q root(Q x) { uint32_t n = (uint32_t)x.v << 10, r = 0; for (uint32_t b = 
 inline Q ipow(Q v, int p) { Q r = 1; for (; p; p >>= 1) { if (p & 1) r = r * v; if (p > 1) v = v * v; } return r; }
 // 반짝임의 때: 시각 부분은 한 번만 셈하고 LED마다 곱셈 두 번이면 된다
 struct Twinkle { Arc a; uint32_t w; Twinkle(Tick t) : a(at(t, .7)), w((uint32_t)((uint64_t)t * (uint32_t)(1.3 / TAU * 1048576 + .5) >> 20)) {} Q operator()(const Dot& l, int p = 8) const { return ipow(std::max(Q(0), sn(a + (Arc)((uint64_t)l.k * w >> 20) + by(l.k2, 50))), p); } };
+struct Festive {
+    Arc pace[4], shimmer;
+    Festive(Tick t) : pace{at(t, 1.7), at(t, 2.3), at(t, 3.1), at(t, 4.6)}, shimmer(at(t, 6.0)) {}
+    Rgb operator()(const Dot& l) const {
+        constexpr Rgb ivory{1, .28, .07}, champagne{1, .17, .025}, pearl{1, .39, .14};
+        Rgb c{};
+        if (l.star) { add(c, pearl, 1); return c; }
+        unsigned shade = (l.k >> 24) % 10;
+        const Rgb& color = shade < 6 ? ivory : shade < 8 ? pearl : champagne;
+        unsigned rate = (l.k >> 16) & 7;
+        Q spark = ipow(std::max(Q(0), sn(pace[rate < 3 ? 0 : rate < 6 ? 1 : rate == 6 ? 2 : 3] + by(l.k, 70))), 5);
+        Q glint = ipow(std::max(Q(0), sn(shimmer + by(l.k2, 90))), 10);
+        Q brightness = Q(.08) + Q(.68) * spark + Q(.20) * glint;
+        if (!l.big && !l.star) brightness = std::min(Q(1), brightness * Q(1.4));
+        add(c, color, brightness);
+        return c;
+    }
+};
+// 빛의 선이 트리를 감으며 아래에서 위로 올라간다.
+struct Spiral {
+    Q head, fade;
+    Spiral(Tick t) {
+        Q s = Q::raw((int32_t)(t % (6 * SEC) >> 4));
+        head = s * Q(.21) - Q(.10); fade = Q(1) - smooth(5.25, 6, s);
+    }
+    Rgb operator()(const Dot& l) const {
+        Rgb c{};
+        if (l.star) { add(c, {1, .55, .05}, 1); return c; }
+        Arc angle = (Arc)((uint64_t)(uint32_t)l.h.v * 9u << 15);
+        Q around = Q::raw((int32_t)((int64_t)(int32_t)(l.az - angle) * (360 << 16) >> 32));
+        Q behind = head - l.h;
+        Q line = gauss(around, 25) * smooth(-.03, .05, behind) * (Q(1) - smooth(.05, .16, behind)) * fade;
+        Q tip = gauss(l.h - head, .05) * gauss(around, 32) * fade;
+        add(c, {1, .36, .07}, .08);
+        add(c, {1, .005, .002}, Q(.78) * line + Q(.20) * tip);
+        return c;
+    }
+};
+struct SoftSnow {
+    Tick t;
+    SoftSnow(Tick time) : t(time) {}
+    Rgb operator()(const Dot& l) const {
+        Rgb c{}; if (l.star) { add(c, {1, .86, .78}, .8); return c; }
+        uint32_t offset = (uint32_t)l.col * 337u % 1024u;
+        uint32_t p = (uint32_t)(((uint64_t)t * 1024 / (7 * SEC) + offset) % 1280);
+        Q y = Q(1.12) - Q::raw((int32_t)p * 64);
+        Q flake = gauss(l.h - y, .07);
+        add(c, {1, .91, .88}, Q(.045) + Q(.85) * flake);
+        return c;
+    }
+};
+struct WhiteBreath {
+    Q level, tint;
+    WhiteBreath(Tick t) : level(Q(.38) + Q(.28) * sn(at(t, .55))), tint(Q(.5) + Q(.5) * sn(at(t, .19))) {}
+    Rgb operator()(const Dot&) const { return {level, level * (Q(.90) + Q(.04) * tint), level * (Q(.83) + Q(.15) * tint)}; }
+};
+// 따뜻한 빛의 물결과, 천천히 떠오르는 반딧불이
+struct GoldWave {
+    Arc phase;
+    GoldWave(Tick t) : phase(at(t, 1.0)) {}
+    Rgb operator()(const Dot& l) const {
+        Q wave = Q(.5) + Q(.5) * sn(phase - (Arc)((uint64_t)(uint32_t)l.h.v * 3u << 15));
+        Rgb c{}; add(c, {1, .58, .28}, Q(.12) + Q(.70) * wave * wave); return c;
+    }
+};
+struct Fireflies {
+    Arc phase[3];
+    Fireflies(Tick t) : phase{at(t, 1.4), at(t, 2.2), at(t, 3.1)} {}
+    Rgb operator()(const Dot& l) const {
+        Q spark = ipow(std::max(Q(0), sn(phase[(l.k >> 20) % 3] + by(l.k2, 80))), 8);
+        Rgb c{}; add(c, l.star ? Rgb{1, .68, .35} : Rgb{1, .45, .15}, l.star ? Q(.8) : Q(.025) + Q(.85) * spark); return c;
+    }
+};
 struct Flicker { Arc a, b, c; Flicker(Tick t) : a(at(t, 7.3)), b(at(t, 12.7)), c(at(t, 3.1)) {} Q operator()(const Dot& l) const { return Q(.72) + Q(.16) * sn(a + by(l.k, 40)) + Q(.12) * sn(b + by(l.k2, 60)) * sn(c + by(l.k, 9)); } };
 struct WarmTree {
     Twinkle tw; Arc star, big; WarmTree(Tick t) : tw(t), star(at(t, 2)), big(at(t, .8)) {}
@@ -153,12 +226,15 @@ struct Bells {
     }
 };
 struct Lightup {
-    WarmTree warm; Q f, out;
-    Lightup(Tick t) : warm(t) { Q s = Q::raw((int32_t)(t % (17 * SEC) >> 4)); f = s * .22; out = Q(1) - smooth(15, 17, s); }
+    Twinkle tw; Arc star; Q f, out;
+    Lightup(Tick t) : tw(t), star(at(t, 1.4)) { Q s = Q::raw((int32_t)(t % (17 * SEC) >> 4)); f = s * .22; out = Q(1) - smooth(15, 17, s); }
     Rgb operator()(const Dot& l) const {
-        Q d = f - (l.star ? Q(1.12) : l.h); Rgb c;
-        if (d < -.12) { c = {0, .001, .004}; add(c, SNOW, Q(.05) * warm.tw(l, 20)); return c; }
-        c = warm(l, smooth(0, .35, d) * out); add(c, l.star ? GOLD : WARM, gauss(d, .06) * (l.k > (uint32_t)(.35 * 4294967296.0) ? Q(1) : Q(.2)) + (l.star ? Q(1.4) * gauss(d - .1, .25) : Q(0))); return c;
+        Rgb c;
+        if (l.star) { add(c, GOLD, Q(.50) + Q(.35) * sn(star)); return c; }
+        Q d = f - l.h;
+        if (d < -.12) { add(c, WARM, Q(.025) * tw(l, 20)); return c; }
+        add(c, WARM, (Q(.13) + Q(.75) * tw(l)) * smooth(0, .35, d) * out + gauss(d, .06) * (l.k > (uint32_t)(.35 * 4294967296.0) ? Q(1) : Q(.2)));
+        return c;
     }
 };
 }  // namespace fxm
@@ -199,7 +275,7 @@ template <class F> inline void each(const F& f, Q w, Rgb tree[HALVES][PER_HALF])
 inline void paint(Fx fx, const Scene& s, Q w, Rgb tree[HALVES][PER_HALF], Rgb lamp[LAMPS]) {
     switch (fx) {
         case BULBS: { fxm::WarmTree f(s.t); each([&](const fxm::Dot& l) { return f(l, 1); }, w, tree); break; } case SANTA: each(fxm::Santa(s.t), w, tree); break; case SNOWFALL: each(fxm::Snowfall(s.t), w, tree); break;
-        case CANDLES: each(fxm::Candles(s.t), w, tree); break; case BELLS: each(fxm::Bells(s), w, tree); break; default: each(fxm::Lightup(s.t), w, tree);
+        case CANDLES: each(fxm::Candles(s.t), w, tree); break; case BELLS: each(fxm::Bells(s), w, tree); break; case FESTIVE: each(fxm::Festive(s.t), w, tree); break; case SPIRAL: each(fxm::Spiral(s.t), w, tree); break; case SOFT_SNOW: each(fxm::SoftSnow(s.t), w, tree); break; case WHITE_BREATH: each(fxm::WhiteBreath(s.t), w, tree); break; case GOLD_WAVE: each(fxm::GoldWave(s.t), w, tree); break; case FIREFLIES: each(fxm::Fireflies(s.t), w, tree); break; default: each(fxm::Lightup(s.t), w, tree);
     }
     for (int i = 0; i < LAMPS; i++) { Rgb c = lantern(fx, i, s.t); add(lamp[i], {std::min(Q(1), c.r), std::min(Q(1), c.g), std::min(Q(1), c.b)}, w); }
 }
@@ -228,4 +304,19 @@ inline float finish(float level, float limit, float cap, Rgb tree[HALVES][PER_HA
     for (int j = 0; j < HALVES; j++) for (int i = 0; i < PER_HALF; i++) { Rgb& c = tree[j][i]; c = {c.r * k, c.g * k, c.b * k}; }
     for (int i = 0; i < LAMPS; i++) { Rgb& c = lamp[i]; c = {c.r * k, c.g * k, c.b * k}; }
     return ma * g;
+}
+
+// 창은 색을 유지하며 최대 밝기로, 전력이 부족하면 안전 제한을 우선한다.
+inline void brighten_lantern(Rgb lamp[LAMPS]) {
+    for (int i = 0; i < LAMPS; i++) lamp[i] = {1, .68, .43};
+}
+inline float finish_window(float level, float fade, float limit, float cap, Rgb tree[HALVES][PER_HALF], Rgb lamp[LAMPS]) {
+    float requested = 0;
+    for (int i = 0; i < LAMPS; i++) requested += ((float)lamp[i].r + (float)lamp[i].g + (float)lamp[i].b) * MA_LAMP;
+    float budget = std::max(0.f, std::min(limit, cap));
+    float scale = requested > 0 ? std::min(fade, budget / requested) : 0;
+    for (int i = 0; i < LAMPS; i++) { Rgb& c = lamp[i]; c = {c.r * (double)scale, c.g * (double)scale, c.b * (double)scale}; }
+    float used = requested * scale;
+    Rgb empty[LAMPS] = {};
+    return used + finish(level, std::max(0.f, limit - used), std::max(0.f, budget - used), tree, empty);
 }

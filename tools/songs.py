@@ -1,9 +1,11 @@
 """오르골 캐럴 악보. 펌웨어(fw/src/songs.h)와 미리보기가 같은 음표를 쓴다.
 
-모두 저작권이 끝난 전통 곡이다. 가락은 "음:박", 화음은 "이름:박"으로 쓰고, 반주는 화음에서 만든다.
+기존 곡은 전통 곡이고 추가 곡은 Sound로 만든 원본에서 추출한다.
+전통 곡의 가락은 "음:박", 화음은 "이름:박"으로 쓰고, 반주는 화음에서 만든다.
 python tools/songs.py 폴더   ->  곡마다 wav를 만들어 들어 본다
 """
-import math, re, sys
+import json, math, re, sys
+from pathlib import Path
 
 TUNES = [
     dict(name="징글벨", bpm=196, up=0, bar=4, style="walk", melody="""E5:1 E5:1 E5:2 E5:1 E5:1 E5:2 E5:1 G5:1 C5:1.5 D5:.5 E5:4 F5:1 F5:1 F5:1.5 F5:.5 F5:1 E5:1 E5:1 E5:.5 E5:.5 E5:1 D5:1 D5:1 E5:1 D5:2 G5:2
@@ -62,7 +64,16 @@ def lightup():
     up = (60, 64, 67, 69, 72, 76, 79, 81, 84, 88); n = [(round(.35 + .46 * i, 3), p, 70 + 4 * i, 1) for i, p in enumerate(up)]; return n + [(5.1, p, v, 1) for p, v in ((72, 80), (79, 90), (84, 100), (88, 112))] + [(5.45, 91, 80, 1), (5.75, 96, 90, 1)], 9.0
 
 
-SONGS = [(s["name"], *notes(s)) for s in TUNES]; LIGHT = ("점등식", *lightup())
+SONGS = [(s["name"], *notes(s)) for s in TUNES]
+# Sound로 생성한 원본 녹음에서 추출한 단음 가락. 원본과 추출 결과를 함께 보관한다.
+_source = Path(__file__).resolve().parent.parent / "assets/sound/transcribed.jsonl"
+_names = ("작은 별빛", "눈송이 산책", "겨울의 꿈")
+for _name, _line in zip(_names, _source.read_text(encoding="utf8").splitlines()):
+    _events = [tuple(x) for x in json.loads(_line)["notes"]]
+    if not _events:
+        raise ValueError("빈 오르골 녹음")
+    SONGS.append((_name, _events, round(_events[-1][0] + 1.8, 3)))
+LIGHT = ("점등식", *lightup())
 
 
 def render(ev, length, fs=32000):

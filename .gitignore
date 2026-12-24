@@ -2,6 +2,9 @@
 __pycache__/
 *.pyc
 
+# Sound continuation data stays local
+assets/sound/*.dat
+
 # Editor
 .vscode/
 
