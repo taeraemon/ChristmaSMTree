@@ -3,8 +3,8 @@
 직접 설계한 PCB 크리스마스 트리. 부품이 붙은 초록 보드 6장을 꽂아 세우면 눈 쌓인 전나무가 되고, 화분의 여섯 면은 안에서 LED가 비추는 그림자 랜턴이 된다.
 
 <p align="center">
-  <img src="sim/hero.jpg" width="68%" alt="완성된 트리 렌더링">
-  <img src="sim/exploded.jpg" width="27%" alt="부품을 펼친 그림">
+  <img src="docs/photo.jpg" width="60%" alt="불을 켠 실물 사진">
+  <img src="sim/exploded.jpg" width="31%" alt="부품을 펼친 그림">
 </p>
 
 | | |
@@ -20,7 +20,7 @@
   <img src="sim/panels.jpg" width="95%" alt="날개 보드 6장이 든 판과 받침 보드">
 </p>
 
-그림은 모두 제작 파일에서 뽑은 렌더링이다.
+맨 위 사진은 실물이고, 나머지 그림은 제작 파일에서 뽑은 렌더링이다.
 
 ## 파일
 
