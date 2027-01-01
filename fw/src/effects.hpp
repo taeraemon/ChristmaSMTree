@@ -306,17 +306,18 @@ inline float finish(float level, float limit, float cap, Rgb tree[HALVES][PER_HA
     return ma * g;
 }
 
-// 창은 색을 유지하며 최대 밝기로, 전력이 부족하면 안전 제한을 우선한다.
+// 창은 무슨 효과든 같은 따뜻한 흰색이다
 inline void brighten_lantern(Rgb lamp[LAMPS]) {
     for (int i = 0; i < LAMPS; i++) lamp[i] = {1, .68, .43};
 }
-inline float finish_window(float level, float fade, float limit, float cap, Rgb tree[HALVES][PER_HALF], Rgb lamp[LAMPS]) {
-    float requested = 0;
-    for (int i = 0; i < LAMPS; i++) requested += ((float)lamp[i].r + (float)lamp[i].g + (float)lamp[i].b) * MA_LAMP;
+// 트리와 창문의 밝기를 따로 건다. 트리의 몫은 창을 끝까지 켰을 때 남는 전류로 늘 같아서, 창문 밝기를 바꿔도 트리는 그대로다. 전원이 모자라면 창부터 채운다
+inline float finish_window(float level, float window, float limit, float cap, Rgb tree[HALVES][PER_HALF], Rgb lamp[LAMPS]) {
+    float full = 0;
+    for (int i = 0; i < LAMPS; i++) full += ((float)lamp[i].r + (float)lamp[i].g + (float)lamp[i].b) * MA_LAMP;
     float budget = std::max(0.f, std::min(limit, cap));
-    float scale = requested > 0 ? std::min(fade, budget / requested) : 0;
+    float scale = full > 0 ? std::min(window, budget / full) : 0;
     for (int i = 0; i < LAMPS; i++) { Rgb& c = lamp[i]; c = {c.r * (double)scale, c.g * (double)scale, c.b * (double)scale}; }
-    float used = requested * scale;
+    float used = full * scale;
     Rgb empty[LAMPS] = {};
-    return used + finish(level, std::max(0.f, limit - used), std::max(0.f, budget - used), tree, empty);
+    return used + finish(level, std::max(0.f, limit - full), std::max(0.f, budget - used), tree, empty);
 }

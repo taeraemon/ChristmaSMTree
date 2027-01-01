@@ -16,12 +16,12 @@ constexpr int WAVE_WORDS = 1 + PER_HALF * 3 + 1;                       // 앞뒤
 static DRAM_ATTR constexpr auto WAVE = [] { std::array<uint32_t, 256> w{}; for (int v = 0; v < 256; v++) for (int b = 0; b < 8; b++) w[v] |= (v >> (7 - b) & 1 ? 0xEu : 0x8u) << ((b / 2) * 8 + (b % 2 ? 0 : 4)); return w; }();          // 밝기 한 바이트 -> 네 바이트(낮은 주소부터 나간다)
 
 // 어두운 빛이 계단지지 않게, 8비트로 줄이며 남는 두 비트를 다음 번으로 넘긴다. 146 Hz로 새로 보내니 가장 느린 깜빡임도 37 Hz다
-// rgb[i]가 참인 LED는 빨강-초록-파랑, 아니면 초록-빨강-파랑 순서로 보낸다
-inline int encode(const uint16_t px[][3], uint8_t err[][3], const uint8_t* rgb, int n, uint32_t* out) {
+// LED는 모두 초록-빨강-파랑 순서로 받는다. 오너먼트(GL5050RGB01H)의 데이터시트에는 빨강이 먼저라고 적혀 있지만 실물은 초록이 먼저이다
+inline int encode(const uint16_t px[][3], uint8_t err[][3], int n, uint32_t* out) {
     uint32_t* p = out; *p++ = 0;
     for (int i = 0; i < n; i++) {
         uint32_t b[3]; for (int k = 0; k < 3; k++) { int q = px[i][k]; if (q) q += err[i][k], err[i][k] = q & 3; b[k] = WAVE[std::min(255, q >> 2)]; }
-        int swap = rgb && rgb[i]; p[0] = b[swap ? 0 : 1]; p[1] = b[swap ? 1 : 0]; p[2] = b[2]; p += 3;
+        p[0] = b[1]; p[1] = b[0]; p[2] = b[2]; p += 3;
     }
     *p++ = 0; return (int)(p - out);
 }

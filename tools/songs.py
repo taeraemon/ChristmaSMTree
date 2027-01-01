@@ -1,30 +1,62 @@
 """오르골 캐럴 악보. 펌웨어(fw/src/songs.h)와 미리보기가 같은 음표를 쓴다.
 
-기존 곡은 전통 곡이고 추가 곡은 Sound로 만든 원본에서 추출한다.
-전통 곡의 가락은 "음:박", 화음은 "이름:박"으로 쓰고, 반주는 화음에서 만든다.
+저작권이 끝난 캐럴과, 그 가락을 새로 편곡한 것(Jingle Bells (Rock)), Sound로 만든 원본에서 추출한 곡이 있다. 저장소가 공개라서 저작권이 남은 노래는 넣지 않는다.
+가락은 "음:박", 화음은 "이름:박"으로 쓰고, 반주는 화음에서 만든다.
 python tools/songs.py 폴더   ->  곡마다 wav를 만들어 들어 본다
 """
 import json, math, re, sys
 from pathlib import Path
 
 TUNES = [
-    dict(name="징글벨", bpm=196, up=0, bar=4, style="walk", melody="""E5:1 E5:1 E5:2 E5:1 E5:1 E5:2 E5:1 G5:1 C5:1.5 D5:.5 E5:4 F5:1 F5:1 F5:1.5 F5:.5 F5:1 E5:1 E5:1 E5:.5 E5:.5 E5:1 D5:1 D5:1 E5:1 D5:2 G5:2
+    dict(name="Jingle Bells", bpm=196, up=0, bar=4, style="walk", melody="""E5:1 E5:1 E5:2 E5:1 E5:1 E5:2 E5:1 G5:1 C5:1.5 D5:.5 E5:4 F5:1 F5:1 F5:1.5 F5:.5 F5:1 E5:1 E5:1 E5:.5 E5:.5 E5:1 D5:1 D5:1 E5:1 D5:2 G5:2
         E5:1 E5:1 E5:2 E5:1 E5:1 E5:2 E5:1 G5:1 C5:1.5 D5:.5 E5:4 F5:1 F5:1 F5:1.5 F5:.5 F5:1 E5:1 E5:1 E5:.5 E5:.5 G5:1 G5:1 F5:1 D5:1 C5:4""",
          chords="C:16 F:4 C:4 D7:4 G7:4 C:16 F:4 C:4 G7:4 C:4"),
-    dict(name="소나무야", bpm=104, up=0, bar=3, style="waltz", pickup=1, melody="""C5:1 F5:.75 F5:.25 F5:1 G5:1 A5:.75 A5:.25 A5:1.5 A5:.5 G5:.5 A5:.5 Bb5:1 E5:1 G5:1 F5:1 R:.5 C6:.5
+    dict(name="O Christmas Tree", bpm=104, up=0, bar=3, style="waltz", pickup=1, melody="""C5:1 F5:.75 F5:.25 F5:1 G5:1 A5:.75 A5:.25 A5:1.5 A5:.5 G5:.5 A5:.5 Bb5:1 E5:1 G5:1 F5:1 R:.5 C6:.5
         C6:.5 A5:.5 D6:1.5 C6:.5 C6:.5 Bb5:.5 Bb5:1.5 Bb5:.5 Bb5:.5 G5:.5 C6:1.5 Bb5:.5 Bb5:.5 A5:.5 A5:1 C5:1
         F5:.75 F5:.25 F5:1 G5:1 A5:.75 A5:.25 A5:1.5 A5:.5 G5:.5 A5:.5 Bb5:1 E5:1 G5:1 F5:2""",
          chords="F:6 C7:3 F:3 Dm:3 Gm:3 C7:3 F:3 F:6 C7:3 F:3"),
-    dict(name="고요한 밤 거룩한 밤", bpm=100, up=0, bar=3, style="arp", melody="""G5:1.5 A5:.5 G5:1 E5:3 G5:1.5 A5:.5 G5:1 E5:3 D6:2 D6:1 B5:3 C6:2 C6:1 G5:3 A5:2 A5:1 C6:1.5 B5:.5 A5:1 G5:1.5 A5:.5 G5:1 E5:3
+    dict(name="Silent Night", bpm=100, up=0, bar=3, style="arp", melody="""G5:1.5 A5:.5 G5:1 E5:3 G5:1.5 A5:.5 G5:1 E5:3 D6:2 D6:1 B5:3 C6:2 C6:1 G5:3 A5:2 A5:1 C6:1.5 B5:.5 A5:1 G5:1.5 A5:.5 G5:1 E5:3
         A5:2 A5:1 C6:1.5 B5:.5 A5:1 G5:1.5 A5:.5 G5:1 E5:3 D6:2 D6:1 F6:1.5 D6:.5 B5:1 C6:3 E6:3 C6:1.5 G5:.5 E5:1 G5:1.5 F5:.5 D5:1 C5:6""",
          chords="C:12 G7:6 C:6 F:6 C:6 F:6 C:6 G7:6 C:6 C:3 G7:3 C:6"),
-    dict(name="위 위시 유 어 메리 크리스마스", bpm=176, up=7, bar=3, style="waltz", pickup=1, melody="""G4:1 C5:1 C5:.5 D5:.5 C5:.5 B4:.5 A4:1 A4:1 A4:1 D5:1 D5:.5 E5:.5 D5:.5 C5:.5 B4:1 G4:1 G4:1 E5:1 E5:.5 F5:.5 E5:.5 D5:.5 C5:1 A4:1 G4:.5 G4:.5 A4:1 D5:1 B4:1 C5:2
+    dict(name="We Wish You a Merry Christmas", bpm=176, up=7, bar=3, style="waltz", pickup=1, melody="""G4:1 C5:1 C5:.5 D5:.5 C5:.5 B4:.5 A4:1 A4:1 A4:1 D5:1 D5:.5 E5:.5 D5:.5 C5:.5 B4:1 G4:1 G4:1 E5:1 E5:.5 F5:.5 E5:.5 D5:.5 C5:1 A4:1 G4:.5 G4:.5 A4:1 D5:1 B4:1 C5:2
         G4:1 C5:1 C5:1 C5:1 B4:2 B4:1 C5:1 B4:1 A4:1 G4:2 D5:1 E5:1 D5:1 C5:1 G5:1 G4:1 G4:.5 G4:.5 A4:1 D5:1 B4:1 C5:2
         G4:1 C5:1 C5:.5 D5:.5 C5:.5 B4:.5 A4:1 A4:1 A4:1 D5:1 D5:.5 E5:.5 D5:.5 C5:.5 B4:1 G4:1 G4:1 E5:1 E5:.5 F5:.5 E5:.5 D5:.5 C5:1 A4:1 G4:.5 G4:.5 A4:1 D5:1 B4:1 C5:2""",
          chords="C:3 F:3 D7:3 G7:3 E7:3 Am:3 G7:3 C:3 C:3 G7:3 D7:3 G7:3 C:3 C:3 G7:3 C:3 C:3 F:3 D7:3 G7:3 E7:3 Am:3 G7:3 C:3"),
-    dict(name="데크 더 홀", bpm=184, up=2, bar=4, style="walk", melody="""G5:1.5 F5:.5 E5:1 D5:1 C5:1 D5:1 E5:1 C5:1 D5:.5 E5:.5 F5:.5 D5:.5 E5:1.5 D5:.5 C5:1 B4:1 C5:2 G5:1.5 F5:.5 E5:1 D5:1 C5:1 D5:1 E5:1 C5:1 D5:.5 E5:.5 F5:.5 D5:.5 E5:1.5 D5:.5 C5:1 B4:1 C5:2
+    dict(name="Deck the Halls", bpm=184, up=2, bar=4, style="walk", melody="""G5:1.5 F5:.5 E5:1 D5:1 C5:1 D5:1 E5:1 C5:1 D5:.5 E5:.5 F5:.5 D5:.5 E5:1.5 D5:.5 C5:1 B4:1 C5:2 G5:1.5 F5:.5 E5:1 D5:1 C5:1 D5:1 E5:1 C5:1 D5:.5 E5:.5 F5:.5 D5:.5 E5:1.5 D5:.5 C5:1 B4:1 C5:2
         D5:1.5 E5:.5 F5:1 D5:1 E5:1.5 F5:.5 G5:1 D5:1 E5:.5 F#5:.5 G5:1 A5:.5 B5:.5 C6:1 B5:1 A5:1 G5:2 G5:1.5 F5:.5 E5:1 D5:1 C5:1 D5:1 E5:1 C5:1 A5:.5 A5:.5 A5:.5 A5:.5 G5:1.5 F5:.5 E5:1 D5:1 C5:2""",
          chords="C:8 G7:2 C:2 C:1 G7:1 C:2 C:8 G7:2 C:2 C:1 G7:1 C:2 G7:4 C:2 G:2 C:2 D7:2 G:1 D7:1 G:2 C:8 F:2 C:2 C:1 G7:1 C:2"),
+    dict(name="Jingle Bells (Rock)", bpm=168, up=0, bar=4, style="walk", melody="""E5:.67 E5:.33 E5:1 R:1 C5:.67 D#5:.33 E5:.67 E5:.33 E5:1 R:1 C5:.67 D#5:.33 E5:.67 G5:.33 C5:.67 D5:.33 E5:1 G5:.67 A5:.33 Bb5:.67 A5:.33 G5:.67 E5:.33 C5:1 R:1
+        F5:.67 F5:.33 F5:1 F5:.67 E5:.33 E5:.67 E5:.33 E5:.67 D5:.33 D5:.67 E5:.33 D5:1 G5:1 E5:.67 E5:.33 E5:1 R:1 C5:.67 D#5:.33 E5:.67 E5:.33 E5:1 R:1 C5:.67 D#5:.33 E5:.67 G5:.33 C5:.67 D5:.33 E5:1 G5:.67 A5:.33 Bb5:.67 A5:.33 G5:.67 E5:.33 C5:1 R:1
+        F5:.67 F5:.33 F5:1 F5:.67 E5:.33 E5:.67 E5:.33 G5:.67 G5:.33 F5:.67 D5:.33 C5:1 R:1 C5:.67 E5:.33 G5:.67 A5:.33 Bb5:.67 A5:.33 G5:.67 E5:.33 D#5:.67 E5:.33 C5:.67 G5:.33 C6:2""",
+         chords="C:12 C7:4 F:2 C:2 D7:2 G7:2 C:12 C7:4 F:2 C:2 G7:2 C:2 C7:4 G7:2 C:2"),
+    dict(name="Joy to the World", bpm=104, up=12, bar=2, style="walk", melody="""D5:1 C#5:.75 B4:.25 A4:1.5 G4:.5 F#4:1 E4:1 D4:1.5 A4:.5 B4:1.5 B4:.5 C#5:1.5 C#5:.5 D5:1.5 D5:.5 D5:.5 C#5:.5 B4:.5 A4:.5 A4:.75 G4:.25 F#4:.5 D5:.5 D5:.5 C#5:.5 B4:.5 A4:.5 A4:.75 G4:.25 F#4:.5
+        F#4:.5 F#4:.5 F#4:.5 F#4:.5 F#4:.25 G4:.25 A4:1.5 G4:.25 F#4:.25 E4:.5 E4:.5 E4:.5 E4:.25 F#4:.25 G4:1.5 F#4:.25 E4:.25 D4:.5 D5:1 B4:.5 A4:.75 G4:.25 F#4:.5 G4:.5 F#4:1 E4:1 D4:2""",
+         chords="D:4 D:1 A7:1 D:2 G:2 A7:2 D:14 A7:4 D:2 D:1 G:1 D:1 A7:1 D:2"),
+    dict(name="Hark! The Herald Angels Sing", bpm=132, up=12, bar=4, style="walk", melody="""D4:1 G4:1 G4:1.5 F#4:.5 G4:1 B4:1 B4:1 A4:1 D5:1 D5:1 D5:1.5 C5:.5 B4:1 A4:1 B4:2 D4:1 G4:1 G4:1.5 F#4:.5 G4:1 B4:1 B4:1 A4:1 D5:1 A4:1 A4:1.5 F#4:.5 F#4:1 E4:1 D4:2
+        D5:1 D5:1 D5:1 G4:1 C5:1 B4:1 B4:1 A4:1 D5:1 D5:1 D5:1 G4:1 C5:1 B4:1 B4:1 A4:1 E5:1 E5:1 E5:1 D5:1 C5:1 B4:1 C5:2 A4:1 B4:.5 C5:.5 D5:1.5 G4:.5 G4:1 A4:1 B4:2 E5:1.5 E5:.5 E5:1 D5:1 C5:1 B4:1 C5:2 A4:1 B4:.5 C5:.5 D5:1.5 G4:.5 G4:1 A4:1 G4:2""",
+         chords="G:7 D7:1 G:5 D7:1 G:2 G:7 D:1 D:1 A7:3 D:1 A7:1 D:2 G:4 D7:1 G:2 D7:1 G:4 D7:1 G:2 D7:1 C:4 Am:1 E7:1 Am:2 D7:2 G:3 D7:1 G:2 C:4 Am:1 E7:1 Am:2 D7:2 G:3 D7:1 G:2"),
+    dict(name="Angels We Have Heard on High", bpm=132, up=12, bar=4, style="walk", melody="""A4:1 A4:1 A4:1 C5:1 C5:1.5 Bb4:.5 A4:2 A4:1 G4:1 A4:1 C5:1 A4:1.5 G4:.5 F4:2
+        C5:2 D5:.5 C5:.5 Bb4:.5 A4:.5 Bb4:2 C5:.5 Bb4:.5 A4:.5 G4:.5 A4:2 Bb4:.5 A4:.5 G4:.5 F4:.5 G4:1.5 C4:.5 C4:2 F4:1 G4:1 A4:1 Bb4:1 A4:2 G4:2
+        C5:2 D5:.5 C5:.5 Bb4:.5 A4:.5 Bb4:2 C5:.5 Bb4:.5 A4:.5 G4:.5 A4:2 Bb4:.5 A4:.5 G4:.5 F4:.5 G4:1.5 C4:.5 C4:2 F4:1 G4:1 A4:1 Bb4:1 A4:2 G4:2 F4:4""",
+         chords="F:4 C7:2 F:3 C7:1 F:3 C7:1 F:2 F:2 Dm:2 Gm:2 C7:2 F:2 Bb:2 C:4 F:1 C7:1 F:1 Bb:1 F:2 C7:2 F:2 Dm:2 Gm:2 C7:2 F:2 Bb:2 C:4 F:1 C7:1 F:1 Bb:1 F:2 C7:2 F:4"),
+    dict(name="The First Noel", bpm=108, up=12, bar=3, style="waltz", pickup=1, melody="""F#4:.5 E4:.5 D4:1.5 E4:.5 F#4:.5 G4:.5 A4:2 B4:.5 C#5:.5 D5:1 C#5:1 B4:1 A4:2 B4:.5 C#5:.5 D5:1 C#5:1 B4:1 A4:1 B4:1 C#5:1 D5:1 A4:1 G4:1 F#4:2
+        F#4:.5 E4:.5 D4:1.5 E4:.5 F#4:.5 G4:.5 A4:2 D5:.5 C#5:.5 B4:2 B4:1 A4:3 D5:1 C#5:1 B4:1 A4:1 B4:1 C#5:1 D5:1 A4:1 G4:1 F#4:3""",
+         chords="D:6 G:3 D:3 G:3 D:1 A7:2 D:2 A7:1 D:3 D:6 G:3 D:3 G:3 D:1 A7:2 D:2 A7:1 D:3"),
+    dict(name="O Come, All Ye Faithful", bpm=132, up=12, bar=4, style="walk", pickup=1, melody="""G4:1 G4:2 D4:1 G4:1 A4:2 D4:2 B4:1 A4:1 B4:1 C5:1 B4:2 A4:1 G4:1 G4:2 F#4:1 E4:1 F#4:1 G4:1 A4:1 B4:1 F#4:2 E4:1.5 D4:.5 D4:4
+        D5:2 C5:1 B4:1 C5:2 B4:2 A4:1 B4:1 G4:1 A4:1 F#4:2 D4:1 G4:1 G4:1 F#4:1 G4:1 A4:1 G4:2 D4:1 B4:1 B4:1 A4:1 B4:1 C5:1 B4:2 A4:1 B4:1 C5:1 B4:1 A4:1 G4:1 F#4:2 G4:1 C5:1 B4:2 A4:1.5 G4:.5 G4:4""",
+         chords="G:4 D:4 G:1 D:1 G:1 C:1 G:2 D:2 Em:2 D:1 A7:1 D:1 G:1 D:1 G:1 D:2 A7:2 D:4 G:4 D7:2 G:2 D:1 G:1 Em:1 D:1 D:4 G:1 D7:1 G:1 D7:1 G:4 G:1 D7:1 G:1 C:1 G:2 D:2 Am:1 G:1 D7:1 G:1 D:2 G:1 C:1 G:2 D7:2 G:4"),
+    dict(name="God Rest Ye Merry, Gentlemen", bpm=160, up=12, bar=4, style="walk", pickup=1, melody="""E4:1 E4:1 B4:1 B4:1 A4:1 G4:1 F#4:1 E4:1 D4:1 E4:1 F#4:1 G4:1 A4:1 B4:3 E4:1 E4:1 B4:1 B4:1 A4:1 G4:1 F#4:1 E4:1 D4:1 E4:1 F#4:1 G4:1 A4:1 B4:3
+        B4:1 C5:1 A4:1 B4:1 C5:1 D5:1 E5:1 B4:1 A4:1 G4:1 E4:1 F#4:1 G4:1 A4:2 G4:1 A4:1 B4:2 C5:1 B4:1 B4:1 A4:1 G4:1 F#4:1 E4:2 G4:.5 F#4:.5 E4:1 A4:2 G4:1 A4:1 B4:1 C5:1 D5:1 E5:1 B4:1 A4:1 G4:1 F#4:1 E4:4""",
+         chords="Em:7 D:1 Em:3 Am:1 B7:4 Em:7 D:1 Em:3 Am:1 B7:4 Am:4 G:4 Em:4 D:4 G:4 Em:2 B7:2 Em:4 D:4 G:4 Em:2 B7:2 Em:4"),
+    dict(name="Carol of the Bells", bpm=184, up=12, bar=3, style="waltz", melody=" ".join(["Bb4:1 A4:.5 Bb4:.5 G4:1"] * 6 + ["D5:1 C5:.5 D5:.5 Bb4:1"] * 4) + """ G5:1 G5:.5 G5:.5 F5:.5 Eb5:.5 D5:1 D5:.5 D5:.5 C5:.5 Bb4:.5 C5:1 C5:.5 C5:.5 D5:.5 C5:.5 G4:1 G4:.5 G4:.5 G4:1
+        D4:.5 E4:.5 F#4:.5 G4:.5 A4:.5 Bb4:.5 C5:.5 D5:.5 C5:1 Bb4:1 D4:.5 E4:.5 F#4:.5 G4:.5 A4:.5 Bb4:.5 C5:.5 D5:.5 C5:1 Bb4:1 """ + " ".join(["Bb4:1 A4:.5 Bb4:.5 G4:1"] * 4) + " G4:3",
+         chords="Gm:6 Gm:3 F:3 Eb:3 D:3 Gm:3 F:3 Eb:3 D:3 Eb:3 Gm:3 Cm:3 Gm:3 D7:6 D7:6 Gm:3 F:3 Eb:3 D:3 Gm:3"),
+    dict(name="What Child Is This", bpm=176, up=12, bar=6, style="waltz", pickup=1, melody="""E4:1 G4:2 A4:1 B4:1.5 C#5:.5 B4:1 A4:2 F#4:1 D4:1.5 E4:.5 F#4:1 G4:2 E4:1 E4:1.5 D#4:.5 E4:1 F#4:2 D#4:1 B3:2 E4:1 G4:2 A4:1 B4:1.5 C#5:.5 B4:1 A4:2 F#4:1 D4:1.5 E4:.5 F#4:1 G4:1.5 F#4:.5 E4:1 D#4:1.5 C#4:.5 D#4:1 E4:6
+        D5:3 D5:1.5 C#5:.5 B4:1 A4:2 F#4:1 D4:1.5 E4:.5 F#4:1 G4:2 E4:1 E4:1.5 D#4:.5 E4:1 F#4:2 D#4:1 B3:3 D5:3 D5:1.5 C#5:.5 B4:1 A4:2 F#4:1 D4:1.5 E4:.5 F#4:1 G4:1.5 F#4:.5 E4:1 D#4:1.5 C#4:.5 D#4:1 E4:6""",
+         chords="Em:6 D:6 Em:6 B7:6 Em:6 D:6 Em:3 B7:3 Em:6 G:6 D:6 Em:6 B7:6 G:6 D:6 Em:3 B7:3 Em:6"),
+    dict(name="Auld Lang Syne", bpm=112, up=12, bar=4, style="walk", pickup=1, melody="""C4:1 F4:1.5 F4:.5 F4:1 A4:1 G4:1.5 F4:.5 G4:1 A4:1 F4:1.5 F4:.5 A4:1 C5:1 D5:3 D5:1 C5:1.5 A4:.5 A4:1 F4:1 G4:1.5 F4:.5 G4:1 A4:1 F4:1.5 D4:.5 D4:1 C4:1 F4:3
+        D5:1 C5:1.5 A4:.5 A4:1 F4:1 G4:1.5 F4:.5 G4:1 D5:1 C5:1.5 A4:.5 A4:1 C5:1 D5:3 D5:1 C5:1.5 A4:.5 A4:1 F4:1 G4:1.5 F4:.5 G4:1 A4:1 F4:1.5 D4:.5 D4:1 C4:1 F4:4""",
+         chords="F:4 C7:4 F:4 Bb:4 F:4 C7:4 Bb:2 C7:2 F:4 F:4 C7:4 F:4 Bb:4 F:4 C7:4 Bb:2 C7:2 F:4"),
 ]
 STEP = dict(C=0, D=2, E=4, F=5, G=7, A=9, B=11)
 KIND = {"": (0, 4, 7), "m": (0, 3, 7), "7": (0, 4, 10)}
