@@ -8,11 +8,13 @@
 #include "esp_http_server.h"
 #include "esp_log.h"
 #include "esp_netif.h"
+#include "esp_netif_net_stack.h"
 #include "esp_netif_sntp.h"
 #include "esp_system.h"
 #include "esp_wifi.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
+#include "lwip/apps/mdns.h"
 #include "lwip/sockets.h"
 #include "page.hpp"
 #include "state.hpp"
@@ -26,6 +28,21 @@ static void ip_text(char* out, size_t size) {
     if (sta_connected && sta_netif && esp_netif_get_ip_info(sta_netif, &info) == ESP_OK)
         snprintf(out, size, IPSTR, IP2STR(&info.ip));
     else if (size) out[0] = 0;
+}
+
+// 이름: 공유기에 연결되면 같은 Wi-Fi에서 http://tree.local 로 열린다(Windows에서는 http://tree. 통신사 DNS가 모르는 .local에 가짜 주소를 주면 Windows는 그쪽을 믿는다). 그 이름을 다른 트리가 쓰고 있으면 tree-2, tree-3이 된다
+static_assert(CONFIG_LWIP_NUM_NETIF_CLIENT_DATA >= 1, "fw/sdkconfig.tree를 지우고 다시 컴파일할 것");
+static std::atomic<int> name_no{1};
+static void name_text(char* out, size_t size) { int n = name_no; if (n > 1) snprintf(out, size, "tree-%d", n); else snprintf(out, size, "tree"); }
+static esp_err_t name_start(void*) {                                   // lwIP 태스크에서 돈다. 한 번 켠 뒤에는 빼지 않는다: 빼도 lwIP의 타이머가 남아서 죽는다. 연결이 끊겼다 붙으면 lwIP가 다시 알린다
+    static bool on = false; auto* n = (netif*)esp_netif_get_netif_impl(sta_netif); if (on || !n) return ESP_OK;
+    on = true; mdns_resp_init();
+    mdns_resp_register_name_result_cb([](netif* n, u8_t result, s8_t slot) {
+        if (slot) return;
+        if (result == MDNS_PROBING_CONFLICT) name_no++;
+        char s[16]; name_text(s, sizeof s); if (result == MDNS_PROBING_CONFLICT) mdns_resp_rename_netif(n, s); else ESP_LOGI("web", "이름: http://%s.local/", s);
+    });
+    char s[16]; name_text(s, sizeof s); return mdns_resp_add_netif(n, s) == ERR_OK ? ESP_OK : ESP_FAIL;
 }
 
 static esp_err_t page(httpd_req_t* r) { httpd_resp_set_type(r, "text/html; charset=utf-8"); httpd_resp_set_hdr(r, "Cache-Control", "no-store"); return httpd_resp_send(r, PAGE, HTTPD_RESP_USE_STRLEN); }
@@ -42,8 +59,8 @@ static esp_err_t api(httpd_req_t* r) {
     static char o[1400]; int k = 0; auto put = [&](const char* f, auto... a) { if (k < (int)sizeof o - 1) k += snprintf(o + k, sizeof o - k, f, a...); };          // 요청은 한 태스크가 차례로 처리한다
     put("{\"fx\":%d,\"level\":%d,\"window\":%d,\"vol\":%d,\"timer\":%d,\"on\":%d,\"play\":%d,\"now\":%lld,\"alarms\":[", g_fx.load(), g_level.load(), g_window.load(), g_vol.load(), g_timer.load(), (int)g_on.load(), g_play.load(), clock_set() ? wall() / 1000000 : 0LL);
     bool comma = false; for (auto& a : g_alarm) if (Alarm k = Alarm::unpack(a, SONGS); k.used) { put("%s[%d,%d,%d]", comma ? "," : "", k.min, k.what, (int)k.on); comma = true; }
-    char ip[16]; ip_text(ip, sizeof ip);
-    put("],\"usb\":%d,\"bat\":%d,\"mv\":%d,\"pct\":%d,\"run\":%d,\"ma\":%d,\"low\":%d,\"left\":%d,\"configured\":%d,\"ip\":\"%s\",\"fxn\":[", (int)g_usb.load(), g_cell.load(), g_mv.load(), g_pct.load(), run_minutes(), g_ma.load(), (int)g_low.load(), minutes_left(), (int)saved.load(), ip);
+    char ip[16], name[16]; ip_text(ip, sizeof ip); name_text(name, sizeof name);
+    put("],\"usb\":%d,\"bat\":%d,\"mv\":%d,\"pct\":%d,\"run\":%d,\"ma\":%d,\"low\":%d,\"left\":%d,\"configured\":%d,\"ip\":\"%s\",\"name\":\"%s\",\"fxn\":[", (int)g_usb.load(), g_cell.load(), g_mv.load(), g_pct.load(), run_minutes(), g_ma.load(), (int)g_low.load(), minutes_left(), (int)saved.load(), ip, name);
     for (int i = 0; i <= FX_COUNT; i++) put("%s\"%s\"", i ? "," : "", NAMES[i]);
     put("],\"songs\":["); for (int i = 0; i < SONGS; i++) put("%s\"%s\"", i ? "," : "", SONG[i].name);
     put("]}"); httpd_resp_set_type(r, "application/json; charset=utf-8"); httpd_resp_set_hdr(r, "Cache-Control", "no-store"); return httpd_resp_send(r, o, HTTPD_RESP_USE_STRLEN);
@@ -64,6 +81,22 @@ static bool form_decode(const char* src, char* out, size_t cap) {
         out[n++] = c;
     }
     out[n] = 0; return true;
+}
+// 트리에 보이는 공유기를 센 것부터 ["이름",신호(dBm)]으로 준다. 이름은 바이트 그대로 %XX로 싸서, 페이지가 그대로 /wifi에 되돌려 주면 한글이나 대소문자도 틀릴 일이 없다
+static esp_err_t scan(httpd_req_t* r) {
+    seen_phone(); httpd_resp_set_hdr(r, "Cache-Control", "no-store"); wifi_scan_config_t c = {}; c.home_chan_dwell_time = 30;                  // 채널 사이마다 잠깐 돌아와 휴대폰과의 연결을 지킨다
+    if (esp_wifi_scan_start(&c, true) != ESP_OK) { httpd_resp_set_status(r, "503 Service Unavailable"); return httpd_resp_sendstr(r, "busy"); }          // 공유기에 붙어 보는 중이면 못 찾는다. 페이지가 다시 부른다
+    static wifi_ap_record_t a[24]; uint16_t n = 24; if (esp_wifi_scan_get_ap_records(&n, a) != ESP_OK) n = 0;
+    httpd_resp_set_type(r, "application/json"); httpd_resp_send_chunk(r, "[", 1); bool comma = false;
+    for (int i = 0; i < n; i++) {
+        const char* s = (const char*)a[i].ssid; auto m = a[i].authmode; bool skip = !*s || !strcmp(s, "ChristmaSMTree") || m == WIFI_AUTH_WPA_ENTERPRISE || m == WIFI_AUTH_WPA2_ENTERPRISE || m == WIFI_AUTH_WPA3_ENTERPRISE || m == WIFI_AUTH_WPA2_WPA3_ENTERPRISE || m == WIFI_AUTH_WPA3_ENT_192;          // 숨긴 것, 트리, 아이디까지 묻는 것
+        for (int j = 0; j < i && !skip; j++) skip = !strcmp(s, (const char*)a[j].ssid);
+        if (skip) continue;
+        char o[120]; int k = snprintf(o, sizeof o, "%s[\"", comma ? "," : ""); comma = true;
+        for (; *s; s++) k += snprintf(o + k, sizeof o - k, (*s >= '0' && *s <= '9') || (*s >= 'A' && *s <= 'Z') || (*s >= 'a' && *s <= 'z') ? "%c" : "%%%02X", (unsigned char)*s);
+        k += snprintf(o + k, sizeof o - k, "\",%d]", a[i].rssi); httpd_resp_send_chunk(r, o, k);
+    }
+    httpd_resp_send_chunk(r, "]", 1); return httpd_resp_send_chunk(r, nullptr, 0);
 }
 static esp_err_t wifi_save(httpd_req_t* r) {
     char body[420], raw_ssid[100], raw_pass[193], ssid[33], pass[64];
@@ -97,9 +130,10 @@ static void dns_task(void*) {                                          // AP에�
 }
 
 static bool ready = false, live = false;
-static void wifi_event(void*, esp_event_base_t base, int32_t id, void*) {
-    if (base == IP_EVENT && id == IP_EVENT_STA_GOT_IP) { sta_connected = true; esp_netif_sntp_start(); char ip[16]; ip_text(ip, sizeof ip); ESP_LOGI("web", "공유기 연결: http://%s/", ip); }
-    else if (base == WIFI_EVENT && id == WIFI_EVENT_STA_DISCONNECTED) sta_connected = false;
+static std::atomic<bool> dropped{false};                               // 붙으려다 끊겼는지
+static void wifi_event(void*, esp_event_base_t base, int32_t id, void* data) {
+    if (base == IP_EVENT && id == IP_EVENT_STA_GOT_IP) { sta_connected = true; esp_netif_sntp_start(); if (esp_netif_tcpip_exec(name_start, nullptr) != ESP_OK) ESP_LOGW("web", "이름을 알리지 못함"); char ip[16]; ip_text(ip, sizeof ip); ESP_LOGI("web", "공유기 연결: http://%s/", ip); }
+    else if (base == WIFI_EVENT && id == WIFI_EVENT_STA_DISCONNECTED) { sta_connected = false; dropped = true; auto* d = (wifi_event_sta_disconnected_t*)data; ESP_LOGW("web", "공유기와 끊김: 이유 %d, 신호 %d dBm", d->reason, d->rssi); }
 }
 static void wifi_manager(void*) {
     bool fallback = !saved, was_connected = false, attempting = false;
@@ -113,7 +147,8 @@ static void wifi_manager(void*) {
         } else {
             if (was_connected) { was_connected = false; fallback = true; esp_wifi_set_mode(WIFI_MODE_APSTA); next = 0; }
             if (attempting && now - started >= 15000000) { if (!fallback) { esp_wifi_set_mode(WIFI_MODE_APSTA); fallback = true; } attempting = false; next = now + 60000000; ESP_LOGW("web", "공유기 연결 실패, 트리 Wi-Fi 사용"); }
-            if (!attempting && now >= next) { esp_wifi_disconnect(); esp_wifi_connect(); started = now; attempting = true; }
+            if (!attempting && now >= next) { esp_wifi_disconnect(); vTaskDelay(pdMS_TO_TICKS(50)); dropped = false; esp_wifi_connect(); started = now; attempting = true; }
+            else if (attempting && dropped.exchange(false)) esp_wifi_connect();          // 첫 시도를 거절하는 공유기가 있다(트리가 갑자기 다시 켜졌을 때 등). 15초 동안은 1초마다 다시 붙어 본다
         }
         vTaskDelay(pdMS_TO_TICKS(1000));
     }
@@ -152,10 +187,10 @@ static bool init() {                                                   // 무선
     char ssid[33] = {}, pass[64] = {}; nvs_handle_t nv;
     if (nvs_open("treewifi", NVS_READONLY, &nv) == ESP_OK) { size_t a = sizeof ssid, b = sizeof pass; saved = nvs_get_str(nv, "ssid", ssid, &a) == ESP_OK && ssid[0] && nvs_get_str(nv, "pass", pass, &b) == ESP_OK; nvs_close(nv); }
     wifi_config_t w = {}; strcpy((char*)w.ap.ssid, "ChristmaSMTree"); strcpy((char*)w.ap.password, "merryxmas"); w.ap.channel = 6; w.ap.max_connection = 4; w.ap.authmode = WIFI_AUTH_WPA2_PSK; TRY(esp_wifi_set_mode(WIFI_MODE_APSTA)); TRY(esp_wifi_set_config(WIFI_IF_AP, &w));
-    if (saved) { wifi_config_t st = {}; memcpy(st.sta.ssid, ssid, strlen(ssid)); memcpy(st.sta.password, pass, strlen(pass)); TRY(esp_wifi_set_config(WIFI_IF_STA, &st)); TRY(esp_wifi_set_mode(WIFI_MODE_STA)); memset(&st, 0, sizeof st); } memset(pass, 0, sizeof pass);
+    if (saved) { wifi_config_t st = {}; st.sta.scan_method = WIFI_ALL_CHANNEL_SCAN; st.sta.sort_method = WIFI_CONNECT_AP_BY_SIGNAL; memcpy(st.sta.ssid, ssid, strlen(ssid)); memcpy(st.sta.password, pass, strlen(pass)); TRY(esp_wifi_set_config(WIFI_IF_STA, &st)); TRY(esp_wifi_set_mode(WIFI_MODE_STA)); memset(&st, 0, sizeof st); } memset(pass, 0, sizeof pass);
     static char uri[] = "http://192.168.4.1/"; esp_netif_dhcps_stop(ap); esp_netif_dhcps_option(ap, ESP_NETIF_OP_SET, ESP_NETIF_CAPTIVEPORTAL_URI, uri, strlen(uri)); esp_netif_dhcps_start(ap);
     httpd_handle_t s; httpd_config_t h = HTTPD_DEFAULT_CONFIG(); h.stack_size = 7168; h.lru_purge_enable = true; h.max_open_sockets = 5; h.keep_alive_enable = true; h.keep_alive_idle = 20; h.keep_alive_interval = 5; h.keep_alive_count = 3; h.recv_wait_timeout = 10; TRY(httpd_start(&s, &h));
-    httpd_uri_t a = {}; a.uri = "/"; a.method = HTTP_GET; a.handler = page; httpd_register_uri_handler(s, &a); a.uri = "/api"; a.handler = api; httpd_register_uri_handler(s, &a); a.uri = "/wifi"; a.method = HTTP_POST; a.handler = wifi_save; httpd_register_uri_handler(s, &a); httpd_register_err_handler(s, HTTPD_404_NOT_FOUND, lost);
+    httpd_uri_t a = {}; a.uri = "/"; a.method = HTTP_GET; a.handler = page; httpd_register_uri_handler(s, &a); a.uri = "/api"; a.handler = api; httpd_register_uri_handler(s, &a); a.uri = "/scan"; a.handler = scan; httpd_register_uri_handler(s, &a); a.uri = "/wifi"; a.method = HTTP_POST; a.handler = wifi_save; httpd_register_uri_handler(s, &a); httpd_register_err_handler(s, HTTPD_404_NOT_FOUND, lost);
     xTaskCreate(dns_task, "dns", 3072, nullptr, 3, nullptr); xTaskCreate(wifi_manager, "wifi-manager", 3072, nullptr, 3, nullptr); xTaskCreate(serial_setup, "wifi-usb", 3072, nullptr, 3, nullptr); return true;
 #undef TRY
 }

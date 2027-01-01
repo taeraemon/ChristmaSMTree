@@ -13,3 +13,9 @@ CONFIG_HTTPD_MAX_REQ_HDR_LEN=1024
 CONFIG_SPI_MASTER_ISR_IN_IRAM=y
 # 잠든 동안 안쪽 풀다운이 VBUS_S의 100k/110k 분압을 끌어내려 USB를 꽂아도 못 깨는 것을 막는다. MODE에는 밖에 10k 풀업이 있다
 CONFIG_ESP_SLEEP_GPIO_ENABLE_INTERNAL_RESISTORS=n
+# tree.local 이름 응답기가 네트워크마다 자료를 달아 둘 자리
+CONFIG_LWIP_NUM_NETIF_CLIENT_DATA=1
+# 이름 응답기가 이 태스크에서 돈다(기본 3072)
+CONFIG_LWIP_TCPIP_TASK_STACK_SIZE=5120
+# 트리에는 IPv6 주소가 없는데, 켜 두면 이름 응답기가 IPv6로 알리기를 기다리다 시작하지 못한다
+CONFIG_LWIP_IPV6=n

@@ -7,7 +7,7 @@ fw/src/page.hpp를 그대로 보여 주고, /api는 트리인 척 대답한다(�
 import json, re, sys, threading, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import parse_qs, urlsplit
+from urllib.parse import parse_qs, quote, urlsplit
 
 SRC = Path(__file__).resolve().parent.parent / "fw" / "src"
 PAGE = SRC / "page.hpp"
@@ -27,6 +27,7 @@ SOUND = """<script>(async()=>{const FS=32000,bufs={},G={songs:await(await fetch(
 """ + BUZZ + """
 addEventListener("pointerdown",()=>{if(!ac){ac=new AudioContext({sampleRate:FS});vol=ac.createGain();vol.connect(ac.destination)}ac.resume()},true);
 const get=window.fetch;window.fetch=async(...a)=>{const r=await get(...a);if(String(a[0]).startsWith("/api"))r.clone().json().then(s=>{if(!ac)return;vol.gain.value=s.vol/100;if(s.play===now)return;now=s.play;node?.stop();node=null;if(now<0)return;node=ac.createBufferSource();node.buffer=tuneBuf(now);node.connect(vol);node.start()});return r}})()</script>"""
+AROUND = [[quote(n.encode(c), safe=""), db] for n, c, db in (("Home_2.4G", "utf8", -48), ("우리집 와이파이", "utf8", -57), ("옛날공유기", "euc-kr", -63), ('Cafe "A" & B', "utf8", -71), ("iptime", "utf8", -80), ("KT_GiGA_2G_Wave2_ABCD_longname_32", "utf8", -84))]          # 주변 공유기인 척. 이름을 EUC-KR로 내보내는 옛 공유기도 있다
 S = dict(fx=5, level=40, window=100, vol=25, timer=0, on=1, play=-1)                                 # state.hpp의 처음 값
 LIMITS = dict(fx=(0, len(FXN) - 1), level=(5, 100), window=(0, 100), vol=(0, 100), timer=(0, 8), on=(0, 1), play=(-1, len(SONGS) - 1))
 alarms, clock, since, song, guest, minute = [], None, time.time(), 0, False, None                    # clock: 트리 시계 - PC 시계(초). None이면 시각을 모른다
@@ -76,7 +77,7 @@ def answer(query):
     tick()
     ma = int(596 * S["level"] / 100 + 304 * S["window"] / 100) if S["on"] else 0
     left = max(0, int(S["timer"] * 60 - (time.time() - since) / 60)) if S["timer"] and S["on"] else -1
-    return {**S, "now": 0 if clock is None else int(time.time() + clock), "alarms": alarms, "usb": 0, "bat": 1, "mv": 3920, "pct": 78, "run": int(3000 * .85 * .78 / (ma + 252) * 60), "ma": ma, "low": 0, "left": left, "configured": 0, "ip": "", "fxn": FXN, "songs": [n for n, _ in SONGS]}
+    return {**S, "now": 0 if clock is None else int(time.time() + clock), "alarms": alarms, "usb": 0, "bat": 1, "mv": 3920, "pct": 78, "run": int(3000 * .85 * .78 / (ma + 252) * 60), "ma": ma, "low": 0, "left": left, "configured": 0, "ip": "", "name": "tree", "fxn": FXN, "songs": [n for n, _ in SONGS]}
 
 
 class H(BaseHTTPRequestHandler):
@@ -90,6 +91,7 @@ class H(BaseHTTPRequestHandler):
         if u.path == "/": self.send(page() + RELOAD + SOUND, "text/html")
         elif u.path == "/api":
             with lock: self.send(json.dumps(answer(u.query), ensure_ascii=False), "application/json")
+        elif u.path == "/scan": time.sleep(1.5); self.send(json.dumps(AROUND), "application/json")
         elif u.path == "/__songs": self.send(json.dumps([dict(len=s, notes=n) for (_, s), n in zip(SONGS, SCORES)]), "application/json")
         elif u.path == "/__v": self.send(str(PAGE.stat().st_mtime_ns))
         else: self.send_error(404)

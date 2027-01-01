@@ -31,7 +31,7 @@ input[type=range]{width:100%;height:40px;margin:0;padding:0;border:0;background:
 .x{padding:0;border:0;background:none;color:var(--dim);font-size:20px}
 #al{display:flex;flex-direction:column;gap:8px}#al:empty{display:none}
 #clock{font-size:20px;color:#f4efe4}#timer{height:44px;padding:0 8px}
-form{display:flex;flex-direction:column;gap:10px}label{display:block;color:var(--dim);font-size:14px}label input{display:block;width:100%;height:46px;padding:0 12px;margin-top:4px;color:#f4efe4;font-size:16px}
+form{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}#ap{flex:1;min-height:92px;overflow:hidden auto;display:flex;flex-direction:column;gap:6px}#ap button{flex:none;display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:42px;text-align:left}#ap span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#ap small{color:var(--dim);white-space:nowrap}[hidden]{display:none!important}label{display:block;color:var(--dim);font-size:14px}label input{display:block;width:100%;height:46px;padding:0 12px;margin-top:4px;color:#f4efe4;font-size:16px}
 @media(max-height:700px){body{padding-top:8px;gap:8px}section{gap:8px}nav button{min-height:42px}.bar{min-height:36px}input[type=range]{height:36px}
 #fx button{padding:1px 2px 3px;font-size:13px}#fx span{text-shadow:0 0 3px #000,0 0 3px #000,0 0 5px #000}#fx button:not(:last-child) span{margin-top:-13px;z-index:1}
 #al{gap:6px}.al{min-height:40px}.al input,.al select{height:40px}}
@@ -49,7 +49,7 @@ form{display:flex;flex-direction:column;gap:10px}label{display:block;color:var(-
 <p>알람은 매일 반복돼요</p><div id=al></div><button id=add>알람 추가</button>
 <div class=row><span>켜고 나서 저절로 끄기</span><select id=timer aria-label="켜고 나서 저절로 끄기"><option value=0>안 함<option value=1>1시간 뒤<option value=2>2시간 뒤<option value=3>3시간 뒤<option value=4>4시간 뒤<option value=6>6시간 뒤<option value=8>8시간 뒤</select></div></section>
 
-<section id=t3><p id=network></p><form id=wifi><label>공유기 이름 (2.4 GHz)<input id=ssid maxlength=32 required autocomplete=off></label><label>비밀번호<input id=pass type=password maxlength=63 autocomplete=new-password></label><button>저장하고 연결하기</button></form><p id=result>연결해 두면 트리를 껐다 켜도 시계가 저절로 맞아요</p></section>
+<section id=t3><p id=network></p><form id=wifi><div class=row><span>공유기 고르기</span><button type=button id=scan>다시 찾기</button></div><div id=ap></div><label id=other hidden>공유기 이름<input id=ssid maxlength=32 autocomplete=off autocapitalize=off></label><label>비밀번호<input id=pass type=password maxlength=63 autocomplete=new-password></label><button>연결하기</button></form><p id=result>연결해 두면 트리를 껐다 켜도 시계가 저절로 맞아요</p></section>
 
 <nav id=tabs><button>불빛</button><button>캐럴</button><button>알람</button><button>Wi-Fi</button></nav>
 <script>
@@ -71,7 +71,7 @@ function show(){
   $("clock").textContent=S.now?new Date(S.now*1000).toLocaleTimeString("ko-KR",{timeZone:"Asia/Seoul",hour:"numeric",minute:"2-digit"}):"모름";
   if(document.activeElement!==$("timer"))$("timer").value=S.timer;
   if(!wait&&!$("al").contains(document.activeElement)&&JSON.stringify(A)!==JSON.stringify(S.alarms)){A=S.alarms;rows()}
-  $("network").textContent=S.ip?"공유기에 연결됐어요. 접속 주소 http://"+S.ip:S.configured?"공유기에 연결하지 못했어요. 이름과 비밀번호를 다시 넣어 주세요":"집 공유기에 연결하면 집 Wi-Fi에서도 이 페이지를 열 수 있어요"}
+  $("network").textContent=S.ip?"공유기에 연결됐어요. 같은 Wi-Fi의 휴대폰에서는 http://"+S.name+".local, Windows에서는 http://"+S.name+" 로 열려요. 안 되면 http://"+S.ip:S.configured?"공유기에 연결하지 못했어요. 이름과 비밀번호를 다시 넣어 주세요":"집 공유기에 연결하면 집 Wi-Fi에서도 http://tree.local 로 열 수 있어요"}
 
 // ---------- 밝기와 소리 크기
 const pct=v=>v>0?v+"%":"끔",R={level:pct,window:pct,vol:pct},hold={};
@@ -95,7 +95,12 @@ $("add").onclick=()=>{const has=w=>A.some(a=>a[1]===w);const n=A.filter(a=>a[1]>
 const sync=()=>q("time="+Math.round(Date.now()/1000));$("sync").onclick=async()=>{await sync();$("sync").textContent="맞췄어요";setTimeout(()=>$("sync").textContent="휴대폰 시각으로 맞추기",1500)};
 
 // ---------- 집 Wi-Fi
-$("wifi").onsubmit=async e=>{e.preventDefault();try{const r=await fetch("/wifi",{method:"POST",body:new URLSearchParams({ssid:$("ssid").value,pass:$("pass").value})});if(!r.ok)throw Error(await r.text());$("pass").value="";$("result").textContent="저장했어요. 트리가 다시 켜지면서 공유기에 연결해요. 연결하지 못하면 ChristmaSMTree Wi-Fi가 다시 나타나요"}catch(e){$("result").textContent="저장하지 못했어요: "+e.message}};
+let net="",nets=[],seek=0;                                              // net: 고른 공유기. 트리가 %XX로 싸서 준 이름을 그대로 돌려준다. "?"는 직접 쓰기
+const plain=n=>{try{return decodeURIComponent(n)}catch(e){const b=[];n.replace(/%(..)|(.)/g,(_,h,c)=>b.push(h?parseInt(h,16):c.charCodeAt()));return new TextDecoder("euc-kr").decode(new Uint8Array(b))}};
+function aps(){$("ap").replaceChildren(...[...nets,["?"]].map(([n,db])=>{const b=el("button",n===net?"on":""),s=el("span"),w=el("small");b.type="button";s.textContent=n==="?"?"목록에 없어요, 직접 쓸게요":plain(n);w.textContent=n==="?"?"":db>-60?"신호 강함":db>-75?"신호 보통":"신호 약함";b.append(s,w);b.onclick=()=>{net=n;$("other").hidden=n!=="?";[...$("ap").children].forEach(x=>x.classList.toggle("on",x===b));$(n==="?"?"ssid":"pass").focus()};return b}))}
+async function scan(){if(seek)return;seek=1;$("scan").textContent="찾는 중";for(let k=0;k<7;k++){try{const r=await fetch("/scan",{signal:AbortSignal.timeout?.(9000)});if(r.ok){nets=await r.json();break}}catch(e){}await new Promise(r=>setTimeout(r,2500))}seek=0;$("scan").textContent="다시 찾기";aps()}
+$("scan").onclick=scan;
+$("wifi").onsubmit=async e=>{e.preventDefault();const n=net==="?"?encodeURIComponent($("ssid").value):net;if(!n)return $("result").textContent="공유기를 먼저 골라 주세요";try{const r=await fetch("/wifi",{method:"POST",body:"ssid="+n+"&pass="+encodeURIComponent($("pass").value)});if(!r.ok)throw Error(await r.text());$("pass").value="";$("wifi").hidden=true;$("result").textContent="저장했어요. 트리가 다시 켜지면서 공유기에 연결해요. 잠시 뒤 휴대폰도 집 Wi-Fi로 바꾸고 http://tree.local 을 열어 보세요. 연결하지 못하면 ChristmaSMTree Wi-Fi가 다시 나타나요"}catch(e){$("result").textContent="저장하지 못했어요: "+e.message}};
 
 // ---------- 불빛 미리보기: effects.hpp의 식으로 작은 트리를 그린다. LED가 적어서 나선의 꼬리는 길게, 밝고 어두운 차이는 크게 했다. l은 LED 하나(az 방위각, h 높이, k와 k2 난수, big 오너먼트, star 별)
 const C={warm:[1,.5,.15],gold:[1,.43,.05],candle:[1,.3,.03],red:[1,.018,.012],green:[.03,.72,.06],snow:[.72,.84,1],deer:[1,.34,.05]},ORN=[C.red,C.gold,C.green];
@@ -128,6 +133,6 @@ function draw(c,f,t){
 let last=0;function frame(ms){requestAnimationFrame(frame);if(ms-last<70||!pens.length||!$("t0").classList.contains("show"))return;last=ms;const t=ms/1000+20;pens.forEach((c,i)=>draw(c,FX[i]||FX[floor(t/2.5)%FX.length],t))}requestAnimationFrame(frame);
 
 // ---------- 시작
-const tab=n=>{[...$("tabs").children].forEach((b,i)=>{b.classList.toggle("on",i===n);$("t"+i).classList.toggle("show",i===n)})};[...$("tabs").children].forEach((b,i)=>b.onclick=()=>tab(i));tab(0);
+const tab=n=>{[...$("tabs").children].forEach((b,i)=>{b.classList.toggle("on",i===n);$("t"+i).classList.toggle("show",i===n)});if(n===3){$("wifi").hidden=false;if(!nets.length)scan()}};[...$("tabs").children].forEach((b,i)=>b.onclick=()=>tab(i));tab(0);
 q().then(()=>{if(S&&abs(S.now-Date.now()/1000)>20)sync()});setInterval(q,3000)
 </script>)HTML";
