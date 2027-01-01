@@ -1,0 +1,107 @@
+% ChristmaSMTree 문서 두 개가 함께 쓰는 양식. 글꼴, 여백, 제목, 표, 그림 제목, 머리말과 꼬리말은 모두 여기서 고친다.
+%   \DocName{문서 이름}\DocInfo{날짜, 판}
+%   \begin{doctable}{제목\label{tab:x}}{열}{머리행} ... \\\RR \end{doctable}   쪽을 넘길 수 있는 표
+%   \begin{sidetable}{제목}{열}{머리행} ... \end{sidetable}                     minipage 안에 두는 표
+%   \begin{docfig}{제목}{f:x} ... \end{docfig}                                  그림
+%   열: L{폭} 고정 폭, R{폭} 오른쪽 맞춤, Y 나머지 폭.  줄: \RR 행 사이, \RK 행 사이(쪽을 넘기지 않음), \TR 합계 위
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{smtree}[2027/01/01 ChristmaSMTree documents]
+\RequirePackage[a4paper,left=17mm,right=17mm,top=19mm,bottom=16mm,headheight=12pt,headsep=4.5mm,footskip=7.5mm]{geometry}
+\RequirePackage{fontspec,xeCJK}
+\RequirePackage[table]{xcolor}
+\RequirePackage{array,tabularx,longtable,xltabular}
+\RequirePackage{enumitem,titlesec,multicol,fancyhdr,lastpage}
+\RequirePackage{tikz}\usetikzlibrary{arrows.meta}
+\RequirePackage[colorlinks,urlcolor=tree,linkcolor=.]{hyperref}
+
+% ---------- 글꼴: 따로 설치하지 않는 Windows 기본 글꼴만 쓴다. Segoe UI(영문), 맑은 고딕(한글), Consolas(고정폭)
+\setmainfont{segoeui}[Extension=.ttf, BoldFont=segoeuib, ItalicFont=segoeuii, BoldItalicFont=segoeuiz]
+\setmonofont{consola}[Extension=.ttf, BoldFont=consolab, Scale=0.95]
+\setCJKmainfont{malgun}[Extension=.ttf, BoldFont=malgunbd]
+\setCJKmonofont{malgun}[Extension=.ttf]
+\xeCJKsetup{CJKspace=true, CJKglue=\nobreak\hskip 0pt, CJKecglue=\nobreak\hskip 0pt}
+\xeCJKDeclareCharClass{Default}{`“,`”,`‘,`’}   % 따옴표 앞의 띄어쓰기를 살린다
+\renewcommand\normalsize{\@setfontsize\normalsize{9.2bp}{13.2bp}\abovedisplayskip 6bp\belowdisplayskip 6bp}
+\renewcommand\small{\@setfontsize\small{8.5bp}{11.8bp}}
+\renewcommand\footnotesize{\@setfontsize\footnotesize{8bp}{10.2bp}}
+\renewcommand\large{\@setfontsize\large{10.5bp}{14bp}}
+\renewcommand\Large{\@setfontsize\Large{13bp}{17bp}}
+\renewcommand\Huge{\@setfontsize\Huge{25bp}{30bp}}
+\normalsize
+
+% ---------- 색
+\definecolor{tree}{HTML}{1F7A43}
+\definecolor{star}{HTML}{D9A520}
+\definecolor{berry}{HTML}{B3262E}
+\definecolor{base}{HTML}{8A5A2B}
+\definecolor{sig}{HTML}{2B5FAB}
+\definecolor{sky}{HTML}{2B4C86}
+\definecolor{moon}{HTML}{FFF0BE}
+\definecolor{dim}{HTML}{1B2238}
+\definecolor{gg}{HTML}{2FBF5B}
+\definecolor{ga}{HTML}{FFB020}
+\definecolor{gr}{HTML}{E8302A}
+\definecolor{partbg}{HTML}{E4EEF6}
+\definecolor{partline}{HTML}{9DB9CF}
+\definecolor{smgray}{HTML}{808080}
+\definecolor{smcap}{HTML}{404040}
+\definecolor{smhead}{HTML}{262626}
+\definecolor{smrow}{HTML}{D4D4D4}
+
+% ---------- 문단과 목록
+\setlength\parindent{0pt}\setlength\parskip{5bp plus 1bp}
+\setlength\emergencystretch{3em}\frenchspacing\raggedbottom
+\hyphenpenalty=10000 \clubpenalty=10000 \widowpenalty=10000
+\setlist{topsep=1bp,partopsep=0pt,parsep=0pt,itemsep=1.5bp,leftmargin=1.25em}
+
+% 남은 자리가 #1보다 작으면 쪽을 넘긴다
+\newcommand\sm@need[1]{\par\ifdim\pagetotal>\pagegoal\penalty\z@\fi\begingroup\dimen@=#1\relax\dimen@ii=\pagegoal\advance\dimen@ii-\pagetotal
+  \ifdim\pagegoal<\maxdimen\ifdim\dimen@>\dimen@ii\vfil\penalty-\@M\fi\fi\endgroup}
+
+\newcommand\Need[1]{\sm@need{#1}}   % 제목과 바로 뒤의 그림이 갈라지지 않게 제목 앞에 쓴다
+
+% ---------- 머리말, 꼬리말
+\newcommand\DocName[1]{\gdef\sm@name{#1}}\newcommand\DocInfo[1]{\gdef\sm@info{#1}}\DocName{}\DocInfo{}
+\pagestyle{fancy}\fancyhf{}\renewcommand\headrulewidth{0pt}
+\fancyhead[L]{\footnotesize\color{smgray}\textbf{ChristmaSMTree} \sm@name}\fancyhead[R]{\footnotesize\color{smgray}\nouppercase{\rightmark}}
+\fancyfoot[L]{\footnotesize\color{smgray}\sm@info}\fancyfoot[R]{\footnotesize\color{smgray}\thepage\ / \pageref*{LastPage}}
+\renewcommand\sectionmark[1]{\markboth{}{\thesection\ \ #1}}\renewcommand\subsectionmark[1]{}
+\fancypagestyle{first}{\fancyhf{}\fancyfoot[L]{\footnotesize\color{smgray}\sm@info}\fancyfoot[R]{\footnotesize\color{smgray}\thepage\ / \pageref*{LastPage}}}
+
+% ---------- 제목
+\titleformat{\section}{\sm@need{45mm}\Large\bfseries\color{tree}}{\thesection}{.6em}{}[{\color{tree}\vskip-.9mm\hrule height .7bp}]
+\titleformat{\subsection}{\sm@need{28mm}\large\bfseries}{\thesubsection}{.6em}{}
+\titlespacing*{\section}{0pt}{15bp plus 3bp}{5bp}
+\titlespacing*{\subsection}{0pt}{9bp plus 2bp}{2bp}
+
+% ---------- 차례
+\setcounter{tocdepth}{2}
+\renewcommand\tableofcontents{\begingroup\parskip\z@\small\begin{multicols}{3}\raggedcolumns\@starttoc{toc}\end{multicols}\endgroup}
+\newcommand\sm@toc[3]{\par\noindent{\def\numberline##1{\hbox to#1{##1\hss}}#2}\nobreak\hskip3bp{\color{smgray}\leaders\hbox to4bp{\hss.\hss}\hfill}\nobreak\hskip3bp\hbox{#3}\par}
+\renewcommand*\l@section[2]{\addpenalty{-300}\vskip3bp{\bfseries\sm@toc{6mm}{#1}{#2}}\nobreak}
+\renewcommand*\l@subsection[2]{\sm@toc{8mm}{#1}{#2}}
+
+% ---------- 표: 제목은 위, 세로줄 없음, 머리행 아래 진한 줄, 행 사이 연한 줄
+\setlength\tabcolsep{2mm}\renewcommand\arraystretch{1}
+\newcommand\sm@rs{\rule{0pt}{10.4bp}}\newcommand\sm@rd{\rule[-4.2bp]{0pt}{0pt}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash\sm@rs}p{#1}<{\sm@rd}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash\sm@rs}p{#1}<{\sm@rd}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash\sm@rs}X<{\sm@rd}}
+\newcommand\HR{\noalign{\nobreak{\color{smhead}\hrule height.7bp}\nobreak}}
+\newcommand\RR{\noalign{{\color{smrow}\hrule height.35bp}\penalty\z@}}
+\newcommand\RK{\noalign{{\color{smrow}\hrule height.35bp}\nobreak}}
+\newcommand\TR{\noalign{\nobreak\kern-.35bp{\color{smhead}\hrule height.5bp}\nobreak}}
+\newcommand\sm@cap[1]{\noindent{\small\color{smcap}\textbf{표~\thetable}\quad #1\par}\nobreak}
+\newenvironment{doctable}[3]{\sm@need{26mm}\vskip4bp\refstepcounter{table}\sm@cap{#1}\prevdepth\z@
+  \def\LTcaptype{}\stepcounter{LT@tables}\setlength\LTpre{3bp}\setlength\LTpost{5bp}\setlength\LTleft{0pt}\setlength\LTright{0pt}\small
+  \xltabular{\linewidth}{@{}#2@{}}#3\\\HR\endhead}{\endxltabular}
+\newenvironment{sidetable}[3]{\par\refstepcounter{table}\sm@cap{#1}\vskip2bp\small\tabularx{\linewidth}{@{}#2@{}}#3\\\HR}{\endtabularx\par}
+
+% ---------- 그림: 제목은 아래. 글이 나온 자리에 그대로 두고, 자리가 모자라면 쪽을 넘긴다 (띄우는 그림은 쪽을 넘기는 표와 부딪친다)
+% 나란한 그림은 \panel[정렬]{폭}{내용}{작은 제목}, minipage 안의 그림 제목은 \figcap{제목}{fig:x}
+\newcommand\figcap[2]{\par\nobreak\vskip4bp\refstepcounter{figure}\label{#2}{\raggedright\small\color{smcap}\textbf{그림~\thefigure}\quad #1\par}}
+\newsavebox\sm@figbox
+\newenvironment{docfig}[2]{\par\gdef\sm@figcap{#1}\gdef\sm@figlab{#2}\setbox\sm@figbox\vbox\bgroup\hsize\linewidth\parskip\z@\centering}
+ {\figcap{\sm@figcap}{\sm@figlab}\egroup\sm@need{\dimexpr\ht\sm@figbox+\dp\sm@figbox+10bp\relax}\vskip6bp\box\sm@figbox\vskip3bp}
+\newcommand\panel[4][b]{\begin{minipage}[#1]{#2}\centering #3\par\vskip1mm{\footnotesize\color{smcap}#4\par}\end{minipage}}
+\endinput

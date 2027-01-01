@@ -1,9 +1,9 @@
 [
- {"name": "18650 한 칸 홀더 (점퍼핀)", "count": 5, "won": 7650, "basis": "판매가", "note": "디바이스마트 VLT-BH066. 990원씩에 배송 2,700원. 크기 75.6 x 21.1 x 18.4 mm, 전선 15 cm"},
- {"name": "18650 셀", "count": 5, "won": 0, "basis": "있는 것", "note": "길이 65 mm인 보통 알맹이 셀. 없어도 USB로 켜진다"},
- {"name": "M3 x 10 렌치볼트", "count": 45, "won": 0, "basis": "있는 것", "note": "한 세트에 9개(금테 4, 기둥 1, 받침단 3, 배터리 뚜껑 1). 머리 지름 5.5 mm인 보통 것. 조이는 도구는 2.5 mm 육각렌치"},
- {"name": "투명 접착제", "count": 1, "won": 4000, "basis": "어림", "note": "B-7000 같은 것. 배터리 핀을 붙이고, 헐거운 출력물에 조금"},
- {"name": "PLA", "count": 1, "won": 20000, "basis": "어림", "note": "1 kg쯤. 있는 필라멘트를 쓰면 0원"},
- {"name": "고무발", "count": 30, "won": 3000, "basis": "어림", "optional": true, "note": "지름 10 mm 이하. 없어도 선다"},
- {"name": "USB-C 어댑터", "count": 5, "won": 35000, "basis": "어림", "optional": true, "note": "5 V 2 A 이상. 쓰던 휴대폰 충전기면 된다"}
+ {"name": "18650 한 칸 홀더 (점퍼핀)", "count": 5, "won": 7650, "basis": "판매가", "note": "디바이스마트 VLT-BH066. 개당 990원, 배송 2,700원. 크기 75.6 x 21.1 x 18.4 mm, 전선 15 cm"},
+ {"name": "18650 셀", "count": 5, "won": 0, "basis": "있는 것", "note": "보호 회로가 없는 65 mm짜리"},
+ {"name": "M3 x 10 렌치볼트", "count": 45, "won": 0, "basis": "있는 것", "note": "한 세트에 9개(금테 4, 기둥 1, 받침단 3, 배터리 뚜껑 1). 머리 지름 5.5 mm, 육각렌치 2.5 mm"},
+ {"name": "투명 접착제", "count": 1, "won": 4000, "basis": "어림", "note": "B-7000 같은 것. 배터리 핀과 헐거운 출력물에"},
+ {"name": "PLA", "count": 1, "won": 20000, "basis": "어림", "note": "약 1 kg"},
+ {"name": "고무발", "count": 30, "won": 3000, "basis": "어림", "optional": true, "note": "지름 10 mm 이하"},
+ {"name": "USB-C 어댑터", "count": 5, "won": 35000, "basis": "어림", "optional": true, "note": "5 V 2 A 이상. 휴대폰 충전기로도 된다"}
 ]

@@ -1,49 +1,14 @@
-% ChristmaSMTree 설계 문서. 글은 여기서 바로 고친다. 조립 순서는 ChristmaSMTree_Assembly.tex에 따로 있다.
+% ChristmaSMTree 설계 문서. 글은 여기서 바로 고치고, 양식은 smtree.sty에서 고친다. 조립 순서는 ChristmaSMTree_Assembly.tex에 따로 있다.
 % 빌드: python tools/doc.py (표, 비용, 사진 이름표를 지금 파일에 맞게 고친 뒤 PDF를 만든다)
 % '%@ 종류 ...' 줄과 '%@ end' 줄 사이는 자동으로 다시 쓰이므로 손으로 고치지 않는다.
 \documentclass[10pt,a4paper]{article}
-\usepackage[a4paper,margin=20mm]{geometry}
-\usepackage{fontspec}
-\usepackage{xeCJK}
-\usepackage[table]{xcolor}
-\usepackage{booktabs,array,tabularx}
-\usepackage{enumitem}
-\usepackage{titlesec}
-\usepackage{float,caption,multicol}
-\usepackage{tikz}
-\usetikzlibrary{arrows.meta}
+\usepackage{smtree}
 \usepackage{circuitikz}
-\usepackage[colorlinks,urlcolor=tree,linkcolor=black]{hyperref}
-
-% 글꼴은 따로 설치하지 않는 Windows 기본 글꼴만 쓴다: Segoe UI(영문), 맑은 고딕(한글), Consolas(고정폭).
-\setmainfont{segoeui}[Extension=.ttf, BoldFont=segoeuib, ItalicFont=segoeuii, BoldItalicFont=segoeuiz]
-\setmonofont{consola}[Extension=.ttf, BoldFont=consolab, Scale=0.95]
-\setCJKmainfont{malgun}[Extension=.ttf, BoldFont=malgunbd]
-\setCJKmonofont{malgun}[Extension=.ttf]
-\xeCJKsetup{CJKspace=true, CJKglue=\nobreak\hskip 0pt, CJKecglue=\nobreak\hskip 0pt}
-
-\definecolor{tree}{HTML}{1F7A43}
-\definecolor{star}{HTML}{D9A520}
-\definecolor{berry}{HTML}{B3262E}
-\definecolor{base}{HTML}{8A5A2B}
-\definecolor{sig}{HTML}{2B5FAB}
-\definecolor{sky}{HTML}{2B4C86}
-\definecolor{moon}{HTML}{FFF0BE}
-\definecolor{dim}{HTML}{1B2238}
-\definecolor{gg}{HTML}{2FBF5B}
-\definecolor{ga}{HTML}{FFB020}
-\definecolor{gr}{HTML}{E8302A}
-
-\setlength\parindent{0pt}
-\setlength\parskip{6pt}
-\renewcommand\arraystretch{1.25}
-\setlist{nosep,leftmargin=1.3em,itemsep=3pt}
-\titleformat{\section}{\Large\bfseries\color{tree}}{\thesection}{0.6em}{}
-\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.6em}{}
-\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\DocName{설계 문서}\DocInfo{출력물 v2, 2027-01-01}
 
 \begin{document}
 %@ nums
+\def\Songs{18}
 \def\WonAll{약 45만 원}
 \def\WonOne{약 9만 원}
 \def\UsdBoards{310}
@@ -51,128 +16,154 @@
 \def\BaseFree{23}
 \def\PartsAll{946}
 %@ end
-\emergencystretch=3em
+\thispagestyle{first}
 
 {\Huge\bfseries Christma\textcolor{berry}{S}\textcolor{tree}{MT}ree\par}
-{\large 6면 SMT 크리스마스 트리 · 설계와 제작 안내\par}
-{\color{gray}Taeraemon · 2027-01-01 · 출력물 v2(첫 세트를 조립해 보고 고친 것)\par}
+{\large 6면 SMT 크리스마스 트리 설계 문서\hfill\normalsize\color{smgray}Taeraemon, 2027-01-01, 출력물 v2\par}
+\vskip1mm{\color{tree}\hrule height 1bp}\vskip3mm
 
-\begin{center}
-\includegraphics[width=.44\linewidth]{../sim/hero.jpg}\quad\includegraphics[width=.44\linewidth]{../sim/hero_back.jpg}
-\end{center}
+LED가 붙은 날개 보드 여섯 장을 받침 보드에 꽂아서 세우는 크리스마스 트리이다. 화분의 여섯 면에는 그림이 하나씩 있고, 안쪽에서 LED를 켜면 그림자로 비친다. 휴대폰을 Wi-Fi로 연결하면 조명 효과와 캐럴을 고를 수 있다. 보드는 JLCPCB에서 부품까지 붙여서 받고 나머지는 3D 프린터로 뽑는다. 손으로 납땜하는 곳은 없다. 조립하는 순서는 \texttt{ChristmaSMTree\_Assembly.pdf}에 따로 정리했다.
 
-부품이 납땜된 초록 보드 6장을 꽂아 세우면 눈 쌓인 전나무가 된다. 화분의 여섯 면은 안쪽 LED가 비추는 그림자 랜턴이고, 휴대폰으로 조종한다. \textbf{직접 납땜할 곳은 없다.} 업체가 부품을 다 붙여 보내 주고, 나는 3D 프린터로 나머지를 찍어서 꽂고 조인다. \textbf{조립은 \texttt{ChristmaSMTree\_Assembly.pdf}를 보고 한 단계씩 따라 한다.}
+\begin{minipage}[c]{94mm}
+\begin{sidetable}{사양}{L{18mm}Y}{\textbf{항목} & \textbf{값}}
+크기 & 지름 약 114 mm, 높이 약 230 mm \\\RK
+LED & 꼬마전구 336개, 오너먼트 84개, 랜턴 12개, 합계 432개 \\\RR
+소리 & 버저, 캐럴 \Songs{}곡 \\\RR
+전원 & 18650 셀 1개로 2시간 남짓, 밝기를 낮추면 3시간 이상. USB-C 충전 \\\RK
+비용 & 5세트에 \WonAll{}, 세트당 \WonOne{} \\\RR
+\end{sidetable}
+\end{minipage}\hfill
+\begin{minipage}[c]{76mm}\raggedleft \includegraphics[width=37mm]{../sim/hero.jpg}\hfill\includegraphics[width=37mm]{../sim/hero_back.jpg}\end{minipage}
 
-\begin{tabularx}{\linewidth}{@{}lY@{}}
-\toprule
-\textbf{항목} & \textbf{값} \\ \midrule
-크기 & 지름 약 114 mm, 높이 약 230 mm \\
-LED & 꼬마전구 336개 + 동그란 오너먼트 84개 + 랜턴 12개 = 432개 \\
-소리 & 작은 버저로 캐럴 5곡 \\
-전원 & 갖고 있는 18650 셀 1개를 바닥 뚜껑으로 넣는다. 2시간 남짓(밝기를 낮추면 3시간 넘게). USB-C라면 어떤 충전기로도 충전. 남은 양은 화분 창에 눈금으로 보인다 \\
-만드는 수 & \textbf{5세트. 모두 \WonAll{}, 1세트에 \WonOne{}} (3장) \\
-\bottomrule
-\end{tabularx}
+\vskip2mm
+\tableofcontents
 
-{\setcounter{tocdepth}{1}\renewcommand\contentsname{차례}\setlength\parskip{0pt}\small\begin{multicols}{2}\tableofcontents\end{multicols}}
-\newpage
+\section{생김새}
 
-\section{완성된 모습}
-
-아래 그림은 모두 실제 제작 파일에서 뽑았다. 보드의 부품과 글자, 3D 출력물의 모양이 실물과 같다.
-
-\subsection{사방에서 본 모습}
-
-\begin{center}
-%@ pic view_front|58|44|star<별 덮개. 속의 별 모양 보드에 LED가 있다|snow<눈언덕. 속이 비어 있어 받침 보드를 덮는다|gift>선물 상자|plate<이름판 \textit{Merry Christmas}|sign>이름판 \textit{Taeraemon}(내 사인)|santa<그림자 랜턴. 안에서 LED가 비춘다|flake>배터리 받침단에 새긴 눈송이
+\begin{docfig}{앞면과 뒷면}{f:front}
+\panel{90mm}{%
+%@ pic view_front|33|24|star<별 덮개. 안에 별 모양 보드와 LED|snow<눈언덕|gift>선물 상자|plate<이름판 \textit{Merry Christmas}|sign>이름판 \textit{Taeraemon}(사인)|santa<그림자 랜턴|flake>배터리 받침단에 새긴 눈송이
 \begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
-\node[anchor=north west,inner sep=0] at (0,0) {\includegraphics[width=58mm]{../sim/view_front.jpg}};
-\draw[berry!80,line width=.35pt] (-3,-11.38)--(30.38,-11.38);\fill[berry] (30.38,-11.38) circle (.65);\node[anchor=east,inner sep=.6mm,text width=44mm,align=right] at (-3,-11.38) {별 덮개. 속의 별 모양 보드에 LED가 있다};
-\draw[berry!80,line width=.35pt] (-3,-69.18)--(30.38,-69.18);\fill[berry] (30.38,-69.18) circle (.65);\node[anchor=east,inner sep=.6mm,text width=44mm,align=right] at (-3,-69.18) {눈언덕. 속이 비어 있어 받침 보드를 덮는다};
-\draw[berry!80,line width=.35pt] (-3,-80.33)--(36.87,-80.33);\fill[berry] (36.87,-80.33) circle (.65);\node[anchor=east,inner sep=.6mm,text width=44mm,align=right] at (-3,-80.33) {이름판 \textit{Merry Christmas}};
-\draw[berry!80,line width=.35pt] (-3,-88.6)--(34.05,-88.6);\fill[berry] (34.05,-88.6) circle (.65);\node[anchor=east,inner sep=.6mm,text width=44mm,align=right] at (-3,-88.6) {그림자 랜턴. 안에서 LED가 비춘다};
-\draw[berry!80,line width=.35pt] (61,-68.19)--(30.38,-68.19);\fill[berry] (30.38,-68.19) circle (.65);\node[anchor=west,inner sep=.6mm,text width=44mm,align=left] at (61,-68.19) {선물 상자};
-\draw[berry!80,line width=.35pt] (61,-77.81)--(49.3,-77.81);\fill[berry] (49.3,-77.81) circle (.65);\node[anchor=west,inner sep=.6mm,text width=44mm,align=left] at (61,-77.81) {이름판 \textit{Taeraemon}(내 사인)};
-\draw[berry!80,line width=.35pt] (61,-101.4)--(30.38,-101.4);\fill[berry] (30.38,-101.4) circle (.65);\node[anchor=west,inner sep=.6mm,text width=44mm,align=left] at (61,-101.4) {배터리 받침단에 새긴 눈송이};
+\node[anchor=north west,inner sep=0] at (0,0) {\includegraphics[width=33mm]{../sim/view_front.jpg}};
+\draw[berry!80,line width=.35pt] (-3,-6.47)--(17.29,-6.47);\fill[berry] (17.29,-6.47) circle (.65);\node[anchor=east,inner sep=.6mm,text width=24mm,align=right] at (-3,-6.47) {별 덮개. 안에 별 모양 보드와 LED};
+\draw[berry!80,line width=.35pt] (-3,-37.96)--(17.29,-39.36);\fill[berry] (17.29,-39.36) circle (.65);\node[anchor=east,inner sep=.6mm,text width=24mm,align=right] at (-3,-37.96) {눈언덕};
+\draw[berry!80,line width=.35pt] (-3,-45.16)--(20.98,-45.7);\fill[berry] (20.98,-45.7) circle (.65);\node[anchor=east,inner sep=.6mm,text width=24mm,align=right] at (-3,-45.16) {이름판 \textit{Merry Christmas}};
+\draw[berry!80,line width=.35pt] (-3,-52.36)--(19.37,-50.41);\fill[berry] (19.37,-50.41) circle (.65);\node[anchor=east,inner sep=.6mm,text width=24mm,align=right] at (-3,-52.36) {그림자 랜턴};
+\draw[berry!80,line width=.35pt] (36,-37.93)--(17.29,-38.8);\fill[berry] (17.29,-38.8) circle (.65);\node[anchor=west,inner sep=.6mm,text width=24mm,align=left] at (36,-37.93) {선물 상자};
+\draw[berry!80,line width=.35pt] (36,-45.13)--(28.05,-44.27);\fill[berry] (28.05,-44.27) circle (.65);\node[anchor=west,inner sep=.6mm,text width=24mm,align=left] at (36,-45.13) {이름판 \textit{Taeraemon}(사인)};
+\draw[berry!80,line width=.35pt] (36,-57.69)--(17.29,-57.69);\fill[berry] (17.29,-57.69) circle (.65);\node[anchor=west,inner sep=.6mm,text width=24mm,align=left] at (36,-57.69) {배터리 받침단에 새긴 눈송이};
 \end{tikzpicture}
 %@ end
-\par\textbf{앞}
-\end{center}
-
-\begin{center}
-%@ pic view_back|46|48|sw<전원 스위치|usb>USB-C 충전 구멍. 옆으로 충전 표시등이 비친다(빨강 충전 중, 초록 다 참)|plate3>이름판 \textit{ChristmaSMTree}|sign2<받침단에 새긴 사인|plug>구슬. 나사 구멍에 끼운다
+}{앞}\hfill
+\panel{85mm}{%
+%@ pic view_back|32|22|sw<전원 스위치|usb>USB-C 포트와 충전 표시등(빨강 충전 중, 초록 완료)|plate3>이름판 \textit{ChristmaSMTree}|sign2<받침단에 새긴 사인|plug>나사 구멍을 가리는 구슬
 \begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
-\node[anchor=north west,inner sep=0] at (0,0) {\includegraphics[width=46mm]{../sim/view_back.jpg}};
-\draw[berry!80,line width=.35pt] (-3,-61.14)--(9.01,-61.14);\fill[berry] (9.01,-61.14) circle (.65);\node[anchor=east,inner sep=.6mm,text width=48mm,align=right] at (-3,-61.14) {전원 스위치};
-\draw[berry!80,line width=.35pt] (-3,-80.31)--(24,-80.31);\fill[berry] (24,-80.31) circle (.65);\node[anchor=east,inner sep=.6mm,text width=48mm,align=right] at (-3,-80.31) {받침단에 새긴 사인};
-\draw[berry!80,line width=.35pt] (49,-54.31)--(15.84,-58.32);\fill[berry] (15.84,-58.32) circle (.65);\node[anchor=west,inner sep=.6mm,text width=48mm,align=left] at (49,-54.31) {구슬. 나사 구멍에 끼운다};
-\draw[berry!80,line width=.35pt] (49,-59.71)--(38.98,-61.62);\fill[berry] (38.98,-61.62) circle (.65);\node[anchor=west,inner sep=.6mm,text width=48mm,align=left] at (49,-59.71) {이름판 \textit{ChristmaSMTree}};
-\draw[berry!80,line width=.35pt] (49,-68.7)--(24,-62.79);\fill[berry] (24,-62.79) circle (.65);\node[anchor=west,inner sep=.6mm,text width=48mm,align=left] at (49,-68.7) {USB-C 충전 구멍. 옆으로 충전 표시등이 비친다(빨강 충전 중, 초록 다 참)};
+\node[anchor=north west,inner sep=0] at (0,0) {\includegraphics[width=32mm]{../sim/view_back.jpg}};
+\draw[berry!80,line width=.35pt] (-3,-42.53)--(6.27,-42.53);\fill[berry] (6.27,-42.53) circle (.65);\node[anchor=east,inner sep=.6mm,text width=22mm,align=right] at (-3,-42.53) {전원 스위치};
+\draw[berry!80,line width=.35pt] (-3,-55.87)--(16.69,-55.87);\fill[berry] (16.69,-55.87) circle (.65);\node[anchor=east,inner sep=.6mm,text width=22mm,align=right] at (-3,-55.87) {받침단에 새긴 사인};
+\draw[berry!80,line width=.35pt] (35,-29.97)--(11.02,-40.57);\fill[berry] (11.02,-40.57) circle (.65);\node[anchor=west,inner sep=.6mm,text width=22mm,align=left] at (35,-29.97) {나사 구멍을 가리는 구슬};
+\draw[berry!80,line width=.35pt] (35,-38.96)--(27.12,-42.87);\fill[berry] (27.12,-42.87) circle (.65);\node[anchor=west,inner sep=.6mm,text width=22mm,align=left] at (35,-38.96) {이름판 \textit{ChristmaSMTree}};
+\draw[berry!80,line width=.35pt] (35,-53.35)--(16.69,-43.68);\fill[berry] (16.69,-43.68) circle (.65);\node[anchor=west,inner sep=.6mm,text width=22mm,align=left] at (35,-53.35) {USB-C 포트와 충전 표시등(빨강 충전 중, 초록 완료)};
 \end{tikzpicture}
 %@ end
-\par\textbf{뒤}
-\end{center}
+}{뒤}
+\end{docfig}
 
-\begin{figure}[H]
-\centering
-\begin{minipage}{.32\linewidth}\centering\includegraphics[height=78mm]{../sim/view_right.jpg}\\\textbf{오른쪽}: 버튼 2개(왼쪽 MODE, 오른쪽 EFFECT)\end{minipage}\hfill
-\begin{minipage}{.32\linewidth}\centering\includegraphics[height=78mm]{../sim/view_left.jpg}\\\textbf{왼쪽}: 사인 이름판과 순록\end{minipage}\hfill
-\begin{minipage}{.32\linewidth}\centering\includegraphics[height=78mm]{../sim/view_iso.jpg}\\\textbf{비스듬히}\end{minipage}
-\end{figure}
+\begin{docfig}{옆, 위, 아래에서 본 모습}{f:views}
+\panel{30mm}{\includegraphics[height=46mm]{../sim/view_right.jpg}}{오른쪽: 버튼 2개(왼쪽 MODE, 오른쪽 EFFECT)}\hfill
+\panel{28mm}{\includegraphics[height=46mm]{../sim/view_left.jpg}}{왼쪽: 사인 이름판과 순록}\hfill
+\panel{24mm}{\includegraphics[height=46mm]{../sim/view_iso.jpg}}{비스듬히}\hfill
+\panel{42mm}{\includegraphics[width=42mm]{../sim/view_top.jpg}}{위: 날개 6장, 60° 간격}\hfill
+\panel{42mm}{\includegraphics[width=42mm]{../sim/view_bottom.jpg}}{아래: 사인을 새긴 배터리 뚜껑, 볼트 4개, 고무발 자리 6개}
+\end{docfig}
 
-\begin{center}
-\begin{minipage}{.46\linewidth}\centering\includegraphics[width=.92\linewidth]{../sim/view_top.jpg}\\\textbf{위}: 똑같은 날개 6장이 60°마다 서 있다\end{minipage}\hfill
-\begin{minipage}{.5\linewidth}\centering\includegraphics[width=.86\linewidth]{../sim/view_bottom.jpg}\\\textbf{아래}: 사인을 새긴 배터리 뚜껑, 볼트 4개, 고무발 자리 6개\end{minipage}
-\end{center}
+맨 아래에 배터리가 눕고 그 위가 랜턴, 받침 보드, 나무이다. 배터리 전선은 화분 가운데로 올라온다.
 
-\subsection{반으로 잘라 본 속}
-
-\begin{center}
-%@ pic cutaway|64|46|star>별 덮개|cap<꼭대기 캡. 날개 6장의 끝을 잡는다|wing<날개 보드|core>중심 기둥. 홈 여섯 개가 날개를 세워 준다|socket<검은 소켓. 날개의 핀 4개가 꽂힌다|snow>눈언덕. 속이 비어 있고 금테와 함께 볼트로 조인다|rim>금테|base<받침 보드. 부품은 모두 윗면에 있다|lamp>랜턴 LED(12개). 보드 구멍으로 아래를 비춘다|window>그림 창(산타)|liner>흰 반사통|pot>화분 틀|holder<배터리 홀더. 엎어 놓아 입구가 아래를 본다|battery>18650 셀|lid<배터리 뚜껑|plinth>받침단
+\begin{docfig}{단면과 분해도}{f:cut}
+\panel{102.5mm}{%
+%@ pic cutaway|42|26|star>별 덮개|cap<꼭대기 캡. 날개 6장의 끝을 잡는다|wing<날개 보드|core>중심 기둥|socket<날개를 꽂는 소켓|snow>눈언덕|rim>금테|base<받침 보드|lamp>랜턴 LED 12개|window>그림 창(산타)|liner>흰 반사통|pot>화분 틀|holder<배터리 홀더. 입구가 아래쪽|battery>18650 셀|lid<배터리 뚜껑|plinth>받침단
 \begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
-\node[anchor=north west,inner sep=0] at (0,0) {\includegraphics[width=64mm]{../sim/cutaway.jpg}};
-\draw[berry!80,line width=.35pt] (-3,-9.53)--(33.55,-9.53);\fill[berry] (33.55,-9.53) circle (.65);\node[anchor=east,inner sep=.6mm,text width=46mm,align=right] at (-3,-9.53) {꼭대기 캡. 날개 6장의 끝을 잡는다};
-\draw[berry!80,line width=.35pt] (-3,-68)--(33.7,-68);\fill[berry] (33.7,-68) circle (.65);\node[anchor=east,inner sep=.6mm,text width=46mm,align=right] at (-3,-68) {날개 보드};
-\draw[berry!80,line width=.35pt] (-3,-97.18)--(39.57,-99.7);\fill[berry] (39.57,-99.7) circle (.65);\node[anchor=east,inner sep=.6mm,text width=46mm,align=right] at (-3,-97.18) {검은 소켓. 날개의 핀 4개가 꽂힌다};
-\draw[berry!80,line width=.35pt] (-3,-106.18)--(43.49,-103.66);\fill[berry] (43.49,-103.66) circle (.65);\node[anchor=east,inner sep=.6mm,text width=46mm,align=right] at (-3,-106.18) {받침 보드. 부품은 모두 윗면에 있다};
-\draw[berry!80,line width=.35pt] (-3,-127.19)--(37.56,-127.19);\fill[berry] (37.56,-127.19) circle (.65);\node[anchor=east,inner sep=.6mm,text width=46mm,align=right] at (-3,-127.19) {배터리 홀더. 엎어 놓아 입구가 아래를 본다};
-\draw[berry!80,line width=.35pt] (-3,-138.39)--(28.86,-138.39);\fill[berry] (28.86,-138.39) circle (.65);\node[anchor=east,inner sep=.6mm,text width=46mm,align=right] at (-3,-138.39) {배터리 뚜껑};
-\draw[berry!80,line width=.35pt] (67,-12.41)--(38.9,-12.41);\fill[berry] (38.9,-12.41) circle (.65);\node[anchor=west,inner sep=.6mm,text width=46mm,align=left] at (67,-12.41) {별 덮개};
-\draw[berry!80,line width=.35pt] (67,-76.45)--(31.5,-76.45);\fill[berry] (31.5,-76.45) circle (.65);\node[anchor=west,inner sep=.6mm,text width=46mm,align=left] at (67,-76.45) {중심 기둥. 홈 여섯 개가 날개를 세워 준다};
-\draw[berry!80,line width=.35pt] (67,-91.96)--(49.48,-93.7);\fill[berry] (49.48,-93.7) circle (.65);\node[anchor=west,inner sep=.6mm,text width=46mm,align=left] at (67,-91.96) {눈언덕. 속이 비어 있고 금테와 함께 볼트로 조인다};
-\draw[berry!80,line width=.35pt] (67,-99.15)--(59.31,-100.31);\fill[berry] (59.31,-100.31) circle (.65);\node[anchor=west,inner sep=.6mm,text width=46mm,align=left] at (67,-99.15) {금테};
-\draw[berry!80,line width=.35pt] (67,-106.35)--(51.43,-103.43);\fill[berry] (51.43,-103.43) circle (.65);\node[anchor=west,inner sep=.6mm,text width=46mm,align=left] at (67,-106.35) {랜턴 LED(12개). 보드 구멍으로 아래를 비춘다};
-\draw[berry!80,line width=.35pt] (67,-114.23)--(57.88,-116.33);\fill[berry] (57.88,-116.33) circle (.65);\node[anchor=west,inner sep=.6mm,text width=46mm,align=left] at (67,-114.23) {그림 창(산타)};
-\draw[berry!80,line width=.35pt] (67,-119.63)--(49.08,-117.97);\fill[berry] (49.08,-117.97) circle (.65);\node[anchor=west,inner sep=.6mm,text width=46mm,align=left] at (67,-119.63) {흰 반사통};
-\draw[berry!80,line width=.35pt] (67,-125.03)--(57.73,-124.59);\fill[berry] (57.73,-124.59) circle (.65);\node[anchor=west,inner sep=.6mm,text width=46mm,align=left] at (67,-125.03) {화분 틀};
-\draw[berry!80,line width=.35pt] (67,-131.09)--(33.52,-131.19);\fill[berry] (33.52,-131.19) circle (.65);\node[anchor=west,inner sep=.6mm,text width=46mm,align=left] at (67,-131.09) {18650 셀};
-\draw[berry!80,line width=.35pt] (67,-136.49)--(57.34,-136.39);\fill[berry] (57.34,-136.39) circle (.65);\node[anchor=west,inner sep=.6mm,text width=46mm,align=left] at (67,-136.49) {받침단};
+\node[anchor=north west,inner sep=0] at (0,0) {\includegraphics[width=42mm]{../sim/cutaway.jpg}};
+\draw[berry!80,line width=.35pt] (-3,-6.26)--(22.02,-6.26);\fill[berry] (22.02,-6.26) circle (.65);\node[anchor=east,inner sep=.6mm,text width=26mm,align=right] at (-3,-6.26) {꼭대기 캡. 날개 6장의 끝을 잡는다};
+\draw[berry!80,line width=.35pt] (-3,-44.62)--(22.12,-44.62);\fill[berry] (22.12,-44.62) circle (.65);\node[anchor=east,inner sep=.6mm,text width=26mm,align=right] at (-3,-44.62) {날개 보드};
+\draw[berry!80,line width=.35pt] (-3,-64.03)--(25.97,-65.43);\fill[berry] (25.97,-65.43) circle (.65);\node[anchor=east,inner sep=.6mm,text width=26mm,align=right] at (-3,-64.03) {날개를 꽂는 소켓};
+\draw[berry!80,line width=.35pt] (-3,-69.43)--(28.54,-68.03);\fill[berry] (28.54,-68.03) circle (.65);\node[anchor=east,inner sep=.6mm,text width=26mm,align=right] at (-3,-69.43) {받침 보드};
+\draw[berry!80,line width=.35pt] (-3,-83.47)--(24.65,-83.47);\fill[berry] (24.65,-83.47) circle (.65);\node[anchor=east,inner sep=.6mm,text width=26mm,align=right] at (-3,-83.47) {배터리 홀더. 입구가 아래쪽};
+\draw[berry!80,line width=.35pt] (-3,-90.82)--(18.94,-90.82);\fill[berry] (18.94,-90.82) circle (.65);\node[anchor=east,inner sep=.6mm,text width=26mm,align=right] at (-3,-90.82) {배터리 뚜껑};
+\draw[berry!80,line width=.35pt] (45,-8.14)--(25.53,-8.14);\fill[berry] (25.53,-8.14) circle (.65);\node[anchor=west,inner sep=.6mm,text width=26mm,align=left] at (45,-8.14) {별 덮개};
+\draw[berry!80,line width=.35pt] (45,-48.68)--(20.67,-50.17);\fill[berry] (20.67,-50.17) circle (.65);\node[anchor=west,inner sep=.6mm,text width=26mm,align=left] at (45,-48.68) {중심 기둥};
+\draw[berry!80,line width=.35pt] (45,-54.07)--(32.47,-61.49);\fill[berry] (32.47,-61.49) circle (.65);\node[anchor=west,inner sep=.6mm,text width=26mm,align=left] at (45,-54.07) {눈언덕};
+\draw[berry!80,line width=.35pt] (45,-59.46)--(38.92,-65.83);\fill[berry] (38.92,-65.83) circle (.65);\node[anchor=west,inner sep=.6mm,text width=26mm,align=left] at (45,-59.46) {금테};
+\draw[berry!80,line width=.35pt] (45,-64.86)--(33.75,-67.88);\fill[berry] (33.75,-67.88) circle (.65);\node[anchor=west,inner sep=.6mm,text width=26mm,align=left] at (45,-64.86) {랜턴 LED 12개};
+\draw[berry!80,line width=.35pt] (45,-70.25)--(37.98,-76.34);\fill[berry] (37.98,-76.34) circle (.65);\node[anchor=west,inner sep=.6mm,text width=26mm,align=left] at (45,-70.25) {그림 창(산타)};
+\draw[berry!80,line width=.35pt] (45,-75.64)--(32.21,-77.42);\fill[berry] (32.21,-77.42) circle (.65);\node[anchor=west,inner sep=.6mm,text width=26mm,align=left] at (45,-75.64) {흰 반사통};
+\draw[berry!80,line width=.35pt] (45,-81.03)--(37.89,-81.76);\fill[berry] (37.89,-81.76) circle (.65);\node[anchor=west,inner sep=.6mm,text width=26mm,align=left] at (45,-81.03) {화분 틀};
+\draw[berry!80,line width=.35pt] (45,-86.42)--(22,-86.09);\fill[berry] (22,-86.09) circle (.65);\node[anchor=west,inner sep=.6mm,text width=26mm,align=left] at (45,-86.42) {18650 셀};
+\draw[berry!80,line width=.35pt] (45,-91.81)--(37.63,-89.51);\fill[berry] (37.63,-89.51) circle (.65);\node[anchor=west,inner sep=.6mm,text width=26mm,align=left] at (45,-91.81) {받침단};
 \end{tikzpicture}
 %@ end
-\end{center}
-
-위에서부터 나무, 부품이 있는 받침 보드, 랜턴, 배터리이다. 움직이는 것은 없다. 홀더의 전선이 화분 가운데를 지나 받침 보드에 꽂힌다.
-
-\subsection{루돌프 그림자는 LED로 비춘다}
-
-받침 보드 둘레에 LED 12개가 뒤집어 붙어 있어 구멍으로 아래를 비춘다. 창문마다 2개씩 바로 뒤에서 그림 창을 비추면, 흰 판은 빛나고 검은 그림은 그림자로 남는다. LED마다 색과 밝기를 따로 바꾸므로 빛이 한 바퀴 돌 때 산타 썰매가 지나가는 것처럼 보인다.
-
-\begin{center}
-%@ pic lantern|96|33|lamp>랜턴 LED. 아래로, 바깥으로 비춘다|window>그림 창. 흰 판 0.5 mm 위에 검은 그림 1.1 mm|lamp2<반대쪽 LED|window4<뒤쪽 그림 창(마을)|liner>흰 반사통. 빛을 창 쪽으로 되돌린다|0.515,0.5<받침 보드를 밑에서 받치는 기둥
+}{단면}\hfill
+\panel{73.5mm}{%
+%@ pic exploded|26|19.5|star>별 덮개 2|cap<꼭대기 캡|wing>날개 보드 6|plug<구슬 6|gift>선물 상자 6|bolt<M3 × 10 볼트 4개|core>중심 기둥|snow<눈언덕|rim>금테, 스위치 손잡이|keys<MODE/EFFECT 판, ON/OFF 판|plate>이름판 3|base<받침 보드|liner>흰 반사통|window<그림 창 6|pot>화분 틀|holder<점퍼핀 달린 홀더|plinth>받침단|cell>18650 셀|lid<배터리 뚜껑|bolt2<M3 × 10 볼트 3개
 \begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
-\node[anchor=north west,inner sep=0] at (0,0) {\includegraphics[width=96mm]{../sim/lantern.jpg}};
-\draw[berry!80,line width=.35pt] (-3,-17.96)--(18.6,-17.96);\fill[berry] (18.6,-17.96) circle (.65);\node[anchor=east,inner sep=.6mm,text width=33mm,align=right] at (-3,-17.96) {반대쪽 LED};
-\draw[berry!80,line width=.35pt] (-3,-32.28)--(49.44,-35.16);\fill[berry] (49.44,-35.16) circle (.65);\node[anchor=east,inner sep=.6mm,text width=33mm,align=right] at (-3,-32.28) {받침 보드를 밑에서 받치는 기둥};
-\draw[berry!80,line width=.35pt] (-3,-39.48)--(8.36,-36.59);\fill[berry] (8.36,-36.59) circle (.65);\node[anchor=east,inner sep=.6mm,text width=33mm,align=right] at (-3,-39.48) {뒤쪽 그림 창(마을)};
-\draw[berry!80,line width=.35pt] (99,-18.12)--(78.71,-18.12);\fill[berry] (78.71,-18.12) circle (.65);\node[anchor=west,inner sep=.6mm,text width=33mm,align=left] at (99,-18.12) {랜턴 LED. 아래로, 바깥으로 비춘다};
-\draw[berry!80,line width=.35pt] (99,-33.33)--(88.58,-37.42);\fill[berry] (88.58,-37.42) circle (.65);\node[anchor=west,inner sep=.6mm,text width=33mm,align=left] at (99,-33.33) {그림 창. 흰 판 0.5 mm 위에 검은 그림 1.1 mm};
-\draw[berry!80,line width=.35pt] (99,-44.13)--(74.77,-40.05);\fill[berry] (74.77,-40.05) circle (.65);\node[anchor=west,inner sep=.6mm,text width=33mm,align=left] at (99,-44.13) {흰 반사통. 빛을 창 쪽으로 되돌린다};
+\node[anchor=north west,inner sep=0] at (0,0) {\includegraphics[width=26mm]{../sim/exploded.jpg}};
+\draw[berry!80,line width=.35pt] (-3,-4.63)--(12.45,-4.63);\fill[berry] (12.45,-4.63) circle (.65);\node[anchor=east,inner sep=.6mm,text width=19.5mm,align=right] at (-3,-4.63) {꼭대기 캡};
+\draw[berry!80,line width=.35pt] (-3,-26.86)--(6.36,-34.78);\fill[berry] (6.36,-34.78) circle (.65);\node[anchor=east,inner sep=.6mm,text width=19.5mm,align=right] at (-3,-26.86) {구슬 6};
+\draw[berry!80,line width=.35pt] (-3,-34.05)--(6.39,-37.91);\fill[berry] (6.39,-37.91) circle (.65);\node[anchor=east,inner sep=.6mm,text width=19.5mm,align=right] at (-3,-34.05) {M3 × 10 볼트 4개};
+\draw[berry!80,line width=.35pt] (-3,-41.25)--(8.82,-39.81);\fill[berry] (8.82,-39.81) circle (.65);\node[anchor=east,inner sep=.6mm,text width=19.5mm,align=right] at (-3,-41.25) {눈언덕};
+\draw[berry!80,line width=.35pt] (-3,-50.24)--(5.27,-46.89);\fill[berry] (5.27,-46.89) circle (.65);\node[anchor=east,inner sep=.6mm,text width=19.5mm,align=right] at (-3,-50.24) {MODE/EFFECT 판, ON/OFF 판};
+\draw[berry!80,line width=.35pt] (-3,-59.23)--(5.87,-52.64);\fill[berry] (5.87,-52.64) circle (.65);\node[anchor=east,inner sep=.6mm,text width=19.5mm,align=right] at (-3,-59.23) {받침 보드};
+\draw[berry!80,line width=.35pt] (-3,-64.62)--(5.24,-67.35);\fill[berry] (5.24,-67.35) circle (.65);\node[anchor=east,inner sep=.6mm,text width=19.5mm,align=right] at (-3,-64.62) {그림 창 6};
+\draw[berry!80,line width=.35pt] (-3,-71.81)--(8.26,-71.64);\fill[berry] (8.26,-71.64) circle (.65);\node[anchor=east,inner sep=.6mm,text width=19.5mm,align=right] at (-3,-71.81) {점퍼핀 달린 홀더};
+\draw[berry!80,line width=.35pt] (-3,-80.8)--(6.74,-80.7);\fill[berry] (6.74,-80.7) circle (.65);\node[anchor=east,inner sep=.6mm,text width=19.5mm,align=right] at (-3,-80.8) {M3 × 10 볼트 3개};
+\draw[berry!80,line width=.35pt] (-3,-87.99)--(9.08,-85.41);\fill[berry] (9.08,-85.41) circle (.65);\node[anchor=east,inner sep=.6mm,text width=19.5mm,align=right] at (-3,-87.99) {배터리 뚜껑};
+\draw[berry!80,line width=.35pt] (29,-4.85)--(12.95,-4.85);\fill[berry] (12.95,-4.85) circle (.65);\node[anchor=west,inner sep=.6mm,text width=19.5mm,align=left] at (29,-4.85) {별 덮개 2};
+\draw[berry!80,line width=.35pt] (29,-23.23)--(4.5,-23.23);\fill[berry] (4.5,-23.23) circle (.65);\node[anchor=west,inner sep=.6mm,text width=19.5mm,align=left] at (29,-23.23) {날개 보드 6};
+\draw[berry!80,line width=.35pt] (29,-32.78)--(14.29,-36.33);\fill[berry] (14.29,-36.33) circle (.65);\node[anchor=west,inner sep=.6mm,text width=19.5mm,align=left] at (29,-32.78) {선물 상자 6};
+\draw[berry!80,line width=.35pt] (29,-38.17)--(12.55,-38.96);\fill[berry] (12.55,-38.96) circle (.65);\node[anchor=west,inner sep=.6mm,text width=19.5mm,align=left] at (29,-38.17) {중심 기둥};
+\draw[berry!80,line width=.35pt] (29,-45.37)--(10.19,-46.01);\fill[berry] (10.19,-46.01) circle (.65);\node[anchor=west,inner sep=.6mm,text width=19.5mm,align=left] at (29,-45.37) {금테, 스위치 손잡이};
+\draw[berry!80,line width=.35pt] (29,-52.56)--(16.13,-47.57);\fill[berry] (16.13,-47.57) circle (.65);\node[anchor=west,inner sep=.6mm,text width=19.5mm,align=left] at (29,-52.56) {이름판 3};
+\draw[berry!80,line width=.35pt] (29,-58.04)--(9.61,-58.04);\fill[berry] (9.61,-58.04) circle (.65);\node[anchor=west,inner sep=.6mm,text width=19.5mm,align=left] at (29,-58.04) {흰 반사통};
+\draw[berry!80,line width=.35pt] (29,-65.82)--(6.65,-65.82);\fill[berry] (6.65,-65.82) circle (.65);\node[anchor=west,inner sep=.6mm,text width=19.5mm,align=left] at (29,-65.82) {화분 틀};
+\draw[berry!80,line width=.35pt] (29,-76.42)--(6.57,-77.8);\fill[berry] (6.57,-77.8) circle (.65);\node[anchor=west,inner sep=.6mm,text width=19.5mm,align=left] at (29,-76.42) {받침단};
+\draw[berry!80,line width=.35pt] (29,-81.82)--(10.2,-80.44);\fill[berry] (10.2,-80.44) circle (.65);\node[anchor=west,inner sep=.6mm,text width=19.5mm,align=left] at (29,-81.82) {18650 셀};
 \end{tikzpicture}
 %@ end
-\end{center}
+}{분해도. 숫자는 개수}
+\end{docfig}
 
-\begin{figure}[H]
-\centering
+\subsection{사인}
+
+사인은 여섯 군데에 넣었고 글꼴은 모두 Brush Script이다. 받침 보드 아랫면에 있는 것은 화분을 열어야 보인다.
+
+\begin{docfig}{사인 위치}{f:sign}
+\panel[t]{28mm}{\includegraphics[width=28mm,height=20mm,keepaspectratio]{../sim/sign_front.jpg}}{날개 앞면. 폭 11 mm}\hfill
+\panel[t]{28mm}{\includegraphics[width=28mm,height=20mm,keepaspectratio]{../sim/sign_back.jpg}}{날개 뒷면}\hfill
+\panel[t]{28mm}{\includegraphics[width=28mm,height=20mm,keepaspectratio]{../sim/sign_base.jpg}}{받침 보드 아랫면. 폭 46 mm}\hfill
+\panel[t]{28mm}{\includegraphics[width=28mm,height=20mm,keepaspectratio]{../sim/sign_plate.jpg}}{순록 창 위의 이름판}\hfill
+\panel[t]{28mm}{\includegraphics[width=28mm,height=20mm,keepaspectratio]{../sim/sign_plinth.jpg}}{받침단 뒷벽. 깊이 0.7 mm}\hfill
+\panel[t]{28mm}{\includegraphics[width=28mm,height=20mm,keepaspectratio]{../sim/sign_lid.jpg}}{배터리 뚜껑. \textit{Taeraemon 2026}, 깊이 0.5 mm}
+\end{docfig}
+
+\Need{95mm}
+\subsection{그림자 랜턴}
+
+받침 보드 가장자리에 LED 12개를 뒤집어서 달고, 그 자리에 구멍을 뚫어 빛이 아래로 나가게 했다. 창 하나를 LED 두 개가 뒤에서 비춘다. 창은 흰 판에 검은 그림을 얹어서 뽑았다. 불을 켜면 흰 부분만 밝아지고 그림은 그림자로 남는다. LED를 차례로 켜면 산타 썰매가 화분을 도는 것처럼 보인다.
+
+\begin{docfig}{랜턴의 단면과 창의 그림. 왼쪽부터 창문 2(산타), 3(순록), 4(루돌프), 5(마을), 6(눈사람), 1(사슴과 달). 루돌프의 코는 빨간색으로 따로 뽑아서 끼운다}{f:lantern}
+%@ pic lantern|76|40|lamp>랜턴 LED|window>그림 창. 흰 판 0.5 mm 위에 검은 그림 1.1 mm|lamp2<반대쪽 LED|window4<뒤쪽 그림 창(마을)|liner>흰 반사통|0.515,0.5<받침 보드를 밑에서 받치는 기둥
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\node[anchor=north west,inner sep=0] at (0,0) {\includegraphics[width=76mm]{../sim/lantern.jpg}};
+\draw[berry!80,line width=.35pt] (-3,-14.22)--(14.72,-14.22);\fill[berry] (14.72,-14.22) circle (.65);\node[anchor=east,inner sep=.6mm,text width=40mm,align=right] at (-3,-14.22) {반대쪽 LED};
+\draw[berry!80,line width=.35pt] (-3,-24.8)--(39.14,-27.84);\fill[berry] (39.14,-27.84) circle (.65);\node[anchor=east,inner sep=.6mm,text width=40mm,align=right] at (-3,-24.8) {받침 보드를 밑에서 받치는 기둥};
+\draw[berry!80,line width=.35pt] (-3,-32)--(6.62,-28.96);\fill[berry] (6.62,-28.96) circle (.65);\node[anchor=east,inner sep=.6mm,text width=40mm,align=right] at (-3,-32) {뒤쪽 그림 창(마을)};
+\draw[berry!80,line width=.35pt] (79,-14.34)--(62.31,-14.34);\fill[berry] (62.31,-14.34) circle (.65);\node[anchor=west,inner sep=.6mm,text width=40mm,align=left] at (79,-14.34) {랜턴 LED};
+\draw[berry!80,line width=.35pt] (79,-27.06)--(70.13,-29.62);\fill[berry] (70.13,-29.62) circle (.65);\node[anchor=west,inner sep=.6mm,text width=40mm,align=left] at (79,-27.06) {그림 창. 흰 판 0.5 mm 위에 검은 그림 1.1 mm};
+\draw[berry!80,line width=.35pt] (79,-34.26)--(59.2,-31.71);\fill[berry] (59.2,-31.71) circle (.65);\node[anchor=west,inner sep=.6mm,text width=40mm,align=left] at (79,-34.26) {흰 반사통};
+\end{tikzpicture}
+%@ end
+
+\vskip2mm
 %@ lantern
 \begin{tikzpicture}[x=.6mm,y=.6mm]
 \fill[sky] (0,0) rectangle (45,25);
@@ -192,650 +183,128 @@ LED & 꼬마전구 336개 + 동그란 오너먼트 84개 + 랜턴 12개 = 432개
 \fill[black!92,even odd rule] (234.75,1.52)--(234.75,3.8)--(231,3.8)--(231,4.2)--(233.38,7.4)--(231.66,7.4)--(233.85,11)--(232.72,11)--(235.5,17)--(238.28,11)--(237.15,11)--(239.34,7.4)--(237.62,7.4)--(240.3,3.8)--(236.25,3.8)--(236.25,1.68)--(246.75,2.99)--(250.12,3.17)--(253.39,3.15)--(252.26,4.02)--(251.5,6.07)--(250.05,5.88)--(248.87,5.88)--(247.71,6.04)--(246.58,6.38)--(244.7,4.11)--(243.93,3.74)--(243.92,3.51)--(243.77,3.32)--(243.47,3.24)--(243.18,3.42)--(242.38,3.11)--(242.05,3.28)--(241.99,3.58)--(242.09,3.78)--(242.97,4.19)--(242.55,5.85)--(242.6,6.16)--(242.77,6.33)--(244.81,7.29)--(242.94,11.43)--(242.1,11.27)--(241.52,11.32)--(241.11,11.51)--(240.93,11.82)--(241.02,12.2)--(241.36,12.6)--(241.9,12.95)--(242.69,13.23)--(242.26,14.39)--(240.97,15.55)--(240.92,15.85)--(241.08,16.04)--(241.33,16.05)--(242.22,15.29)--(242.33,16.7)--(242.5,16.91)--(242.69,16.95)--(242.87,16.88)--(243,16.65)--(242.87,14.71)--(243.39,13.31)--(243.52,13.3)--(243.89,14.59)--(243.35,16.43)--(243.52,16.75)--(243.77,16.77)--(243.96,16.61)--(244.38,15.21)--(245.59,16.42)--(245.83,16.52)--(246.12,16.37)--(246.17,16.11)--(245.63,15.49)--(246.5,15.41)--(246.69,15.25)--(246.72,15)--(246.5,14.79)--(245.04,14.9)--(244.55,14.41)--(244.26,13.4)--(244.97,13.71)--(245.23,13.73)--(245.42,13.62)--(245.42,13.4)--(245.22,13.13)--(244.39,12.63)--(244.37,12.53)--(245.9,10.06)--(246.41,10.13)--(246.95,10.05)--(247.45,9.81)--(247.83,9.47)--(249.52,9.44)--(250.92,9.16)--(251.4,9.41)--(252.04,9.47)--(252.51,9.35)--(252.95,9.07)--(253.21,9.44)--(253.55,9.72)--(253.88,9.83)--(254.17,9.73)--(254.25,9.46)--(254.12,9.02)--(253.8,8.59)--(253.44,8.34)--(253.53,7.58)--(253.23,6.75)--(254.3,5.31)--(256.55,4.6)--(256.76,4.35)--(256.72,4.02)--(256.54,3.84)--(256.3,3.79)--(253.83,4.57)--(252.57,6.18)--(252.33,6.09)--(252.93,4.47)--(254.83,3.08)--(259.12,2.67)--(266.1,1.75)--(266.1,4.16)--(261.24,4.16)--(264.45,8.48)--(262.39,8.48)--(265.03,12.8)--(263.66,12.8)--(267,20)--(270.34,12.8)--(268.97,12.8)--(270.66,10.03)--(272.5,14)--(274.73,9.2)--(273.82,9.2)--(275.57,6.32)--(274.2,6.32)--(276,3.9)--(276,3.44)--(273.1,3.44)--(273.1,1.22)--(276,1.25)--(276,0)--(231,0)--(231,1.25)--cycle (271.9,1.25)--(271.9,3.44)--(268.66,3.44)--(269.2,4.16)--(267.9,4.16)--(267.9,1.54)--cycle (270.2,7.59)--(270.74,8.48)--(269.55,8.48)--cycle (271.18,9.19)--(271.18,9.2)--(271.17,9.2)--cycle (245.68,6.53)--(245.42,6.67)--(243.44,5.72)--(243.74,4.52)--(244.15,4.69)--cycle;
 \end{tikzpicture}
 %@ end
-\caption*{창 여섯 장의 그림. 왼쪽부터 창문 2(산타), 3(순록), 4(루돌프), 5(마을), 6(눈사람), 1(사슴과 달). 루돌프의 코만 빨간 플라스틱이라 빨갛게 빛난다.}
-\end{figure}
+\end{docfig}
 
-\subsection{내 사인이 들어간 곳}
+\Need{125mm}
+\section{보드}
 
-모두 같은 필기체(Brush Script)이고, 사진은 제작 파일에서 그대로 뽑았다.
+\subsection{날개 보드}
 
-\begin{center}
-\newcommand\signpic[3]{\begin{minipage}{.325\linewidth}\centering\includegraphics[width=\linewidth,height=38mm,keepaspectratio]{../sim/#1.jpg}\\[1mm]\textbf{#2}\\{\footnotesize #3}\end{minipage}}
-\signpic{sign_front}{날개 앞면}{흰 글자, 폭 11 mm. 6장에 하나씩}\hfill\signpic{sign_back}{날개 뒷면}{앞면과 다른 자리. 6장에 하나씩}\hfill\signpic{sign_base}{받침 보드 아랫면}{흰 글자, 폭 46 mm. 화분을 열면 보인다}
+여섯 장이 모두 같은 보드이다. 한 장에 LED가 앞뒤로 35개씩 70개 있고, 앞면과 뒷면이 같은 신호를 받아서 똑같이 켜진다. 한 줄로 이어져 있어서 LED 하나가 죽으면 그 면에서 그 위로는 다 꺼진다.
 
-\vspace{4mm}
-\signpic{sign_plate}{금테의 이름판}{빨간 바탕에 금색 글자, 순록 창 위}\hfill\signpic{sign_plinth}{받침단 뒷벽}{0.7 mm 깊이로 새김. USB 구멍 쪽}\hfill\signpic{sign_lid}{바닥의 배터리 뚜껑}{\textit{Taeraemon 2026}을 0.5 mm 깊이로 새김}
-\end{center}
-
-\section{왜 비쌌고 무엇을 바꾸었나}
-
-\textbf{SMT라서 비싼 것이 아니었다.} 부품 수와 조립 방식을 비싸게 고른 설계가 문제였다. LED 432개를 손으로 붙일 수는 없으니 기계 조립은 그대로 두고, 같은 일을 하는 싼 길로 바꾸었다. 보드값이 5세트에 569달러에서 \textbf{\UsdBoards{}달러}로 줄었다.
-
-\begin{tabularx}{\linewidth}{@{}lYYr@{}}
-\toprule
-\textbf{돈이 새던 곳} & \textbf{전} & \textbf{지금} & \textbf{5세트에 준 돈} \\ \midrule
-LED 2,160개 & Worldsemi V6, 한 개 0.058달러 & 같은 계열의 다른 회사 제품, 0.023–0.032달러 & 71달러 \\
-받침 보드 조립 & 비싼 조립(Standard). 부품 25종마다 1.5달러, 세팅비 34달러 & 부품을 모두 윗면에 놓고 싼 조립(Economic)으로. \BaseTypes{}종 가운데 \BaseFree{}종은 수수료 0원 & 32달러 \\
-보드끼리 잇는 것 & 컴퓨터용 슬롯 30개와 손납땜 1,080곳 & 핀 4개짜리 헤더와 소켓 & 28달러 \\
-금도금 & 슬롯에 꽂는 금 손가락 때문에 필수 & 필요 없어져서 은색 주석으로 & 19달러 \\
-칩 & ESP32-S3, 고급 충전기, 앰프 & ESP32-C3, 흔한 충전기와 배터리 보호 칩 & 26달러 \\
-배송 & DHL 42달러 & UPS 10달러 & 32달러 \\
-회전 모터 & 모터, 드라이버 칩, 톱니, 구슬 & 뺐다 & 9달러와 1만 2천 원 \\
-스피커 & 앰프 칩과 8 Ω 스피커 & 보드에 붙는 작은 버저(1개 0.2달러) & 2만 원 \\
-\bottomrule
-\end{tabularx}
-
-나머지는 받침 PCB, 세금 같은 것이다. \textbf{LED 432개, 나무 모양, 랜턴, 배터리, 휴대폰 조종은 그대로이다.} 달라져서 알아 둘 것은 세 가지이다.
-
-\begin{itemize}
-\item 보드의 금색 장식이 은색으로 바뀌었다. 금테와 구슬은 3D 출력물이라 그대로 금색이다.
-\item 소리가 오르골 스피커에서 전자 멜로디 카드 같은 소리로 바뀌었다. 가락 한 줄만 나온다. 소리가 필요 없으면 주문할 때 부품 목록에서 \texttt{BZ1}만 빼면 4달러가 더 준다.
-\item 배터리가 거의 빌 때 LED가 조금 일찍 어두워진다. 싼 LED는 3.5 V부터 제 밝기가 나기 때문이다.
-\end{itemize}
-
-\section{5세트 비용}
-
-보드값은 \textbf{2026-12-05에 주문 파일을 JLCPCB에 실제로 올려서 받은 견적}이다. 환율은 1달러 1,350원으로 잡았다(그날 시세 1,320원에 카드 수수료를 더한 값). 배송비는 같은 무게의 견적이고 결제 화면에서 확정된다.
-
-\subsection{보드 (JLCPCB)}
-
-\begin{tabularx}{\linewidth}{@{}lYr@{}}
-\toprule
-\textbf{항목} & \textbf{내용} & \textbf{달러} \\ \midrule
-%@ cost_boards
-날개 PCB & 202 × 174 mm 5판, 무연 HASL, 제조 파일 확인 1.05 & 23.95 \\
-날개 조립 & 양면 세팅 51.5 + 스텐실 16.5 + 납땜 12,720곳 21.8 + 부품 4종 걸기 6.2 + 배치 확인과 포장 1.0 & 97.05 \\
-날개 부품 & 꼬마전구 1,680개 38.1, 오너먼트 LED 420개 13.2, 커패시터 2,100개 3.4, 핀헤더 30개 1.7, 나머지 0.3 & 56.74 \\
-받침 PCB & 99 × 86 mm 5장, 무연 HASL, 제조 파일 확인 1.05 & 6.35 \\
-받침 조립 & 세팅 8.2 + 스텐실 1.6 + 납땜 1,555곳 3.0 + 부품 걸기 30.9(33종 가운데 10종만 유료) + 배치 확인과 질소 납땜 1.4 & 45.08 \\
-받침 부품 & ESP32 5개 15.2, 소켓 30개 4.3, 랜턴 LED 60개 3.8, 나머지 11.7 & 35.08 \\ \midrule
-LED 굽기 & 습기에 약한 날개 LED를 말려서 붙인다. 주문 심사 뒤에 따로 낸다 & 7.94 \\
-소계 & 견적 화면에 나오는 값은 날개 177.74, 받침 86.52 & 272.20 \\
-배송 & UPS(3–5일)로 둘을 한 상자에, 2.9 kg. S.F는 20, FedEx는 28, DHL은 63달러 & 9.80 \\
-부가세 10\% & 150달러가 넘어서 낸다. 통관 때 품목에 따라 관세 8\%가 더 붙을 수 있다 & 28.20 \\ \midrule
-\textbf{합계} &  & \textbf{310} \\
-%@ end
-\bottomrule
-\end{tabularx}
-
-\textbf{가장 큰 덩어리는 날개의 양면 조립 세팅비 68달러이다.} 한 세트를 만들어도 다섯 세트를 만들어도 같은 돈이라, 다섯 세트를 한꺼번에 만드는 것이 가장 싸다.
-
-\subsection{따로 살 것}
-
-\begin{tabularx}{\linewidth}{@{}lrYlr@{}}
-\toprule
-\textbf{물건} & \textbf{5세트} & \textbf{조건} & \textbf{근거} & \textbf{원} \\ \midrule
-%@ cost_buy
-18650 한 칸 홀더 (점퍼핀) & 5 & 디바이스마트 VLT-BH066. 990원씩에 배송 2,700원. 크기 75.6 × 21.1 × 18.4 mm, 전선 15 cm & 판매가 & 7,650 \\
-18650 셀 & 5 & 길이 65 mm인 보통 알맹이 셀. 없어도 USB로 켜진다 & 있는 것 & 0 \\
-M3 × 10 렌치볼트 & 45 & 한 세트에 9개(금테 4, 기둥 1, 받침단 3, 배터리 뚜껑 1). 머리 지름 5.5 mm인 보통 것. 조이는 도구는 2.5 mm 육각렌치 & 있는 것 & 0 \\
-투명 접착제 & 1 & B-7000 같은 것. 배터리 핀을 붙이고, 헐거운 출력물에 조금 & 어림 & 4,000 \\
-PLA & 1 & 1 kg쯤. 있는 필라멘트를 쓰면 0원 & 어림 & 20,000 \\ \midrule
-\textbf{합계} &  &  &  & \textbf{31,650} \\ \midrule
-고무발 & 30 & 안 사도 된다. 지름 10 mm 이하. 없어도 선다 & 어림 & (3,000) \\
-USB-C 어댑터 & 5 & 안 사도 된다. 5 V 2 A 이상. 쓰던 휴대폰 충전기면 된다 & 어림 & (35,000) \\
-%@ end
-\bottomrule
-\end{tabularx}
-
-\textbf{배터리는 갖고 있는 18650 알맹이 셀을 쓴다.} 용접도 납땜도 하지 않는다. 점퍼핀이 달린 홀더를 사서 핀 두 개를 받침 보드의 소켓에 꽂고, 셀은 건전지처럼 끼운다. 여러 방법을 견주었다.
-
-\begin{tabularx}{\linewidth}{@{}lYrl@{}}
-\toprule
-\textbf{방법} & \textbf{할 일} & \textbf{5세트} & \textbf{} \\ \midrule
-\textbf{점퍼핀 달린 홀더} & 꽂기만 한다. 셀을 언제든 바꿔 끼운다 & \textbf{7,650원} & \textbf{이것으로 정했다} \\
-전선만 달린 홀더와 커넥터 선 & 5세트에 납땜 10곳, 열수축 튜브 & 7,000원쯤 & 값이 같은데 일이 많다 \\
-완성된 배터리 팩 & 꽂기만 한다. 갖고 있는 셀은 못 쓴다 & 50,000원쯤 & 비싸다 \\
-받침 보드에 홀더를 바로 붙이기 & 없음 & & 셀(65 mm)이 랜턴의 빛길을 막는다 \\
-\bottomrule
-\end{tabularx}
-
-\subsection{합계}
-
-\begin{center}
-\begin{tabular}{@{}lrrr@{}}
-\toprule
- & \textbf{전 설계} & \textbf{지금 5세트} & \textbf{1세트에} \\ \midrule
-%@ cost_total
-보드 (배송과 부가세까지) & 약 77만 원 & 약 42만 원 & 약 8만 4천 원 \\
-따로 살 것 & 약 16만 원 & 약 3만 2천 원 & 약 6천 원 \\ \midrule
-\textbf{모두} & 약 93만 원 & \textbf{약 45만 원} & \textbf{약 9만 원} \\
-%@ end
-\bottomrule
-\end{tabular}
-\end{center}
-
-\textbf{여기서 더 줄이려면:}
-
-\begin{itemize}
-\item \textbf{조립 쿠폰 9달러를 받는다.} 견적 화면 오른쪽의 Coupons에서 \textit{PCBA Special Offer} 9달러의 Get Coupon을 누르고 결제 화면에서 고른다. 1달러 넘는 조립 주문이면 된다고 적혀 있다(12/31까지). 같은 이름의 6달러짜리는 이미 쿠폰함에 있다. 20달러와 15달러라고 뜨는 것은 6층 보드와 휘는 보드용이라 못 쓴다.
-\item 같은 견적이 JLCPCB 컴퓨터용 프로그램(JLCONE)에서는 주문마다 2달러쯤 싸게 뜬다.
-\item 배터리와 홀더 없이 USB로만 써도 된다. 홀더는 나중에 사서 꽂아도 된다.
-\item \textbf{결제 화면에서 배송을 꼭 UPS로 바꾼다.} 처음에 골라져 있는 DHL이 50달러 넘게 비싸다.
-\item 두 주문을 날짜를 달리해 따로 받으면 받침은 150달러 아래라 세금 9달러가 없어지지만 배송비가 한 번 더 들어 남는 것이 없다. 한 상자로 받는다.
-\item 받침에서 걸기 수수료(3.09달러)를 내는 부품은 10종이다. 수수료가 없는 부품 가운데 대신할 것이 있는지 다시 찾아보았지만 없었다.
-\item LED를 더 줄이면 개당 50원쯤 빠진다. 한 그루에서 100개를 빼도 5세트에 2만 5천 원이라 나무만 썰렁해진다. 그래서 줄이지 않았다.
-\end{itemize}
-
-\section{부품이 다 붙어서 오는 보드}
-
-\begin{tabularx}{\linewidth}{@{}lYY@{}}
-\toprule
- & \textbf{JLCPCB가 해서 보내 주는 것} & \textbf{내가 하는 것} \\
-\midrule
-날개 보드 & LED, 커패시터, 핀헤더를 모두 납땜 & 소켓에 \textbf{꽂기} \\
-받침 보드 & 칩, 커넥터, 검은 소켓 6개까지 모두 납땜 & 배터리 홀더의 핀 두 개 \textbf{꽂기} \\
-배터리 & 없음 & 홀더를 받침단에 놓고, 다 조립한 뒤 바닥으로 셀 끼우기 \\
-화분, 받침, 눈언덕, 별 덮개 등 & 없음 & 3D 프린터로 찍어 끼우고 렌치볼트 9개 조이기 \\
-\bottomrule
-\end{tabularx}
-
-\subsection{택배 상자를 열면}
-
-\textbf{5세트면 날개 판 5장과 받침 보드 5장이 온다.} 내가 붙일 전자 부품은 하나도 없다.
-
-\begin{center}
-%@ pic panels|122|20|top>받침 보드, 윗면|bottom>같은 보드, 아랫면|tree<날개 판. 한 판이 트리 한 그루
+\begin{docfig}{날개 보드와 보드 결합}{f:wing}
+\panel{92.5mm}{%
+%@ pic wing_front|24|30|star<별: 흰 글자층과 은색 테, LED 1개|big>큰 LED(5 mm) 7개|small<꼬마전구 LED(2 mm) 28개|0.28,0.385>LED마다 하나씩 있는 100 nF 커패시터|trim<은구슬 줄과 은색 테. 동박이 드러난 곳|snow>가지 위의 눈(흰 글자층)|sign>사인|edge<중심 기둥의 홈에 들어가는 가장자리|head>핀헤더|pins<소켓에 꽂히는 핀 4개
 \begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
-\node[anchor=north west,inner sep=0] at (0,0) {\includegraphics[width=122mm]{../sim/panels.jpg}};
-\draw[berry!80,line width=.35pt] (-3,-24.39)--(42.58,-24.39);\fill[berry] (42.58,-24.39) circle (.65);\node[anchor=east,inner sep=.6mm,text width=20mm,align=right] at (-3,-24.39) {날개 판. 한 판이 트리 한 그루};
-\draw[berry!80,line width=.35pt] (125,-11.17)--(96.71,-11.17);\fill[berry] (96.71,-11.17) circle (.65);\node[anchor=west,inner sep=.6mm,text width=20mm,align=left] at (125,-11.17) {받침 보드, 윗면};
-\draw[berry!80,line width=.35pt] (125,-36.91)--(99.45,-36.91);\fill[berry] (99.45,-36.91) circle (.65);\node[anchor=west,inner sep=.6mm,text width=20mm,align=left] at (125,-36.91) {같은 보드, 아랫면};
+\node[anchor=north west,inner sep=0] at (0,0) {\includegraphics[width=24mm]{../sim/wing_front.jpg}};
+\draw[berry!80,line width=.35pt] (-3,-5.12)--(3.18,-5.12);\fill[berry] (3.18,-5.12) circle (.65);\node[anchor=east,inner sep=.6mm,text width=30mm,align=right] at (-3,-5.12) {별: 흰 글자층과 은색 테, LED 1개};
+\draw[berry!80,line width=.35pt] (-3,-42.51)--(4.84,-48.62);\fill[berry] (4.84,-48.62) circle (.65);\node[anchor=east,inner sep=.6mm,text width=30mm,align=right] at (-3,-42.51) {은구슬 줄과 은색 테. 동박이 드러난 곳};
+\draw[berry!80,line width=.35pt] (-3,-51.51)--(17.81,-50.43);\fill[berry] (17.81,-50.43) circle (.65);\node[anchor=east,inner sep=.6mm,text width=30mm,align=right] at (-3,-51.51) {꼬마전구 LED(2 mm) 28개};
+\draw[berry!80,line width=.35pt] (-3,-60.5)--(1.71,-55.46);\fill[berry] (1.71,-55.46) circle (.65);\node[anchor=east,inner sep=.6mm,text width=30mm,align=right] at (-3,-60.5) {중심 기둥의 홈에 들어가는 가장자리};
+\draw[berry!80,line width=.35pt] (-3,-75.25)--(6.16,-75.25);\fill[berry] (6.16,-75.25) circle (.65);\node[anchor=east,inner sep=.6mm,text width=30mm,align=right] at (-3,-75.25) {소켓에 꽂히는 핀 4개};
+\draw[berry!80,line width=.35pt] (27,-29.66)--(6.72,-29.66);\fill[berry] (6.72,-29.66) circle (.65);\node[anchor=west,inner sep=.6mm,text width=30mm,align=left] at (27,-29.66) {LED마다 하나씩 있는 100 nF 커패시터};
+\draw[berry!80,line width=.35pt] (27,-41.29)--(5.32,-41.29);\fill[berry] (5.32,-41.29) circle (.65);\node[anchor=west,inner sep=.6mm,text width=30mm,align=left] at (27,-41.29) {사인};
+\draw[berry!80,line width=.35pt] (27,-48.68)--(12.61,-48.68);\fill[berry] (12.61,-48.68) circle (.65);\node[anchor=west,inner sep=.6mm,text width=30mm,align=left] at (27,-48.68) {큰 LED(5 mm) 7개};
+\draw[berry!80,line width=.35pt] (27,-58)--(14.81,-58);\fill[berry] (14.81,-58) circle (.65);\node[anchor=west,inner sep=.6mm,text width=30mm,align=left] at (27,-58) {가지 위의 눈(흰 글자층)};
+\draw[berry!80,line width=.35pt] (27,-72.57)--(8.01,-72.57);\fill[berry] (8.01,-72.57) circle (.65);\node[anchor=west,inner sep=.6mm,text width=30mm,align=left] at (27,-72.57) {핀헤더};
 \end{tikzpicture}
 %@ end
-\end{center}
-
-날개는 초록 사각 틀에 작은 다리로 붙어 있다. 주문할 때 업체에 떼어 달라고 적으면(추가 요금) 낱장으로 온다. 틀째로 와도 된다. 다리는 날개마다 7개이고 구멍이 뚫려 있어 니퍼로 끊는다. 보드 쪽에 남는 자국은 가지에서 0.3 mm쯤이다. 기둥 홈에 들어가는 안쪽 가장자리는 0.2 mm만 남게 해서 그대로 들어간다(홈의 여유가 0.3 mm). 까끌까끌한 것만 손톱줄로 한두 번 민다. 받침 보드는 틀 없이 낱장으로 온다.
-
-\textbf{LED 옆의 작은 흰 점}은 장식이 아니라 방향 표시이다. 큰 LED는 잘린 모서리가, 작은 LED는 초록 표시가 있는 쪽이 흰 점 옆에 온다. 조립하는 사람이 거꾸로 놓인 LED를 눈으로 잡을 수 있게 찍었다. 자리가 없어 못 찍은 것은 날개 한 장에 2개(D35, D56)뿐이고, 조립 메모에 적어 두었다.
-
-\subsection{날개 보드 (한 그루에 6장, 모두 똑같다)}
-
-\begin{center}
-%@ pic wing_front|37|42|star<별: 흰 글자층과 은색 테, LED 1개|big>큰 LED(5 mm) 7개|small<꼬마전구 LED(2 mm) 28개|0.28,0.385>LED마다 하나씩 붙은 작은 갈색 부품은 전기를 고르게 하는 커패시터|trim<은구슬 줄과 은색 테. 구리를 드러낸 장식이라 만져도 된다|snow>가지 위의 눈(흰 글자층)|sign>사인|edge<이 가장자리가 중심 기둥의 홈에 들어간다|head>핀헤더. 업체가 납땜한다|pins<핀 4개. 받침의 소켓에 꽂힌다
+}{날개 앞면}\hfill
+\panel{24mm}{\includegraphics[width=24mm]{../sim/wing_back.jpg}}{날개 뒷면}\hfill
+\panel{58.5mm}{%
+%@ pic soldered|32|22|wing>날개 6장|core>중심 기둥(3D 출력)|head>날개의 핀헤더|socket>받침의 소켓|base>받침 보드
 \begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
-\node[anchor=north west,inner sep=0] at (0,0) {\includegraphics[width=37mm]{../sim/wing_front.jpg}};
-\draw[berry!80,line width=.35pt] (-3,-7.9)--(4.9,-7.9);\fill[berry] (4.9,-7.9) circle (.65);\node[anchor=east,inner sep=.6mm,text width=42mm,align=right] at (-3,-7.9) {별: 흰 글자층과 은색 테, LED 1개};
-\draw[berry!80,line width=.35pt] (-3,-72.21)--(7.46,-74.96);\fill[berry] (7.46,-74.96) circle (.65);\node[anchor=east,inner sep=.6mm,text width=42mm,align=right] at (-3,-72.21) {은구슬 줄과 은색 테. 구리를 드러낸 장식이라 만져도 된다};
-\draw[berry!80,line width=.35pt] (-3,-79.41)--(27.46,-77.75);\fill[berry] (27.46,-77.75) circle (.65);\node[anchor=east,inner sep=.6mm,text width=42mm,align=right] at (-3,-79.41) {꼬마전구 LED(2 mm) 28개};
-\draw[berry!80,line width=.35pt] (-3,-86.6)--(2.63,-85.5);\fill[berry] (2.63,-85.5) circle (.65);\node[anchor=east,inner sep=.6mm,text width=42mm,align=right] at (-3,-86.6) {이 가장자리가 중심 기둥의 홈에 들어간다};
-\draw[berry!80,line width=.35pt] (-3,-115.27)--(9.49,-116.02);\fill[berry] (9.49,-116.02) circle (.65);\node[anchor=east,inner sep=.6mm,text width=42mm,align=right] at (-3,-115.27) {핀 4개. 받침의 소켓에 꽂힌다};
-\draw[berry!80,line width=.35pt] (40,-45.73)--(10.36,-45.73);\fill[berry] (10.36,-45.73) circle (.65);\node[anchor=west,inner sep=.6mm,text width=42mm,align=left] at (40,-45.73) {LED마다 하나씩 붙은 작은 갈색 부품은 전기를 고르게 하는 커패시터};
-\draw[berry!80,line width=.35pt] (40,-63.65)--(8.21,-63.65);\fill[berry] (8.21,-63.65) circle (.65);\node[anchor=west,inner sep=.6mm,text width=42mm,align=left] at (40,-63.65) {사인};
-\draw[berry!80,line width=.35pt] (40,-75.05)--(19.44,-75.05);\fill[berry] (19.44,-75.05) circle (.65);\node[anchor=west,inner sep=.6mm,text width=42mm,align=left] at (40,-75.05) {큰 LED(5 mm) 7개};
-\draw[berry!80,line width=.35pt] (40,-89.42)--(22.83,-89.42);\fill[berry] (22.83,-89.42) circle (.65);\node[anchor=west,inner sep=.6mm,text width=42mm,align=left] at (40,-89.42) {가지 위의 눈(흰 글자층)};
-\draw[berry!80,line width=.35pt] (40,-111.87)--(12.35,-111.87);\fill[berry] (12.35,-111.87) circle (.65);\node[anchor=west,inner sep=.6mm,text width=42mm,align=left] at (40,-111.87) {핀헤더. 업체가 납땜한다};
+\node[anchor=north west,inner sep=0] at (0,0) {\includegraphics[width=32mm]{../sim/soldered.jpg}};
+\draw[berry!80,line width=.35pt] (35,-28.93)--(9.22,-30.96);\fill[berry] (9.22,-30.96) circle (.65);\node[anchor=west,inner sep=.6mm,text width=22mm,align=left] at (35,-28.93) {날개 6장};
+\draw[berry!80,line width=.35pt] (35,-36.12)--(15.91,-39.32);\fill[berry] (15.91,-39.32) circle (.65);\node[anchor=west,inner sep=.6mm,text width=22mm,align=left] at (35,-36.12) {중심 기둥(3D 출력)};
+\draw[berry!80,line width=.35pt] (35,-43.31)--(16,-44.51);\fill[berry] (16,-44.51) circle (.65);\node[anchor=west,inner sep=.6mm,text width=22mm,align=left] at (35,-43.31) {날개의 핀헤더};
+\draw[berry!80,line width=.35pt] (35,-48.71)--(16,-45.84);\fill[berry] (16,-45.84) circle (.65);\node[anchor=west,inner sep=.6mm,text width=22mm,align=left] at (35,-48.71) {받침의 소켓};
+\draw[berry!80,line width=.35pt] (35,-54.1)--(11.64,-50.52);\fill[berry] (11.64,-50.52) circle (.65);\node[anchor=west,inner sep=.6mm,text width=22mm,align=left] at (35,-54.1) {받침 보드};
 \end{tikzpicture}
 %@ end
-\hfill\includegraphics[width=36mm]{../sim/wing_back.jpg}
-\par 왼쪽이 \textbf{앞면}, 오른쪽이 \textbf{뒷면}
-\end{center}
+}{보드만 결합한 모습}
+\end{docfig}
 
-뒷면도 LED 자리가 똑같다. 한 장에 LED 70개, 한 그루에 420개이다. \textbf{앞면 35개와 뒷면 35개가 따로 한 줄씩이고 같은 신호를 받는다.} 그래서 앞뒤가 똑같이 켜지고, LED 하나가 죽어도 그 면의 위쪽만 꺼지고 반대쪽 면은 그대로이다.
-
-\begin{center}
-\includegraphics[width=.82\linewidth]{../sim/wing_close.jpg}
-\end{center}
-
-\subsection{받침 보드 윗면 (부품이 모두 여기에 있다)}
-
-\begin{center}
-%@ pic base_top|92|36|U4<두뇌 ESP32-C3. 위쪽 구불구불한 선이 안테나|lamp2<랜턴 LED 12개(테두리를 따라). 뒤집어 붙여서 구멍으로 아래를 비춘다|BZ1<캐럴 버저|socket>날개를 꽂는 소켓 6개|SW3>EFFECT 버튼|SW2>MODE 버튼|core<중심 기둥을 조이는 나사 구멍|hole>\textbf{배터리 전선이 올라오는 구멍}|J2>\textbf{홀더의 핀을 꽂는 소켓.} 빨강은 +, 검정은 −|U1<충전기|U2>배터리 보호 칩. 과방전, 과충전, 합선에서 배터리를 끊는다|SW1<전원 스위치. ON, OFF가 적혀 있다|U3<3.3 V 전원|J1>USB-C|D2<빨강: 충전 중|D16>초록: 다 찼다|D1<USB와 배터리를 저절로 바꿔 주는 부품|screw>나사 구멍
+\begin{minipage}[c]{66mm}
+날개 안쪽 가장자리를 기둥의 홈에 맞춰 내리면 핀 네 개가 소켓에 들어간다. 보드 두께가 1.6 mm이고 홈은 1.86 mm이다. 날개 무게는 기둥 아래쪽의 발이 받고, 위쪽은 꼭대기 캡이 여섯 장을 한꺼번에 잡는다.\par
+8.5 mm 소켓은 공개된 도면이 없어서 같은 제품군의 도면을 보고 다리까지 8.8 mm로 잡았다.
+\end{minipage}\hfill
+\begin{minipage}[c]{107mm}
+%@ pic step_edge|50|24|head>핀헤더(날개 쪽)|pins<핀 4개|socket>소켓(받침 쪽)|core<중심 기둥과 홈|foot<기둥의 발
 \begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
-\node[anchor=north west,inner sep=0] at (0,0) {\includegraphics[width=92mm]{../sim/base_top.jpg}};
-\draw[berry!80,line width=.35pt] (-3,-13.07)--(46.03,-13.65);\fill[berry] (46.03,-13.65) circle (.65);\node[anchor=east,inner sep=.6mm,text width=36mm,align=right] at (-3,-13.07) {두뇌 ESP32-C3. 위쪽 구불구불한 선이 안테나};
-\draw[berry!80,line width=.35pt] (-3,-20.27)--(21.45,-25.85);\fill[berry] (21.45,-25.85) circle (.65);\node[anchor=east,inner sep=.6mm,text width=36mm,align=right] at (-3,-20.27) {캐럴 버저};
-\draw[berry!80,line width=.35pt] (-3,-29.26)--(12.48,-34.2);\fill[berry] (12.48,-34.2) circle (.65);\node[anchor=east,inner sep=.6mm,text width=36mm,align=right] at (-3,-29.26) {랜턴 LED 12개(테두리를 따라). 뒤집어 붙여서 구멍으로 아래를 비춘다};
-\draw[berry!80,line width=.35pt] (-3,-40.05)--(46.03,-40.05);\fill[berry] (46.03,-40.05) circle (.65);\node[anchor=east,inner sep=.6mm,text width=36mm,align=right] at (-3,-40.05) {중심 기둥을 조이는 나사 구멍};
-\draw[berry!80,line width=.35pt] (-3,-47.25)--(21.26,-50.41);\fill[berry] (21.26,-50.41) circle (.65);\node[anchor=east,inner sep=.6mm,text width=36mm,align=right] at (-3,-47.25) {3.3 V 전원};
-\draw[berry!80,line width=.35pt] (-3,-54.44)--(22.6,-56.26);\fill[berry] (22.6,-56.26) circle (.65);\node[anchor=east,inner sep=.6mm,text width=36mm,align=right] at (-3,-54.44) {USB와 배터리를 저절로 바꿔 주는 부품};
-\draw[berry!80,line width=.35pt] (-3,-63.43)--(14.75,-58.11);\fill[berry] (14.75,-58.11) circle (.65);\node[anchor=east,inner sep=.6mm,text width=36mm,align=right] at (-3,-63.43) {전원 스위치. ON, OFF가 적혀 있다};
-\draw[berry!80,line width=.35pt] (-3,-70.63)--(44.22,-59.87);\fill[berry] (44.22,-59.87) circle (.65);\node[anchor=east,inner sep=.6mm,text width=36mm,align=right] at (-3,-70.63) {충전기};
-\draw[berry!80,line width=.35pt] (-3,-76.26)--(39.18,-76.26);\fill[berry] (39.18,-76.26) circle (.65);\node[anchor=east,inner sep=.6mm,text width=36mm,align=right] at (-3,-76.26) {빨강: 충전 중};
-\draw[berry!80,line width=.35pt] (95,-19.13)--(75.78,-19.13);\fill[berry] (75.78,-19.13) circle (.65);\node[anchor=west,inner sep=.6mm,text width=36mm,align=left] at (95,-19.13) {EFFECT 버튼};
-\draw[berry!80,line width=.35pt] (95,-24.74)--(79.02,-24.74);\fill[berry] (79.02,-24.74) circle (.65);\node[anchor=west,inner sep=.6mm,text width=36mm,align=left] at (95,-24.74) {MODE 버튼};
-\draw[berry!80,line width=.35pt] (95,-31.96)--(85.5,-40.05);\fill[berry] (85.5,-40.05) circle (.65);\node[anchor=west,inner sep=.6mm,text width=36mm,align=left] at (95,-31.96) {나사 구멍};
-\draw[berry!80,line width=.35pt] (95,-37.36)--(59.99,-41.89);\fill[berry] (59.99,-41.89) circle (.65);\node[anchor=west,inner sep=.6mm,text width=36mm,align=left] at (95,-37.36) {날개를 꽂는 소켓 6개};
-\draw[berry!80,line width=.35pt] (95,-44.55)--(55.12,-47.37);\fill[berry] (55.12,-47.37) circle (.65);\node[anchor=west,inner sep=.6mm,text width=36mm,align=left] at (95,-44.55) {\textbf{배터리 전선이 올라오는 구멍}};
-\draw[berry!80,line width=.35pt] (95,-55.34)--(72.16,-47.7);\fill[berry] (72.16,-47.7) circle (.65);\node[anchor=west,inner sep=.6mm,text width=36mm,align=left] at (95,-55.34) {배터리 보호 칩. 과방전, 과충전, 합선에서 배터리를 끊는다};
-\draw[berry!80,line width=.35pt] (95,-66.13)--(75.38,-59.49);\fill[berry] (75.38,-59.49) circle (.65);\node[anchor=west,inner sep=.6mm,text width=36mm,align=left] at (95,-66.13) {\textbf{홀더의 핀을 꽂는 소켓.} 빨강은 +, 검정은 −};
-\draw[berry!80,line width=.35pt] (95,-73.32)--(46.03,-75.72);\fill[berry] (46.03,-75.72) circle (.65);\node[anchor=west,inner sep=.6mm,text width=36mm,align=left] at (95,-73.32) {USB-C};
-\draw[berry!80,line width=.35pt] (95,-78.71)--(52.88,-76.26);\fill[berry] (52.88,-76.26) circle (.65);\node[anchor=west,inner sep=.6mm,text width=36mm,align=left] at (95,-78.71) {초록: 다 찼다};
+\node[anchor=north west,inner sep=0] at (0,0) {\includegraphics[width=50mm]{../sim/step_edge.jpg}};
+\draw[berry!80,line width=.35pt] (-3,-1.7)--(13.74,-0.96);\fill[berry] (13.74,-0.96) circle (.65);\node[anchor=east,inner sep=.6mm,text width=24mm,align=right] at (-3,-1.7) {중심 기둥과 홈};
+\draw[berry!80,line width=.35pt] (-3,-14.14)--(22.43,-14.14);\fill[berry] (22.43,-14.14) circle (.65);\node[anchor=east,inner sep=.6mm,text width=24mm,align=right] at (-3,-14.14) {핀 4개};
+\draw[berry!80,line width=.35pt] (-3,-26.13)--(14.54,-26.13);\fill[berry] (14.54,-26.13) circle (.65);\node[anchor=east,inner sep=.6mm,text width=24mm,align=right] at (-3,-26.13) {기둥의 발};
+\draw[berry!80,line width=.35pt] (53,-9.91)--(25.76,-9.91);\fill[berry] (25.76,-9.91) circle (.65);\node[anchor=west,inner sep=.6mm,text width=24mm,align=left] at (53,-9.91) {핀헤더(날개 쪽)};
+\draw[berry!80,line width=.35pt] (53,-25.62)--(25.72,-25.62);\fill[berry] (25.72,-25.62) circle (.65);\node[anchor=west,inner sep=.6mm,text width=24mm,align=left] at (53,-25.62) {소켓(받침 쪽)};
 \end{tikzpicture}
 %@ end
-\end{center}
+\figcap{날개의 핀헤더와 받침의 소켓}{f:conn}
+\end{minipage}
 
-\textbf{내가 여기에 꽂는 전선은 배터리 홀더의 핀 두 개뿐이다.}
+\vskip2mm
+날개는 여섯 장이 한 판에 붙어서 온다. 틀과 이어진 다리 일곱 개를 니퍼로 끊으면 떨어진다. 자국이 0.2–0.3 mm 남지만 기둥의 홈에는 그대로 들어간다. 데이터선은 끊다가 금이 가지 않게 다리에서 0.8 mm 넘게 떨어뜨렸다.
 
-\begin{center}
-\includegraphics[width=.49\linewidth]{../sim/base_iso.jpg}\hfill\includegraphics[width=.49\linewidth]{../sim/base_bottom.jpg}
-\par 왼쪽: 비스듬히 본 윗면. 오른쪽: 아랫면. 부품이 없고 랜턴 구멍 12개와 사인만 있다.
-\end{center}
+전에 만든 보드에서 LED 하나가 거꾸로 붙어 온 적이 있다. 그래서 이번에는 LED마다 방향을 알리는 흰 점을 찍고 주문할 때 메모도 남겼다. 큰 LED는 모서리가 잘린 쪽이, 작은 LED는 초록 표시가 있는 쪽이 점을 향한다. 날개마다 D35와 D56 두 개는 점을 찍을 자리가 없었다.
 
-\subsection{보드끼리만 꽂아 본 모습}
-
-\begin{center}
-%@ pic soldered|58|42|wing>날개 6장|core<흰 중심 기둥(3D 출력)|head>날개의 핀헤더|socket>받침의 소켓|base<받침 보드
+\begin{docfig}{납품 형태와 날개 확대}{f:panel}
+\panel{119mm}{%
+%@ pic panels|72|19|top>받침 보드, 윗면|bottom>같은 보드, 아랫면|tree<날개 판. 한 판이 트리 한 그루
 \begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
-\node[anchor=north west,inner sep=0] at (0,0) {\includegraphics[width=58mm]{../sim/soldered.jpg}};
-\draw[berry!80,line width=.35pt] (-3,-71.27)--(28.83,-71.27);\fill[berry] (28.83,-71.27) circle (.65);\node[anchor=east,inner sep=.6mm,text width=42mm,align=right] at (-3,-71.27) {흰 중심 기둥(3D 출력)};
-\draw[berry!80,line width=.35pt] (-3,-91.57)--(21.1,-91.57);\fill[berry] (21.1,-91.57) circle (.65);\node[anchor=east,inner sep=.6mm,text width=42mm,align=right] at (-3,-91.57) {받침 보드};
-\draw[berry!80,line width=.35pt] (61,-56.11)--(16.72,-56.11);\fill[berry] (16.72,-56.11) circle (.65);\node[anchor=west,inner sep=.6mm,text width=42mm,align=left] at (61,-56.11) {날개 6장};
-\draw[berry!80,line width=.35pt] (61,-79.18)--(29.01,-80.67);\fill[berry] (29.01,-80.67) circle (.65);\node[anchor=west,inner sep=.6mm,text width=42mm,align=left] at (61,-79.18) {날개의 핀헤더};
-\draw[berry!80,line width=.35pt] (61,-84.58)--(29.01,-83.09);\fill[berry] (29.01,-83.09) circle (.65);\node[anchor=west,inner sep=.6mm,text width=42mm,align=left] at (61,-84.58) {받침의 소켓};
+\node[anchor=north west,inner sep=0] at (0,0) {\includegraphics[width=72mm]{../sim/panels.jpg}};
+\draw[berry!80,line width=.35pt] (-3,-14.39)--(25.13,-14.39);\fill[berry] (25.13,-14.39) circle (.65);\node[anchor=east,inner sep=.6mm,text width=19mm,align=right] at (-3,-14.39) {날개 판. 한 판이 트리 한 그루};
+\draw[berry!80,line width=.35pt] (75,-6.59)--(57.07,-6.59);\fill[berry] (57.07,-6.59) circle (.65);\node[anchor=west,inner sep=.6mm,text width=19mm,align=left] at (75,-6.59) {받침 보드, 윗면};
+\draw[berry!80,line width=.35pt] (75,-21.78)--(58.69,-21.78);\fill[berry] (58.69,-21.78) circle (.65);\node[anchor=west,inner sep=.6mm,text width=19mm,align=left] at (75,-21.78) {같은 보드, 아랫면};
 \end{tikzpicture}
 %@ end
-\end{center}
+}{날개 판과 받침 보드}\hfill
+\panel{54mm}{\includegraphics[width=52mm]{../sim/wing_close.jpg}}{날개 앞면의 LED, 흰 점, 핀헤더}
+\end{docfig}
 
-\subsection{날개는 이렇게 꽂힌다}
+\Need{88mm}
+\subsection{받침 보드}
 
-\begin{center}
-%@ pic step_edge|92|34|head>핀헤더. 날개에 납땜되어 온다|pins<핀 4개|socket>소켓. 받침에 납땜되어 온다|core<중심 기둥과 홈|foot<기둥의 발. 날개가 여기에 얹혀서 납땜에 힘이 걸리지 않는다
+부품은 모두 윗면에 있다. 한 면에만 있어야 JLCPCB의 싼 조립(Economic)으로 주문할 수 있다. ESP32의 안테나 둘레를 권장하는 만큼 비우지 못해서 멀리서는 Wi-Fi가 약하다.
+
+\begin{docfig}{받침 보드}{f:base}
+\panel{142.5mm}{%
+%@ pic base_top|76|29|U4<ESP32-C3. 위쪽이 안테나|lamp2<뒤집어서 단 랜턴 LED 12개|BZ1<캐럴 버저|socket>날개를 꽂는 소켓 6개|SW3>EFFECT 버튼|SW2>MODE 버튼|core<중심 기둥 나사 구멍|hole>배터리 전선이 올라오는 구멍|J2>배터리 소켓. 빨강 +, 검정 −|U1<충전기|U2>배터리 보호 칩(과방전, 과충전, 합선)|SW1<전원 스위치|U3<3.3 V 전원|J1>USB-C|D2<빨강: 충전 중|D16>초록: 충전 완료|D1<USB 전원 다이오드|screw>나사 구멍
 \begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
-\node[anchor=north west,inner sep=0] at (0,0) {\includegraphics[width=92mm]{../sim/step_edge.jpg}};
-\draw[berry!80,line width=.35pt] (-3,-1.77)--(25.28,-1.77);\fill[berry] (25.28,-1.77) circle (.65);\node[anchor=east,inner sep=.6mm,text width=34mm,align=right] at (-3,-1.77) {중심 기둥과 홈};
-\draw[berry!80,line width=.35pt] (-3,-26.01)--(41.26,-26.01);\fill[berry] (41.26,-26.01) circle (.65);\node[anchor=east,inner sep=.6mm,text width=34mm,align=right] at (-3,-26.01) {핀 4개};
-\draw[berry!80,line width=.35pt] (-3,-48.08)--(26.76,-48.08);\fill[berry] (26.76,-48.08) circle (.65);\node[anchor=east,inner sep=.6mm,text width=34mm,align=right] at (-3,-48.08) {기둥의 발. 날개가 여기에 얹혀서 납땜에 힘이 걸리지 않는다};
-\draw[berry!80,line width=.35pt] (95,-18.24)--(47.4,-18.24);\fill[berry] (47.4,-18.24) circle (.65);\node[anchor=west,inner sep=.6mm,text width=34mm,align=left] at (95,-18.24) {핀헤더. 날개에 납땜되어 온다};
-\draw[berry!80,line width=.35pt] (95,-47.14)--(47.33,-47.14);\fill[berry] (47.33,-47.14) circle (.65);\node[anchor=west,inner sep=.6mm,text width=34mm,align=left] at (95,-47.14) {소켓. 받침에 납땜되어 온다};
+\node[anchor=north west,inner sep=0] at (0,0) {\includegraphics[width=76mm]{../sim/base_top.jpg}};
+\draw[berry!80,line width=.35pt] (-3,-11.28)--(38.02,-11.28);\fill[berry] (38.02,-11.28) circle (.65);\node[anchor=east,inner sep=.6mm,text width=29mm,align=right] at (-3,-11.28) {ESP32-C3. 위쪽이 안테나};
+\draw[berry!80,line width=.35pt] (-3,-19.31)--(17.72,-21.36);\fill[berry] (17.72,-21.36) circle (.65);\node[anchor=east,inner sep=.6mm,text width=29mm,align=right] at (-3,-19.31) {캐럴 버저};
+\draw[berry!80,line width=.35pt] (-3,-26.51)--(10.31,-28.25);\fill[berry] (10.31,-28.25) circle (.65);\node[anchor=east,inner sep=.6mm,text width=29mm,align=right] at (-3,-26.51) {뒤집어서 단 랜턴 LED 12개};
+\draw[berry!80,line width=.35pt] (-3,-33.71)--(38.02,-33.08);\fill[berry] (38.02,-33.08) circle (.65);\node[anchor=east,inner sep=.6mm,text width=29mm,align=right] at (-3,-33.71) {중심 기둥 나사 구멍};
+\draw[berry!80,line width=.35pt] (-3,-39.1)--(17.56,-41.64);\fill[berry] (17.56,-41.64) circle (.65);\node[anchor=east,inner sep=.6mm,text width=29mm,align=right] at (-3,-39.1) {3.3 V 전원};
+\draw[berry!80,line width=.35pt] (-3,-44.49)--(18.67,-46.48);\fill[berry] (18.67,-46.48) circle (.65);\node[anchor=east,inner sep=.6mm,text width=29mm,align=right] at (-3,-44.49) {USB 전원 다이오드};
+\draw[berry!80,line width=.35pt] (-3,-49.88)--(12.18,-48);\fill[berry] (12.18,-48) circle (.65);\node[anchor=east,inner sep=.6mm,text width=29mm,align=right] at (-3,-49.88) {전원 스위치};
+\draw[berry!80,line width=.35pt] (-3,-55.27)--(36.53,-49.46);\fill[berry] (36.53,-49.46) circle (.65);\node[anchor=east,inner sep=.6mm,text width=29mm,align=right] at (-3,-55.27) {충전기};
+\draw[berry!80,line width=.35pt] (-3,-63)--(32.37,-63);\fill[berry] (32.37,-63) circle (.65);\node[anchor=east,inner sep=.6mm,text width=29mm,align=right] at (-3,-63) {빨강: 충전 중};
+\draw[berry!80,line width=.35pt] (79,-3.6)--(62.6,-15.8);\fill[berry] (62.6,-15.8) circle (.65);\node[anchor=west,inner sep=.6mm,text width=29mm,align=left] at (79,-3.6) {EFFECT 버튼};
+\draw[berry!80,line width=.35pt] (79,-8.99)--(65.28,-20.44);\fill[berry] (65.28,-20.44) circle (.65);\node[anchor=west,inner sep=.6mm,text width=29mm,align=left] at (79,-8.99) {MODE 버튼};
+\draw[berry!80,line width=.35pt] (79,-14.38)--(70.63,-33.08);\fill[berry] (70.63,-33.08) circle (.65);\node[anchor=west,inner sep=.6mm,text width=29mm,align=left] at (79,-14.38) {나사 구멍};
+\draw[berry!80,line width=.35pt] (79,-21.57)--(49.56,-34.61);\fill[berry] (49.56,-34.61) circle (.65);\node[anchor=west,inner sep=.6mm,text width=29mm,align=left] at (79,-21.57) {날개를 꽂는 소켓 6개};
+\draw[berry!80,line width=.35pt] (79,-30.56)--(45.53,-39.13);\fill[berry] (45.53,-39.13) circle (.65);\node[anchor=west,inner sep=.6mm,text width=29mm,align=left] at (79,-30.56) {배터리 전선이 올라오는 구멍};
+\draw[berry!80,line width=.35pt] (79,-41.35)--(59.61,-39.4);\fill[berry] (59.61,-39.4) circle (.65);\node[anchor=west,inner sep=.6mm,text width=29mm,align=left] at (79,-41.35) {배터리 보호 칩(과방전, 과충전, 합선)};
+\draw[berry!80,line width=.35pt] (79,-52.15)--(62.27,-49.14);\fill[berry] (62.27,-49.14) circle (.65);\node[anchor=west,inner sep=.6mm,text width=29mm,align=left] at (79,-52.15) {배터리 소켓. 빨강 +, 검정 −};
+\draw[berry!80,line width=.35pt] (79,-59.34)--(38.02,-62.55);\fill[berry] (38.02,-62.55) circle (.65);\node[anchor=west,inner sep=.6mm,text width=29mm,align=left] at (79,-59.34) {USB-C};
+\draw[berry!80,line width=.35pt] (79,-64.73)--(43.68,-63);\fill[berry] (43.68,-63) circle (.65);\node[anchor=west,inner sep=.6mm,text width=29mm,align=left] at (79,-64.73) {초록: 충전 완료};
 \end{tikzpicture}
 %@ end
-\end{center}
+}{윗면}\hfill
+\panel{32.5mm}{\includegraphics[width=32mm]{../sim/base_iso.jpg}\\[.5mm]{\footnotesize\color{smcap}윗면}\\[3mm]\includegraphics[width=32mm]{../sim/base_bottom.jpg}}{아랫면}
+\end{docfig}
 
-\begin{itemize}
-\item 여섯 장이 똑같아서 아무 날개나 아무 자리에, 순서 없이 꽂는다. 하나가 망가지면 그 날개만 바꾼다.
-\item 안쪽 가장자리를 기둥 홈에 대고 내리면 핀이 저절로 소켓 구멍을 찾아간다. 홈 폭은 1.86 mm, 보드는 1.6 mm이다.
-\item 다 꽂으면 아래는 소켓, 중간은 기둥, 위는 금색 꼭대기 캡이 잡는다.
-\end{itemize}
-
-\section{주문하기 (JLCPCB)}
-
-\subsection{올릴 파일과 고를 것}
-
-\url{https://cart.jlcpcb.com/quote}에서 날개와 받침의 견적을 따로 내서 장바구니에 담고, \textbf{한 번에 결제해 한 상자로 받는다.} 아래는 화면에 나오는 순서이고, 굵은 글씨는 처음 골라져 있는 것과 달라서 꼭 바꿔야 하는 것이다. 여기 없는 것은 그대로 둔다.
-
-\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{33mm}YY@{}}
-\toprule
- & \textbf{날개 (\texttt{hw/Tree/fab})} & \textbf{받침 (\texttt{hw/Base/fab})} \\ \midrule
-Add gerber file & \texttt{Tree\_gerber.zip}. 1–2분 걸린다 & \texttt{Base\_gerber.zip} \\
-PCB Qty, Different Design & 5, 1 & 5, 1 \\
-Delivery Format & \textbf{Panel by Customer}. Panel Format은 \textbf{Column 6, Row 1} & Single PCB \\
-Surface Finish & \textbf{LeadFree HASL}. 처음에는 OSP이다 & \textbf{LeadFree HASL} \\
-Confirm Production file & \textbf{Yes}. 뜨는 창에서 \textbf{Do not confirm automatically}에 체크 & 같음 \\
-PCB Assembly & \textbf{켠다} & \textbf{켠다} \\
-PCBA Type, Side, Qty & \textbf{Standard}, \textbf{Both Sides}, 5 & Economic, Top Side, 5 \\
-틀과 작업 구멍 & Edge Rails/Fiducials: \textbf{Added by Customer} & Tooling holes: \textbf{Added by Customer} \\
-Confirm Parts Placement & \textbf{Yes}. \textbf{Do not confirm automatically}에 체크 & 같음 \\
-Advanced Options의 Bake Components & \textbf{Yes}. 창에 \texttt{Please bake the RGB LEDs: C41413181 and C51933368.} & 고를 수 없다 \\
-Advanced Options의 Assembly remark & \textbf{Yes}. 아래 글을 붙인다 & \textbf{Yes}. 아래 글을 붙인다 \\
-NEXT 두 번, BOM과 CPL & \textbf{Complete File, just proceed with my own files}를 고르고 \texttt{Tree\_BOM.csv}, \texttt{Tree\_CPL.csv} & \texttt{Base\_BOM.csv}, \texttt{Base\_CPL.csv} \\
-부품 화면 & 4종이 모두 체크되어 있는지 & 33종이 모두 체크되어 있는지 \\
-Product Description & Reserch/Education/DIY 아래의 DIY Hobby Circuit Board & 같음 \\ \midrule
-\textbf{나와야 하는 값} & \textbf{177.74달러, 2.16 kg} & \textbf{86.52달러, 0.76 kg} \\
-\bottomrule
-\end{tabularx}
-
-날개의 Assembly remark:
-
-\begin{quote}\small\ttfamily\raggedright
-LED POLARITY: a white silkscreen dot marks the polarity side of each LED, on both sides. C41413181: the side with the green mark is next to the dot. C51933368: the cut corner (pin 3, GND) is next to the dot. No dot (no space), place by CPL: D35, D56, D105, D126, D175, D196, D245, D266, D315, D336, D385, D406. Please check the first panel against the dots. J1-J6: the header pins overhang the board edge by 6 mm on purpose.
-\end{quote}
-
-받침의 Assembly remark:
-
-\begin{quote}\small\ttfamily\raggedright
-LED POLARITY: D3-D14 (C5378731) are reverse-mount LEDs: the lens goes down into the board hole and shines to the bottom side. The cut-corner lead (pin 3, GND) is next to the white dot. J1, U4, SW1, SW2 and SW3 sit at the board edge on purpose. The opening of J2 faces the square hole. Please solder the four shell tabs of J1.
-\end{quote}
-
-\begin{itemize}
-\item \textbf{Projects의 Quotes에 저장된 견적을 열어서 주문하지 않는다.} 다시 열면 조립 종류와 고른 것을 잊어버려 \textbf{작은 LED 줄의 체크가 풀려 있다.} 그대로 주문하면 LED 1,680개가 빠진 보드가 온다. 꼭 파일을 새로 올린다.
-\item 값이 위와 2달러 넘게 다르면 무엇인가 다르게 고른 것이다. 담기 전에 처음부터 본다.
-\item \textbf{결제 화면에서 배송을 UPS로 바꾸고 쿠폰을 고른다.} 처음에는 가장 비싼 DHL이다. 받는 곳에 \textbf{개인통관고유부호}가 들어 있는지도 본다. 150달러가 넘어 세관을 거치므로, 없으면 통관에서 멈춘다.
-\item \textbf{LED 굽기(Bake Components)를 고른다.} 값 7.94달러는 주문을 심사한 뒤에 더 내라고 온다. LED가 머금은 습기가 납땜할 때 끓으면 LED가 죽을 수 있다. JLCPCB는 LED가 많은 보드에 굽기를 권하고, \href{https://jlcpcb.com/help/article/common-pcba-after-sales-issues-and-faq}{굽지 않아서 생긴 LED 불량은 보상하지 않는다}. 구워야 불량을 따질 수 있다. 날개를 떼어 주는 것(Depanel)은 손으로 하다가 보드가 깨질 수 있다고 적혀 있어 고르지 않는다.
-\item \textbf{여분 날개를 원하면} 날개 주문에서 Panel Qty를 10, PCBA Qty의 Custom Qty를 6으로 한다. 보드값이 17.70달러, 부품과 납땜이 16달러쯤 늘어 세금까지 5만 원쯤 더 들고, 날개 6장(한 그루분)이 남는다. 납땜 없이 고장 난 날개를 바꾸는 유일한 방법이다. 남는 판 4장은 부품 없이 온다.
-\item 조립 메모와 굽기 때문에 날개 조립이 2일 늘어난다. 메모는 LED 방향을 흰 점으로 확인해 달라는 것과, 흰 점과 핀헤더를 묻는 메일로 더 늦어지지 않게 하려는 것이다.
-\item 심사에서 지그값 16달러를 더 달라고 할 수도 있다. 요금표에는 있지만 견적에는 안 나왔다.
-\end{itemize}
-
-\subsection{부품 배치 확인 메일이 오면}
-
-제작 파일과 조립 배치, 두 번 확인해 달라는 메일이 온다. 주문 목록(Order History)에서 보고 누른다. \textbf{자동 확정을 꺼 두었으므로 누를 때까지 제작이 멈춘다.} 하루에 한 번은 들어가 본다. 제작 파일은 판에 구멍이나 틀이 더해지지 않았는지 보고, 배치는 4장의 그림과 견준다.
-
-\begin{itemize}
-\item 받침: ESP32의 안테나 쪽과 USB-C 입구가 보드 바깥을 본다. 배터리 소켓(J2)의 입구는 네모 구멍을 보고, 금색 다리가 보드 바깥쪽이다.
-\item 받침: U1, U2, U3, U5, Q7의 1번 핀 점이 보드의 세모 표시와 같은 쪽이다. D1, D15, D17의 줄무늬가 4장 그림과 같은 쪽이다.
-\item 받침: D3–D14가 구멍에 들어가 있고 하얀 뒷면이 위로 보인다.
-\item 날개: 핀헤더의 핀이 보드 아래 끝 밖으로 나와 있다. \textbf{큰 LED의 잘린 모서리와 작은 LED의 초록 표시가 보드의 흰 점 옆}에 있고, 여섯 장이 모두 같은 모양이다.
-\end{itemize}
-
-\subsection{부품 목록}
-
-\begin{tabularx}{\linewidth}{@{}lllrY@{}}
-\toprule
-\textbf{보드} & \textbf{부품} & \textbf{LCSC} & \textbf{1세트} & \textbf{비고} \\ \midrule
-날개 & XL-0807RGBC-2812B-S & C41413181 & 336 & 꼬마전구. 한 색에 5 mA \\
-날개 & GL5050RGB01H-W & C51933368 & 84 & 오너먼트. 11.5 mA \\
-날개 & KH-2.54PH-1X4P-L13.5-WT & C20610213 & 6 & J1 핀헤더 \\
-날개, 받침 & 100 nF 0402 & C1525 & 420 + 16 & LED마다 하나 \\
-받침 & PM2.54-1x4PLT-H8.5-R & C55218895 & 6 & J3–J8 소켓 \\
-받침 & SK6812MINI-EA & C5378731 & 12 & 랜턴. 12 mA \\
-받침 & ESP32-C3-WROOM-02-N4 & C2934560 & 1 & U4 두뇌 \\
-받침 & TP4056-42-ESOP8 & C16581 & 1 & U1 충전기 \\
-받침 & DW01A / HJ8205 & C351410 / C20069150 & 1, 1 & U2 배터리 보호 칩, Q7 그 칩이 여닫는 스위치 \\
-받침 & AP2112K-3.3 & C51118 & 1 & U3 3.3 V \\
-받침 & SRV05-4A / SMF6.0A & C20615829 / C19077499 & 1, 1 & U5 USB 정전기 보호, D17 꽂는 순간 튀는 전압 막기 \\
-받침 & AO3401A & C15127 & 3 & Q1 거꾸로 꽂기 막기, Q2 배터리 잇기, Q3 LED 전원 \\
-받침 & AO3400A / BSS138 & C20917 / C7420339 & 3, 1 & Q4 LED 전원, Q6 버저, Q8 배터리 방향과 전압 보기, Q5 랜턴 신호 높이기 \\
-받침 & SS34 / 1N4148W & C8678 / C81598 & 1, 1 & D1 USB, D15 버저 \\
-받침 & MLT-8530 & C94599 & 1 & BZ1 버저 \\
-받침 & TYPE-C-31-M-12 & C165948 & 1 & J1 USB-C \\
-받침 & HX PM2.54-1x4P WT & C46061768 & 1 & J2 배터리 홀더의 핀을 옆에서 꽂는 소켓. 가운데 두 칸만 쓴다 \\
-받침 & MSK12C02-HB / TSA002A3512A02 & C431541 / C2888932 & 1, 2 & SW1 전원, SW2·SW3 버튼 \\
-받침 & 10 µF 0805 & C15850 & 9 & 전원마다 \\
-받침 & LED 빨강 / 초록 & C2286 / C2297 & 1, 1 & D2 충전 중, D16 다 참 \\
-\bottomrule
-\end{tabularx}
-
-나머지 저항과 커패시터는 \texttt{Base\_BOM.csv}에 있다. 재고는 2026-12-05에 모두 확인했고, 가장 빠듯한 것이 소켓(재고 738개, 30개 사용)이다. 소켓이 떨어지면 같은 자리에 C48641754를 쓸 수 있다.
-
-\section{3D 프린팅}
-
-P1S(0.4 노즐), PLA, 0.16 mm, Textured PEI 베드(55도)로 맞춰 두었다. 서포트는 별 덮개 판에만 켜 두었다(속의 빈 곳을 받친다). 3mf를 열어 필라멘트 색만 AMS에 맞추고 출력한다.
-
-\subsection{5세트를 한꺼번에 (\texttt{hw/Print/plates\_5sets})}
-
-{\small
-\begin{tabularx}{\linewidth}{@{}llrrY@{}}
-\toprule
-\textbf{파일} & \textbf{색} & \textbf{시간} & \textbf{무게} & \textbf{들어 있는 것} \\ \midrule
-%@ plates 5
-\texttt{1\_red\_a} & 빨강 & 6시간 53분 & 147 g & 화분 틀 4, 루돌프 코 5, 선물(빨강) 10 \\
-\texttt{1\_red\_b} & 빨강 & 1시간 38분 & 35 g & 화분 틀 \\
-\texttt{2\_white\_a} & 흰색 & 6시간 38분 & 192 g & 받침단 4, 배터리 뚜껑 2, 중심 기둥 3 \\
-\texttt{2\_white\_b} & 흰색 & 7시간 26분 & 183 g & 받침단, 눈언덕 3, 배터리 뚜껑 2, 중심 기둥 3 \\
-\texttt{2\_white\_c} & 흰색 & 5시간 19분 & 130 g & 눈언덕 2, 반사통 2, 배터리 뚜껑, 중심 기둥, 선물(흰색) 8 \\
-\texttt{2\_white\_d} & 흰색 & 1시간 47분 & 56 g & 반사통 3, 선물(흰색) 2 \\
-\texttt{3\_gold\_a} & 금색 & 3시간 6분 & 84 g & 금테 3, 꼭대기 캡 6, 선물(금색) \\
-\texttt{3\_gold\_b} & 금색 & 3시간 19분 & 74 g & 금테 2, 구슬 32, 스위치 손잡이 7, 꼭대기 캡, 선물(금색) 9 \\
-\texttt{4\_windows\_a} & 흰색 → 검정 & 1시간 48분 & 41 g & 그림 창 12, QR 꼬리표 5 \\
-\texttt{4\_windows\_b} & 흰색 → 검정 & 1시간 23분 & 28 g & 그림 창 18 \\
-\texttt{5\_nameplates} & 빨강 → 금색 & 1시간 17분 & 22 g & 이름판 15, MODE/EFFECT 판 5, ON/OFF 판 5 \\
-\texttt{6\_star} & 흰색 & 2시간 57분 & 40 g & 별 덮개 반쪽 10 \\ \midrule
-\textbf{합계} & 12판 & \textbf{43시간 31분} & \textbf{1034 g} &  \\
-%@ end
-\bottomrule
-\end{tabularx}}
-
-\subsection{1세트만 (\texttt{hw/Print/plates})}
-
-먼저 한 세트를 찍어 끼워 본 뒤 나머지를 찍는 것이 안전하다.
-
-{\small
-\begin{tabularx}{\linewidth}{@{}llrrY@{}}
-\toprule
-\textbf{파일} & \textbf{색} & \textbf{시간} & \textbf{무게} & \textbf{들어 있는 것} \\ \midrule
-%@ plates 1
-\texttt{1\_red} & 빨강 & 1시간 45분 & 36 g & 화분 틀, 루돌프 코, 선물(빨강) 2 \\
-\texttt{2\_white} & 흰색 & 4시간 27분 & 114 g & 받침단, 눈언덕, 반사통, 배터리 뚜껑, 중심 기둥 2, 선물(흰색) 2 \\
-\texttt{3\_gold} & 금색 & 1시간 21분 & 33 g & 금테, 구슬 7, 스위치 손잡이 2, 꼭대기 캡 2, 선물(금색) 2 \\
-\texttt{4\_windows} & 흰색 → 검정 & 40분 & 14 g & 그림 창 6, QR 꼬리표 \\
-\texttt{5\_nameplates} & 빨강 → 금색 & 19분 & 5 g & 이름판 3, MODE/EFFECT 판, ON/OFF 판 \\
-\texttt{6\_star} & 흰색 & 33분 & 8 g & 별 덮개 반쪽 2 \\ \midrule
-\textbf{합계} & 6판 & \textbf{9시간 5분} & \textbf{211 g} &  \\
-%@ end
-\bottomrule
-\end{tabularx}}
-
-\begin{itemize}
-\item \textbf{두 색 판}(그림 창, 이름판)에는 색을 바꾸는 높이(0.52 mm, 0.84 mm)가 파일에 들어 있다.
-\item 금색 PLA가 없으면 은색으로 찍어도 어울린다. 보드의 장식이 은색이라 오히려 맞춤 같다.
-\item 눈언덕은 \textbf{넓은 밑면을 바닥에 대고 눕혀} 한 판으로 찍는다. 세워 찍던 얇은 여섯 조각이 휘고 떨어지던 것을 없앴다.
-\item 중심 기둥은 여분이 들어 있다. 보드가 온 뒤 소켓 높이를 재고 찍어도 늦지 않다. 꼬리표는 바닥 쪽이 앞면이라 뒤집으면 QR이 보인다.
-\item 하나만 다시 뽑을 때는 \texttt{hw/Print}의 낱개 STL을 쓴다.
-\end{itemize}
-
-\subsection{먼저 끼워 보기 (\texttt{hw/Print/fit\_test})}
-
-\texttt{wing.stl} 2장과 \texttt{base.stl}을 1세트 출력물과 같이 찍는다. 크기와 나사 구멍이 실물과 같은 가짜 보드라서, 보드가 오기 전에 조립을 처음부터 끝까지 해 볼 수 있다. 조립 설명서대로 기둥을 받침에 조이고, 화분에 얹고, 금테와 눈언덕을 볼트로 조이고, 날개를 홈에 맞춰 내려 본다. 날개가 기둥의 발에 얹히고 헤더 몸통이 소켓 위에 거의 닿으면 맞다. 뻑뻑하거나 헐거우면 \texttt{tools/print\_parts.py}의 \texttt{core()}에서 홈 폭(0.26 mm 여유)을 고친다.
-
-\section{조립}
-
-\textbf{순서는 조립 설명서 \texttt{ChristmaSMTree\_Assembly.pdf}에 한 동작씩 그림으로 있다.} 여기에는 어떤 부품이 있고 무엇이 무엇을 잡는지만 적는다.
-
-\textbf{받침 보드를 들거나 볼트를 풀기 전에는 늘 USB를 뽑고, 스위치를 끄고, 셀부터 뺀다.} 보호 칩은 받침 보드에 있어서 홀더와 전선과 소켓까지는 지켜 주지 못한다. 거기서 합선되면 전선이 달아올라 플라스틱에 불이 붙을 수 있다. 쓸 수 있는 셀의 조건도 조립 설명서에 있다.
-
-\subsection{부품 지도}
-
-\begin{center}
-%@ pic exploded|58|46|star>별 덮개 2|cap<꼭대기 캡|wing>날개 보드 6|plug<구슬 6|gift>선물 상자 6|bolt<M3 × 10 렌치볼트 4개. 눈언덕과 금테를 함께 조인다|core>중심 기둥|snow<눈언덕|rim>금테. 스위치 손잡이를 밖에서 끼운다|keys<MODE/EFFECT 판, ON/OFF 판|plate>이름판 3|base<받침 보드|liner>흰 반사통|window<그림 창 6|pot>화분 틀|holder<점퍼핀 달린 홀더|plinth>받침단|cell>18650 셀|lid<배터리 뚜껑|bolt2<M3 × 10 렌치볼트 3개
-\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
-\node[anchor=north west,inner sep=0] at (0,0) {\includegraphics[width=58mm]{../sim/exploded.jpg}};
-\draw[berry!80,line width=.35pt] (-3,-10.32)--(27.78,-10.32);\fill[berry] (27.78,-10.32) circle (.65);\node[anchor=east,inner sep=.6mm,text width=46mm,align=right] at (-3,-10.32) {꼭대기 캡};
-\draw[berry!80,line width=.35pt] (-3,-76.46)--(14.19,-77.59);\fill[berry] (14.19,-77.59) circle (.65);\node[anchor=east,inner sep=.6mm,text width=46mm,align=right] at (-3,-76.46) {구슬 6};
-\draw[berry!80,line width=.35pt] (-3,-83.65)--(14.24,-84.57);\fill[berry] (14.24,-84.57) circle (.65);\node[anchor=east,inner sep=.6mm,text width=46mm,align=right] at (-3,-83.65) {M3 × 10 렌치볼트 4개. 눈언덕과 금테를 함께 조인다};
-\draw[berry!80,line width=.35pt] (-3,-90.85)--(19.67,-88.8);\fill[berry] (19.67,-88.8) circle (.65);\node[anchor=east,inner sep=.6mm,text width=46mm,align=right] at (-3,-90.85) {눈언덕};
-\draw[berry!80,line width=.35pt] (-3,-104.6)--(11.76,-104.6);\fill[berry] (11.76,-104.6) circle (.65);\node[anchor=east,inner sep=.6mm,text width=46mm,align=right] at (-3,-104.6) {MODE/EFFECT 판, ON/OFF 판};
-\draw[berry!80,line width=.35pt] (-3,-117.43)--(13.1,-117.43);\fill[berry] (13.1,-117.43) circle (.65);\node[anchor=east,inner sep=.6mm,text width=46mm,align=right] at (-3,-117.43) {받침 보드};
-\draw[berry!80,line width=.35pt] (-3,-150.24)--(11.68,-150.24);\fill[berry] (11.68,-150.24) circle (.65);\node[anchor=east,inner sep=.6mm,text width=46mm,align=right] at (-3,-150.24) {그림 창 6};
-\draw[berry!80,line width=.35pt] (-3,-159.81)--(18.42,-159.81);\fill[berry] (18.42,-159.81) circle (.65);\node[anchor=east,inner sep=.6mm,text width=46mm,align=right] at (-3,-159.81) {점퍼핀 달린 홀더};
-\draw[berry!80,line width=.35pt] (-3,-180.03)--(15.03,-180.03);\fill[berry] (15.03,-180.03) circle (.65);\node[anchor=east,inner sep=.6mm,text width=46mm,align=right] at (-3,-180.03) {M3 × 10 렌치볼트 3개};
-\draw[berry!80,line width=.35pt] (-3,-190.54)--(20.25,-190.54);\fill[berry] (20.25,-190.54) circle (.65);\node[anchor=east,inner sep=.6mm,text width=46mm,align=right] at (-3,-190.54) {배터리 뚜껑};
-\draw[berry!80,line width=.35pt] (61,-10.82)--(28.89,-10.82);\fill[berry] (28.89,-10.82) circle (.65);\node[anchor=west,inner sep=.6mm,text width=46mm,align=left] at (61,-10.82) {별 덮개 2};
-\draw[berry!80,line width=.35pt] (61,-51.82)--(10.05,-51.82);\fill[berry] (10.05,-51.82) circle (.65);\node[anchor=west,inner sep=.6mm,text width=46mm,align=left] at (61,-51.82) {날개 보드 6};
-\draw[berry!80,line width=.35pt] (61,-81.05)--(31.89,-81.05);\fill[berry] (31.89,-81.05) circle (.65);\node[anchor=west,inner sep=.6mm,text width=46mm,align=left] at (61,-81.05) {선물 상자 6};
-\draw[berry!80,line width=.35pt] (61,-86.92)--(28,-86.92);\fill[berry] (28,-86.92) circle (.65);\node[anchor=west,inner sep=.6mm,text width=46mm,align=left] at (61,-86.92) {중심 기둥};
-\draw[berry!80,line width=.35pt] (61,-100.78)--(22.74,-102.64);\fill[berry] (22.74,-102.64) circle (.65);\node[anchor=west,inner sep=.6mm,text width=46mm,align=left] at (61,-100.78) {금테. 스위치 손잡이를 밖에서 끼운다};
-\draw[berry!80,line width=.35pt] (61,-107.98)--(35.99,-106.12);\fill[berry] (35.99,-106.12) circle (.65);\node[anchor=west,inner sep=.6mm,text width=46mm,align=left] at (61,-107.98) {이름판 3};
-\draw[berry!80,line width=.35pt] (61,-129.47)--(21.43,-129.47);\fill[berry] (21.43,-129.47) circle (.65);\node[anchor=west,inner sep=.6mm,text width=46mm,align=left] at (61,-129.47) {흰 반사통};
-\draw[berry!80,line width=.35pt] (61,-146.84)--(14.83,-146.84);\fill[berry] (14.83,-146.84) circle (.65);\node[anchor=west,inner sep=.6mm,text width=46mm,align=left] at (61,-146.84) {화분 틀};
-\draw[berry!80,line width=.35pt] (61,-173.55)--(14.65,-173.55);\fill[berry] (14.65,-173.55) circle (.65);\node[anchor=west,inner sep=.6mm,text width=46mm,align=left] at (61,-173.55) {받침단};
-\draw[berry!80,line width=.35pt] (61,-179.45)--(22.75,-179.45);\fill[berry] (22.75,-179.45) circle (.65);\node[anchor=west,inner sep=.6mm,text width=46mm,align=left] at (61,-179.45) {18650 셀};
-\end{tikzpicture}
-%@ end
-\end{center}
-
-\textbf{나사는 M3 × 10 렌치볼트 한 가지뿐이다.} 한 세트에 9개(금테와 눈언덕 4, 기둥 1, 받침단 3, 배터리 뚜껑 1)이고 머리 지름 5.5 mm인 보통 것이면 된다.
-
-\subsection{첫 세트를 조립해 보고 고친 것}
-
-보드는 그대로이고 3D 출력물만 바꾸었다. 이미 조립한 세트는 \texttt{hw/Print/plates\_upgrade}의 판만 새로 찍으면 되고, 바꾸는 순서는 조립 설명서 끝에 있다. 예전 모양은 깃 태그 \texttt{v1.0}에 있다.
-
-\begin{tabularx}{\linewidth}{@{}lYY@{}}
-\toprule
-\textbf{곳} & \textbf{v1에서 안 되던 것} & \textbf{v2} \\ \midrule
-꼭대기 & 고리 두 조각을 가지 사이에서 맞물려야 했다 & 캡 하나를 \textbf{위에서 한 번} 누른다. 별 덮개의 턱이 별 보드의 다리에 걸려 빠지지 않는다 \\
-눈언덕 & 세워 찍은 얇은 여섯 조각이 휘었고, 얹어 두기만 했다 & 눕혀 찍는 \textbf{한 판}. 금테를 조이는 볼트 네 개가 눈언덕까지 함께 잡는다 \\
-동그란 LED 덮개 & 84개를 하나씩 끼워야 했다 & 없앴다. 별에만 덮개를 씌운다 \\
-전원 스위치 & 손잡이가 실제 레버보다 커서 안 들어갔다 & 금테를 씌운 \textbf{뒤에 밖에서} 끼운다. 갈래가 레버를 1 mm 물고 좌우로 1.2 mm씩 움직인다 \\
-MODE, EFFECT & 조각이 단추에 닿지 않았다 & 판 하나가 얇은 팔로 휘면서 누른다. 단추까지 틈은 0.33 mm \\
-누름쇠, 이름판, 선물 & 얹거나 붙여야 했다 & 누름쇠를 없애고, 나머지는 모두 구멍에 눌러 끼운다 \\
-\bottomrule
-\end{tabularx}
-
-\section{쓰기}
-
-\subsection{안전하게 쓰기}
-
-\begin{itemize}
-\item \textbf{충전은 집에 사람이 깨어 있을 때, 딱딱한 바닥에서} 한다. 침구, 커튼, 종이에서 떨어뜨린다. 셀마다 처음 한 번은 다 찰 때까지 곁에 있는다. 바닥 뚜껑이 뜨거우면 뽑는다.
-\item 트리를 끄고 12시간을 충전해도 빨간 등이 그대로이면 다 된 셀이다. 빼서 버린다. 휴대폰 페이지에 \textit{배터리가 상했어요}라고 나와도 같다.
-\item \textbf{장난감이 아니라 장식이다.} 구슬과 선물 상자가 삼킬 만큼 작다. 세 살 아래 아이와 반려동물이 닿지 않는 곳에 둔다. 그런 집에 줄 것은 구슬도 접착제로 붙인다.
-\item 난로, 촛불, 햇볕, 물을 피한다. PLA는 55도쯤에서 물러진다. 반짝이 줄 같은 금속 장식을 걸거나 스프레이 눈을 뿌리지 않는다.
-\item 떨어뜨렸거나 젖었으면 USB를 뽑고, 스위치를 끄고, 셀을 빼서 살펴본다. \textbf{쉭 소리나 냄새, 연기가 나면 만지지 말고 떨어져서 119에 전화한다.}
-\item \textbf{크리스마스가 지나면} 반쯤 채운 뒤 스위치를 끄고 셀을 뺀다. 양 끝에 테이프를 붙여 플라스틱 통에 둔다. 몇 달 동안 끼워 둔 트리는 바로 충전하지 말고 셀을 빼서 전압부터 잰다.
-\item \textbf{택배로 보낼 때는 셀을 넣지 않는다.} 손으로 건넬 때는 스위치를 끄고 바닥 뚜껑을 잠근 채로 준다.
-\end{itemize}
-
-선물 받는 사람은 이 문서가 없으므로, 아래 카드를 오려서 같이 준다.
-
-\begin{center}
-\begin{tikzpicture}
-\node[draw=tree,line width=1.2pt,rounded corners=2mm,inner sep=5mm,text width=142mm,align=left,font=\small] (c) {%
-{\Large\bfseries Christma\textcolor{berry}{S}\textcolor{tree}{MT}ree}\hfill{\color{gray}메리 크리스마스! Taeraemon}\\[2mm]
-\textbf{켜기} \; 금테의 스위치를 ON 쪽으로. MODE는 다음 효과, EFFECT는 밝기, EFFECT를 길게 누르면 캐럴.\\
-\textbf{휴대폰} \; Wi-Fi \texttt{ChristmaSMTree}, 비밀번호 \texttt{merryxmas}\\
-\textbf{충전} \; 보통 휴대폰 충전기(5 V 2 A)와 USB-C. 빨강이면 충전 중, 초록이면 다 찬 것. \textbf{집에 사람이 깨어 있을 때 딱딱한 바닥에서} 하고, 영하나 뜨거운 차 안에서는 하지 않기. 12시간이 지나도 빨강이거나 바닥이 뜨거우면 뽑고 나에게 알려 주기.\\
-\textbf{조심} \; 장난감이 아니라 장식이에요. 작은 부품이 있으니 세 살 아래 아이와 반려동물이 닿지 않게. 촛불, 난로, 햇볕, 물을 피하고 금속 장식은 걸지 않기.\\
-\textbf{떨어뜨리거나 젖었으면} \; 충전기를 뽑고 스위치를 끈 뒤 바닥 뚜껑을 열어 배터리 빼기. 쉭 소리, 냄새, 연기가 나면 만지지 말고 떨어져서 119.\\
-\textbf{크리스마스가 지나면} \; 반쯤 충전해서 끄고, 배터리를 빼서 양 끝에 테이프를 붙여 두기.};
-\draw[dashed,black!35] ([xshift=-2mm,yshift=2mm]c.north west) rectangle ([xshift=2mm,yshift=-2mm]c.south east);
-\end{tikzpicture}
-\end{center}
-
-\subsection{버튼과 휴대폰}
-
-\begin{tabularx}{\linewidth}{@{}lYY@{}}
-\toprule
- & \textbf{짧게} & \textbf{길게} \\ \midrule
-MODE & 다음 효과. 꺼져 있으면 켜기 & 불 끄기, 켜기 \\
-EFFECT & 밝기 4단계. \textbf{배터리 잔량도 3초 보여 준다} & 캐럴 한 곡 \\
-\bottomrule
-\end{tabularx}
-
-전원 스위치는 밖에서 봐서 \textbf{왼쪽이 켜짐}이다. 판에 ON이라고 적힌 쪽이다.
-
-꼬리표의 QR을 찍거나 Wi-Fi \texttt{ChristmaSMTree}(비밀번호 \texttt{merryxmas})에 붙으면 조종 페이지가 저절로 열린다. 안 열리면 \texttt{http://192.168.4.1}을 연다. 효과, 밝기, 곡과 소리 크기, 예약, 배터리 잔량(\%), 펌웨어 업데이트가 있다. \textbf{트리 다섯 개의 Wi-Fi 이름이 같으므로} 여럿을 한방에서 켜면 가까운 것 하나씩만 켜고 붙는다.
-
-\begin{tabularx}{\linewidth}{@{}lY@{}}
-\toprule
-\textbf{효과} & \textbf{내용} \\ \midrule
-꼬마전구 & 따뜻한 전구색이 제각각 반짝이고 오너먼트가 빨강, 금색, 초록으로 숨 쉼 \\
-산타 썰매 & 랜턴에서 썰매 행렬이 한 바퀴 돌고, 빨간 코가 나무를 감아 올라간 뒤 별이 켜짐 \\
-함박눈 & 흰 눈송이가 천천히 내려옴 \\
-촛불 & 오너먼트가 촛불처럼 흔들림 \\
-캐럴 & 다섯 곡. 가락에 맞춰 오너먼트가 울림 \\
-점등식 & 깜깜한 나무가 아래부터 켜져 별에서 끝남 \\
-\bottomrule
-\end{tabularx}
-
-불이 켜진 모습과 소리는 \texttt{sim/tree\_preview.html}을 브라우저로 열어 미리 볼 수 있다. 조명을 펌웨어와 같은 식으로 계산하고 버저 소리를 흉내 낸다.
-
-\subsection{배터리 잔량과 충전}
-
-\textbf{화분의 그림 창이 배터리 눈금이 된다.} 앞에서 본 창 세 장이 왼쪽부터 여섯 칸으로 켜지고, 뒤에서 봐도 똑같다. 절반 이상이면 초록, 20\,\% 이상이면 노랑, 그 아래는 빨강이다.
-
-\begin{center}
-%@ gauge
-\begin{tikzpicture}[x=.47mm,y=.47mm]
-\fill[gg!100!dim] (0,0) rectangle (13.5,25); \fill[gg!100!dim] (31.5,0) rectangle (45,25);
-\shade[left color=gg!100!dim,right color=gg!100!dim] (13.4,0) rectangle (31.6,25);
-\fill[black,even odd rule] (3.75,1.52)--(3.75,3.8)--(0,3.8)--(0,4.2)--(2.38,7.4)--(0.66,7.4)--(2.85,11)--(1.72,11)--(4.5,17)--(7.28,11)--(6.15,11)--(8.34,7.4)--(6.62,7.4)--(9.3,3.8)--(5.25,3.8)--(5.25,1.68)--(15.75,2.99)--(19.12,3.17)--(22.39,3.15)--(21.26,4.02)--(20.5,6.07)--(19.05,5.88)--(17.87,5.88)--(16.71,6.04)--(15.58,6.38)--(13.7,4.11)--(12.93,3.74)--(12.92,3.51)--(12.77,3.32)--(12.47,3.24)--(12.18,3.42)--(11.38,3.11)--(11.05,3.28)--(10.99,3.58)--(11.09,3.78)--(11.97,4.19)--(11.55,5.85)--(11.6,6.16)--(11.77,6.33)--(13.81,7.29)--(11.94,11.43)--(11.1,11.27)--(10.52,11.32)--(10.11,11.51)--(9.93,11.82)--(10.02,12.2)--(10.36,12.6)--(10.9,12.95)--(11.69,13.23)--(11.26,14.39)--(9.97,15.55)--(9.92,15.85)--(10.08,16.04)--(10.33,16.05)--(11.22,15.29)--(11.33,16.7)--(11.5,16.91)--(11.69,16.95)--(11.87,16.88)--(12,16.65)--(11.87,14.71)--(12.39,13.31)--(12.52,13.3)--(12.89,14.59)--(12.35,16.43)--(12.52,16.75)--(12.77,16.77)--(12.96,16.61)--(13.38,15.21)--(14.59,16.42)--(14.83,16.52)--(15.12,16.37)--(15.17,16.11)--(14.63,15.49)--(15.5,15.41)--(15.69,15.25)--(15.72,15)--(15.5,14.79)--(14.04,14.9)--(13.55,14.41)--(13.26,13.4)--(13.97,13.71)--(14.23,13.73)--(14.42,13.62)--(14.42,13.4)--(14.22,13.13)--(13.39,12.63)--(13.37,12.53)--(14.9,10.06)--(15.41,10.13)--(15.95,10.05)--(16.45,9.81)--(16.83,9.47)--(18.52,9.44)--(19.92,9.16)--(20.4,9.41)--(21.04,9.47)--(21.51,9.35)--(21.95,9.07)--(22.21,9.44)--(22.55,9.72)--(22.88,9.83)--(23.17,9.73)--(23.25,9.46)--(23.12,9.02)--(22.8,8.59)--(22.44,8.34)--(22.53,7.58)--(22.23,6.75)--(23.3,5.31)--(25.55,4.6)--(25.76,4.35)--(25.72,4.02)--(25.54,3.84)--(25.3,3.79)--(22.83,4.57)--(21.57,6.18)--(21.33,6.09)--(21.93,4.47)--(23.83,3.08)--(28.12,2.67)--(35.1,1.75)--(35.1,4.16)--(30.24,4.16)--(33.45,8.48)--(31.39,8.48)--(34.03,12.8)--(32.66,12.8)--(36,20)--(39.34,12.8)--(37.97,12.8)--(39.66,10.03)--(41.5,14)--(43.73,9.2)--(42.82,9.2)--(44.57,6.32)--(43.2,6.32)--(45,3.9)--(45,3.44)--(42.1,3.44)--(42.1,1.22)--(45,1.25)--(45,0)--(0,0)--(0,1.25)--cycle (40.9,1.25)--(40.9,3.44)--(37.66,3.44)--(38.2,4.16)--(36.9,4.16)--(36.9,1.54)--cycle (39.2,7.59)--(39.74,8.48)--(38.55,8.48)--cycle (40.18,9.19)--(40.18,9.2)--(40.17,9.2)--cycle (14.68,6.53)--(14.42,6.67)--(12.44,5.72)--(12.74,4.52)--(13.15,4.69)--cycle;
-\fill[gg!100!dim] (47.5,0) rectangle (61,25); \fill[gg!100!dim] (79,0) rectangle (92.5,25);
-\shade[left color=gg!100!dim,right color=gg!100!dim] (60.9,0) rectangle (79.1,25);
-\fill[black,even odd rule] (52,2.78)--(55.38,3.08)--(58.75,3.19)--(61,3.14)--(65.5,2.78)--(75.62,1.5)--(79,1.26)--(81.25,1.21)--(85.75,1.4)--(92.5,2.2)--(92.5,0)--(47.5,0)--(47.5,2.2)--cycle (82,12.25)--(85.47,12.36)--(92.5,13.05)--(92.5,12.15)--(85.52,11.46)--(80.23,11.38)--(76.72,11.59)--(73,11.97)--(72.81,10.31)--(70.12,7.07)--(69.85,6.92)--(68.46,6.82)--(68.46,4.49)--(71.88,4.49)--(74.33,5.6)--(75.03,7.43)--(73.99,8.62)--(73.87,8.97)--(73.97,9.23)--(74.2,9.39)--(74.65,9.32)--(75.95,7.85)--(76.06,7.61)--(76.04,7.35)--(75.16,5.07)--(74.91,4.8)--(72.08,3.53)--(53.94,3.52)--(53.67,3.61)--(53.49,3.82)--(53.54,4.28)--(53.85,4.48)--(57.92,4.49)--(58.55,6.38)--(54.7,7.46)--(54.46,7.63)--(53.16,13.51)--(53.19,13.78)--(54.02,15.24)--(54.15,16.27)--(54.6,17.34)--(55.32,18.22)--(56.19,18.79)--(55.54,20.26)--(55.6,20.65)--(56.03,20.9)--(56.48,20.68)--(57.21,19.09)--(58.08,19.11)--(58.81,18.96)--(59.51,18.66)--(60.42,17.95)--(60.91,17.34)--(61.28,16.64)--(61.51,15.88)--(61.6,15.13)--(61.97,16.02)--(62.37,16.6)--(63.14,17.28)--(63.89,17.62)--(63.72,18.25)--(63.78,18.96)--(63.26,18.88)--(63.06,18.98)--(61.92,21.25)--(61.65,20.89)--(61.25,20.7)--(60.8,20.72)--(60.48,20.89)--(60.25,21.17)--(60.15,21.7)--(60.25,22.04)--(60.55,22.38)--(60.98,22.53)--(61.46,22.45)--(61.67,22.58)--(65.65,22.74)--(65.77,22.64)--(67.75,19.91)--(67.65,19.64)--(67.24,19.54)--(67.5,19)--(67.58,18.43)--(67.9,18.16)--(68.16,17.78)--(68.28,17.06)--(68,16.38)--(67.44,15.91)--(67.52,15.75)--(69.88,15.5)--(71.7,16.16)--(72.03,16.18)--(72.23,16.09)--(72.46,15.71)--(72.35,15.29)--(72.19,15.13)--(71.63,14.92)--(72.91,14.63)--(73.14,14.46)--(73.21,14.22)--(73.09,12.87)--(78.53,12.36)--cycle (60.3,11.97)--(59.54,11.46)--(62.2,11.35)--(61.67,12.38)--(61.42,13.77)--(61.21,13.19)--(60.81,12.53)--cycle (69.9,14.35)--(67.88,14.56)--(67.92,13.48)--(67.79,12.74)--(67.55,12.04)--(67,11.16)--(67.45,11.14)--(69.62,12.59)--(70.69,14.58)--cycle (59.42,6.22)--(58.85,4.49)--(67.58,4.49)--(67.58,6.76)--cycle;
-\fill[gg!100!dim] (95,0) rectangle (108.5,25); \fill[gg!100!dim] (126.5,0) rectangle (140,25);
-\shade[left color=gg!100!dim,right color=gg!100!dim] (108.4,0) rectangle (126.6,25);
-\fill[black,even odd rule] (99.5,2.69)--(108.5,1.53)--(111.88,1.27)--(114.12,1.21)--(116.38,1.25)--(119.75,1.47)--(129.88,2.75)--(133.25,3.06)--(136.62,3.19)--(140,3.1)--(140,0)--(95,0)--(95,3.1)--cycle (99.21,3.85)--(98.99,4.22)--(99.17,4.6)--(101.52,6.33)--(102.2,8.17)--(101.93,8.28)--(100.5,6.43)--(97.78,5.57)--(97.33,5.66)--(97.15,6.09)--(97.32,6.42)--(99.96,7.29)--(101.19,8.92)--(100.98,9.31)--(100.84,9.87)--(100.95,10.73)--(100.33,11.25)--(100.04,11.88)--(95,12.15)--(95,13.05)--(107.81,12.43)--(108.74,12.76)--(109.54,12.68)--(111.28,15.5)--(111.25,15.61)--(110.78,15.82)--(110.3,16.18)--(110.08,16.5)--(110.08,16.75)--(110.29,16.87)--(110.59,16.85)--(111.4,16.49)--(111.06,17.65)--(110.52,18.2)--(108.91,18.06)--(108.63,18.25)--(108.6,18.54)--(108.78,18.75)--(109.84,18.88)--(109.23,19.58)--(109.28,19.87)--(109.53,20.04)--(109.88,19.93)--(111.26,18.56)--(111.74,20.16)--(112.03,20.35)--(112.35,20.22)--(112.42,19.88)--(111.82,17.85)--(112.25,16.38)--(112.39,16.39)--(112.99,17.99)--(112.83,20.12)--(112.92,20.4)--(113.26,20.53)--(113.56,20.32)--(113.72,18.65)--(114.74,19.51)--(115.02,19.5)--(115.2,19.28)--(115.15,18.94)--(113.68,17.63)--(113.18,16.3)--(114.09,15.98)--(114.82,15.47)--(115.14,15.02)--(115.13,14.5)--(114.9,14.27)--(114.37,14.09)--(113.67,14.08)--(112.9,14.25)--(112,12.31)--(121.08,12.28)--(121.37,12.43)--(121.83,12.29)--(128.91,12.49)--(129.74,12.76)--(130.54,12.68)--(132.28,15.5)--(132.25,15.61)--(131.78,15.82)--(131.3,16.18)--(131.08,16.5)--(131.08,16.75)--(131.29,16.87)--(131.59,16.85)--(132.4,16.49)--(132.06,17.65)--(131.52,18.2)--(129.84,18.07)--(129.63,18.25)--(129.63,18.6)--(129.85,18.78)--(130.84,18.88)--(130.23,19.58)--(130.28,19.87)--(130.61,20.05)--(130.88,19.93)--(132.26,18.56)--(132.74,20.16)--(132.96,20.34)--(133.24,20.31)--(133.39,20.16)--(133.44,19.95)--(132.82,17.85)--(133.25,16.38)--(133.39,16.39)--(133.99,17.99)--(133.83,20.2)--(133.98,20.45)--(134.19,20.54)--(134.41,20.49)--(134.59,20.25)--(134.72,18.65)--(135.74,19.51)--(136.02,19.5)--(136.2,19.28)--(136.15,18.94)--(134.68,17.63)--(134.18,16.3)--(135.09,15.98)--(135.7,15.58)--(136.08,15.13)--(136.19,14.69)--(135.99,14.34)--(135.52,14.12)--(134.86,14.07)--(133.9,14.25)--(133.17,12.69)--(140,13.05)--(140,12.15)--(132.74,11.76)--(131.77,9.53)--(134.09,8.44)--(134.29,8.25)--(134.35,7.9)--(133.87,6)--(134.92,5.47)--(134.96,5.05)--(134.63,4.78)--(133.62,5.13)--(133.3,4.92)--(132.95,5.01)--(132.79,5.23)--(132.77,5.49)--(131.9,5.92)--(129.76,8.5)--(128.47,8.12)--(127.14,7.93)--(125.81,7.93)--(124.27,8.18)--(124.16,8.15)--(123.23,5.74)--(120.71,3.88)--(120.29,3.82)--(120.03,4.05)--(120.05,4.47)--(122.52,6.33)--(123.2,8.17)--(122.93,8.28)--(121.65,6.57)--(121.41,6.39)--(118.69,5.55)--(118.26,5.73)--(118.15,6.09)--(118.4,6.48)--(120.96,7.29)--(122.19,8.92)--(121.98,9.31)--(121.84,9.87)--(121.95,10.73)--(121.54,11.02)--(121.24,11.38)--(111.59,11.42)--(110.77,9.53)--(113.09,8.44)--(113.29,8.25)--(113.35,7.9)--(112.87,6)--(113.92,5.47)--(113.99,5.13)--(113.79,4.85)--(113.45,4.78)--(112.62,5.13)--(112.3,4.92)--(111.95,5.01)--(111.79,5.23)--(111.77,5.49)--(110.9,5.92)--(108.76,8.5)--(107.47,8.12)--(106.14,7.93)--(104.81,7.93)--(103.27,8.18)--(103.16,8.15)--(102.23,5.74)--(99.71,3.88)--(99.46,3.79)--cycle (101.5,11.56)--(101.81,11.78)--(101.35,11.81)--cycle (103.77,11.69)--(103.82,11.66)--(103.91,11.69)--cycle (112.34,7.75)--(110.07,8.82)--(109.78,8.67)--(111.53,6.58)--(111.99,6.38)--cycle (133.34,7.75)--(131.07,8.82)--(130.78,8.67)--(132.53,6.58)--(132.99,6.38)--cycle;
-\node[anchor=north,font=\small\bfseries] at (70,-0.5) {100\,\%};
-\fill[gg!100!dim] (172,0) rectangle (185.5,25); \fill[gg!100!dim] (203.5,0) rectangle (217,25);
-\shade[left color=gg!100!dim,right color=gg!100!dim] (185.4,0) rectangle (203.6,25);
-\fill[black,even odd rule] (175.75,1.52)--(175.75,3.8)--(172,3.8)--(172,4.2)--(174.38,7.4)--(172.66,7.4)--(174.85,11)--(173.72,11)--(176.5,17)--(179.28,11)--(178.15,11)--(180.34,7.4)--(178.62,7.4)--(181.3,3.8)--(177.25,3.8)--(177.25,1.68)--(187.75,2.99)--(191.12,3.17)--(194.39,3.15)--(193.26,4.02)--(192.5,6.07)--(191.05,5.88)--(189.87,5.88)--(188.71,6.04)--(187.58,6.38)--(185.7,4.11)--(184.93,3.74)--(184.92,3.51)--(184.77,3.32)--(184.47,3.24)--(184.18,3.42)--(183.38,3.11)--(183.05,3.28)--(182.99,3.58)--(183.09,3.78)--(183.97,4.19)--(183.55,5.85)--(183.6,6.16)--(183.77,6.33)--(185.81,7.29)--(183.94,11.43)--(183.1,11.27)--(182.52,11.32)--(182.11,11.51)--(181.93,11.82)--(182.02,12.2)--(182.36,12.6)--(182.9,12.95)--(183.69,13.23)--(183.26,14.39)--(181.97,15.55)--(181.92,15.85)--(182.08,16.04)--(182.33,16.05)--(183.22,15.29)--(183.33,16.7)--(183.5,16.91)--(183.69,16.95)--(183.87,16.88)--(184,16.65)--(183.87,14.71)--(184.39,13.31)--(184.52,13.3)--(184.89,14.59)--(184.35,16.43)--(184.52,16.75)--(184.77,16.77)--(184.96,16.61)--(185.38,15.21)--(186.59,16.42)--(186.83,16.52)--(187.12,16.37)--(187.17,16.11)--(186.63,15.49)--(187.5,15.41)--(187.69,15.25)--(187.72,15)--(187.5,14.79)--(186.04,14.9)--(185.55,14.41)--(185.26,13.4)--(185.97,13.71)--(186.23,13.73)--(186.42,13.62)--(186.42,13.4)--(186.22,13.13)--(185.39,12.63)--(185.37,12.53)--(186.9,10.06)--(187.41,10.13)--(187.95,10.05)--(188.45,9.81)--(188.83,9.47)--(190.52,9.44)--(191.92,9.16)--(192.4,9.41)--(193.04,9.47)--(193.51,9.35)--(193.95,9.07)--(194.21,9.44)--(194.55,9.72)--(194.88,9.83)--(195.17,9.73)--(195.25,9.46)--(195.12,9.02)--(194.8,8.59)--(194.44,8.34)--(194.53,7.58)--(194.23,6.75)--(195.3,5.31)--(197.55,4.6)--(197.76,4.35)--(197.72,4.02)--(197.54,3.84)--(197.3,3.79)--(194.83,4.57)--(193.57,6.18)--(193.33,6.09)--(193.93,4.47)--(195.83,3.08)--(200.12,2.67)--(207.1,1.75)--(207.1,4.16)--(202.24,4.16)--(205.45,8.48)--(203.39,8.48)--(206.03,12.8)--(204.66,12.8)--(208,20)--(211.34,12.8)--(209.97,12.8)--(211.66,10.03)--(213.5,14)--(215.73,9.2)--(214.82,9.2)--(216.57,6.32)--(215.2,6.32)--(217,3.9)--(217,3.44)--(214.1,3.44)--(214.1,1.22)--(217,1.25)--(217,0)--(172,0)--(172,1.25)--cycle (212.9,1.25)--(212.9,3.44)--(209.66,3.44)--(210.2,4.16)--(208.9,4.16)--(208.9,1.54)--cycle (211.2,7.59)--(211.74,8.48)--(210.55,8.48)--cycle (212.18,9.19)--(212.18,9.2)--(212.17,9.2)--cycle (186.68,6.53)--(186.42,6.67)--(184.44,5.72)--(184.74,4.52)--(185.15,4.69)--cycle;
-\fill[gg!100!dim] (219.5,0) rectangle (233,25); \fill[gg!30!dim] (251,0) rectangle (264.5,25);
-\shade[left color=gg!100!dim,right color=gg!30!dim] (232.9,0) rectangle (251.1,25);
-\fill[black,even odd rule] (224,2.78)--(227.38,3.08)--(230.75,3.19)--(233,3.14)--(237.5,2.78)--(247.62,1.5)--(251,1.26)--(253.25,1.21)--(257.75,1.4)--(264.5,2.2)--(264.5,0)--(219.5,0)--(219.5,2.2)--cycle (254,12.25)--(257.47,12.36)--(264.5,13.05)--(264.5,12.15)--(257.52,11.46)--(252.23,11.38)--(248.72,11.59)--(245,11.97)--(244.81,10.31)--(242.12,7.07)--(241.85,6.92)--(240.46,6.82)--(240.46,4.49)--(243.88,4.49)--(246.33,5.6)--(247.03,7.43)--(245.99,8.62)--(245.87,8.97)--(245.97,9.23)--(246.2,9.39)--(246.65,9.32)--(247.95,7.85)--(248.06,7.61)--(248.04,7.35)--(247.16,5.07)--(246.91,4.8)--(244.08,3.53)--(225.94,3.52)--(225.67,3.61)--(225.49,3.82)--(225.54,4.28)--(225.85,4.48)--(229.92,4.49)--(230.55,6.38)--(226.7,7.46)--(226.46,7.63)--(225.16,13.51)--(225.19,13.78)--(226.02,15.24)--(226.15,16.27)--(226.6,17.34)--(227.32,18.22)--(228.19,18.79)--(227.54,20.26)--(227.6,20.65)--(228.03,20.9)--(228.48,20.68)--(229.21,19.09)--(230.08,19.11)--(230.81,18.96)--(231.51,18.66)--(232.42,17.95)--(232.91,17.34)--(233.28,16.64)--(233.51,15.88)--(233.6,15.13)--(233.97,16.02)--(234.37,16.6)--(235.14,17.28)--(235.89,17.62)--(235.72,18.25)--(235.78,18.96)--(235.26,18.88)--(235.06,18.98)--(233.92,21.25)--(233.65,20.89)--(233.25,20.7)--(232.8,20.72)--(232.48,20.89)--(232.25,21.17)--(232.15,21.7)--(232.25,22.04)--(232.55,22.38)--(232.98,22.53)--(233.46,22.45)--(233.67,22.58)--(237.65,22.74)--(237.77,22.64)--(239.75,19.91)--(239.65,19.64)--(239.24,19.54)--(239.5,19)--(239.58,18.43)--(239.9,18.16)--(240.16,17.78)--(240.28,17.06)--(240,16.38)--(239.44,15.91)--(239.52,15.75)--(241.88,15.5)--(243.7,16.16)--(244.03,16.18)--(244.23,16.09)--(244.46,15.71)--(244.35,15.29)--(244.19,15.13)--(243.63,14.92)--(244.91,14.63)--(245.14,14.46)--(245.21,14.22)--(245.09,12.87)--(250.53,12.36)--cycle (232.3,11.97)--(231.54,11.46)--(234.2,11.35)--(233.67,12.38)--(233.42,13.77)--(233.21,13.19)--(232.81,12.53)--cycle (241.9,14.35)--(239.88,14.56)--(239.92,13.48)--(239.79,12.74)--(239.55,12.04)--(239,11.16)--(239.45,11.14)--(241.62,12.59)--(242.69,14.58)--cycle (231.42,6.22)--(230.85,4.49)--(239.58,4.49)--(239.58,6.76)--cycle;
-\fill[gg!0!dim] (267,0) rectangle (280.5,25); \fill[gg!0!dim] (298.5,0) rectangle (312,25);
-\shade[left color=gg!0!dim,right color=gg!0!dim] (280.4,0) rectangle (298.6,25);
-\fill[black,even odd rule] (271.5,2.69)--(280.5,1.53)--(283.88,1.27)--(286.12,1.21)--(288.38,1.25)--(291.75,1.47)--(301.88,2.75)--(305.25,3.06)--(308.62,3.19)--(312,3.1)--(312,0)--(267,0)--(267,3.1)--cycle (271.21,3.85)--(270.99,4.22)--(271.17,4.6)--(273.52,6.33)--(274.2,8.17)--(273.93,8.28)--(272.5,6.43)--(269.78,5.57)--(269.33,5.66)--(269.15,6.09)--(269.32,6.42)--(271.96,7.29)--(273.19,8.92)--(272.98,9.31)--(272.84,9.87)--(272.95,10.73)--(272.33,11.25)--(272.04,11.88)--(267,12.15)--(267,13.05)--(279.81,12.43)--(280.74,12.76)--(281.54,12.68)--(283.28,15.5)--(283.25,15.61)--(282.78,15.82)--(282.3,16.18)--(282.08,16.5)--(282.08,16.75)--(282.29,16.87)--(282.59,16.85)--(283.4,16.49)--(283.06,17.65)--(282.52,18.2)--(280.91,18.06)--(280.63,18.25)--(280.6,18.54)--(280.78,18.75)--(281.84,18.88)--(281.23,19.58)--(281.28,19.87)--(281.53,20.04)--(281.88,19.93)--(283.26,18.56)--(283.74,20.16)--(284.03,20.35)--(284.35,20.22)--(284.42,19.88)--(283.82,17.85)--(284.25,16.38)--(284.39,16.39)--(284.99,17.99)--(284.83,20.12)--(284.92,20.4)--(285.26,20.53)--(285.56,20.32)--(285.72,18.65)--(286.74,19.51)--(287.02,19.5)--(287.2,19.28)--(287.15,18.94)--(285.68,17.63)--(285.18,16.3)--(286.09,15.98)--(286.82,15.47)--(287.14,15.02)--(287.13,14.5)--(286.9,14.27)--(286.37,14.09)--(285.67,14.08)--(284.9,14.25)--(284,12.31)--(293.08,12.28)--(293.37,12.43)--(293.83,12.29)--(300.91,12.49)--(301.74,12.76)--(302.54,12.68)--(304.28,15.5)--(304.25,15.61)--(303.78,15.82)--(303.3,16.18)--(303.08,16.5)--(303.08,16.75)--(303.29,16.87)--(303.59,16.85)--(304.4,16.49)--(304.06,17.65)--(303.52,18.2)--(301.84,18.07)--(301.63,18.25)--(301.63,18.6)--(301.85,18.78)--(302.84,18.88)--(302.23,19.58)--(302.28,19.87)--(302.61,20.05)--(302.88,19.93)--(304.26,18.56)--(304.74,20.16)--(304.96,20.34)--(305.24,20.31)--(305.39,20.16)--(305.44,19.95)--(304.82,17.85)--(305.25,16.38)--(305.39,16.39)--(305.99,17.99)--(305.83,20.2)--(305.98,20.45)--(306.19,20.54)--(306.41,20.49)--(306.59,20.25)--(306.72,18.65)--(307.74,19.51)--(308.02,19.5)--(308.2,19.28)--(308.15,18.94)--(306.68,17.63)--(306.18,16.3)--(307.09,15.98)--(307.7,15.58)--(308.08,15.13)--(308.19,14.69)--(307.99,14.34)--(307.52,14.12)--(306.86,14.07)--(305.9,14.25)--(305.17,12.69)--(312,13.05)--(312,12.15)--(304.74,11.76)--(303.77,9.53)--(306.09,8.44)--(306.29,8.25)--(306.35,7.9)--(305.87,6)--(306.92,5.47)--(306.96,5.05)--(306.63,4.78)--(305.62,5.13)--(305.3,4.92)--(304.95,5.01)--(304.79,5.23)--(304.77,5.49)--(303.9,5.92)--(301.76,8.5)--(300.47,8.12)--(299.14,7.93)--(297.81,7.93)--(296.27,8.18)--(296.16,8.15)--(295.23,5.74)--(292.71,3.88)--(292.29,3.82)--(292.03,4.05)--(292.05,4.47)--(294.52,6.33)--(295.2,8.17)--(294.93,8.28)--(293.65,6.57)--(293.41,6.39)--(290.69,5.55)--(290.26,5.73)--(290.15,6.09)--(290.4,6.48)--(292.96,7.29)--(294.19,8.92)--(293.98,9.31)--(293.84,9.87)--(293.95,10.73)--(293.54,11.02)--(293.24,11.38)--(283.59,11.42)--(282.77,9.53)--(285.09,8.44)--(285.29,8.25)--(285.35,7.9)--(284.87,6)--(285.92,5.47)--(285.99,5.13)--(285.79,4.85)--(285.45,4.78)--(284.62,5.13)--(284.3,4.92)--(283.95,5.01)--(283.79,5.23)--(283.77,5.49)--(282.9,5.92)--(280.76,8.5)--(279.47,8.12)--(278.14,7.93)--(276.81,7.93)--(275.27,8.18)--(275.16,8.15)--(274.23,5.74)--(271.71,3.88)--(271.46,3.79)--cycle (273.5,11.56)--(273.81,11.78)--(273.35,11.81)--cycle (275.77,11.69)--(275.82,11.66)--(275.91,11.69)--cycle (284.34,7.75)--(282.07,8.82)--(281.78,8.67)--(283.53,6.58)--(283.99,6.38)--cycle (305.34,7.75)--(303.07,8.82)--(302.78,8.67)--(304.53,6.58)--(304.99,6.38)--cycle;
-\node[anchor=north,font=\small\bfseries] at (242,-0.5) {55\,\%};
-\fill[ga!100!dim] (0,-46) rectangle (13.5,-21); \fill[ga!80!dim] (31.5,-46) rectangle (45,-21);
-\shade[left color=ga!100!dim,right color=ga!80!dim] (13.4,-46) rectangle (31.6,-21);
-\fill[black,even odd rule] (3.75,-44.48)--(3.75,-42.2)--(0,-42.2)--(0,-41.8)--(2.38,-38.6)--(0.66,-38.6)--(2.85,-35)--(1.72,-35)--(4.5,-29)--(7.28,-35)--(6.15,-35)--(8.34,-38.6)--(6.62,-38.6)--(9.3,-42.2)--(5.25,-42.2)--(5.25,-44.32)--(15.75,-43.01)--(19.12,-42.83)--(22.39,-42.85)--(21.26,-41.98)--(20.5,-39.93)--(19.05,-40.12)--(17.87,-40.12)--(16.71,-39.96)--(15.58,-39.62)--(13.7,-41.89)--(12.93,-42.26)--(12.92,-42.49)--(12.77,-42.68)--(12.47,-42.76)--(12.18,-42.58)--(11.38,-42.89)--(11.05,-42.72)--(10.99,-42.42)--(11.09,-42.22)--(11.97,-41.81)--(11.55,-40.15)--(11.6,-39.84)--(11.77,-39.67)--(13.81,-38.71)--(11.94,-34.57)--(11.1,-34.73)--(10.52,-34.68)--(10.11,-34.49)--(9.93,-34.18)--(10.02,-33.8)--(10.36,-33.4)--(10.9,-33.05)--(11.69,-32.77)--(11.26,-31.61)--(9.97,-30.45)--(9.92,-30.15)--(10.08,-29.96)--(10.33,-29.95)--(11.22,-30.71)--(11.33,-29.3)--(11.5,-29.09)--(11.69,-29.05)--(11.87,-29.12)--(12,-29.35)--(11.87,-31.29)--(12.39,-32.69)--(12.52,-32.7)--(12.89,-31.41)--(12.35,-29.57)--(12.52,-29.25)--(12.77,-29.23)--(12.96,-29.39)--(13.38,-30.79)--(14.59,-29.58)--(14.83,-29.48)--(15.12,-29.63)--(15.17,-29.89)--(14.63,-30.51)--(15.5,-30.59)--(15.69,-30.75)--(15.72,-31)--(15.5,-31.21)--(14.04,-31.1)--(13.55,-31.59)--(13.26,-32.6)--(13.97,-32.29)--(14.23,-32.27)--(14.42,-32.38)--(14.42,-32.6)--(14.22,-32.87)--(13.39,-33.37)--(13.37,-33.47)--(14.9,-35.94)--(15.41,-35.87)--(15.95,-35.95)--(16.45,-36.19)--(16.83,-36.53)--(18.52,-36.56)--(19.92,-36.84)--(20.4,-36.59)--(21.04,-36.53)--(21.51,-36.65)--(21.95,-36.93)--(22.21,-36.56)--(22.55,-36.28)--(22.88,-36.17)--(23.17,-36.27)--(23.25,-36.54)--(23.12,-36.98)--(22.8,-37.41)--(22.44,-37.66)--(22.53,-38.42)--(22.23,-39.25)--(23.3,-40.69)--(25.55,-41.4)--(25.76,-41.65)--(25.72,-41.98)--(25.54,-42.16)--(25.3,-42.21)--(22.83,-41.43)--(21.57,-39.82)--(21.33,-39.91)--(21.93,-41.53)--(23.83,-42.92)--(28.12,-43.33)--(35.1,-44.25)--(35.1,-41.84)--(30.24,-41.84)--(33.45,-37.52)--(31.39,-37.52)--(34.03,-33.2)--(32.66,-33.2)--(36,-26)--(39.34,-33.2)--(37.97,-33.2)--(39.66,-35.97)--(41.5,-32)--(43.73,-36.8)--(42.82,-36.8)--(44.57,-39.68)--(43.2,-39.68)--(45,-42.1)--(45,-42.56)--(42.1,-42.56)--(42.1,-44.78)--(45,-44.75)--(45,-46)--(0,-46)--(0,-44.75)--cycle (40.9,-44.75)--(40.9,-42.56)--(37.66,-42.56)--(38.2,-41.84)--(36.9,-41.84)--(36.9,-44.46)--cycle (39.2,-38.41)--(39.74,-37.52)--(38.55,-37.52)--cycle (40.18,-36.81)--(40.18,-36.8)--(40.17,-36.8)--cycle (14.68,-39.47)--(14.42,-39.33)--(12.44,-40.28)--(12.74,-41.48)--(13.15,-41.31)--cycle;
-\fill[ga!0!dim] (47.5,-46) rectangle (61,-21); \fill[ga!0!dim] (79,-46) rectangle (92.5,-21);
-\shade[left color=ga!0!dim,right color=ga!0!dim] (60.9,-46) rectangle (79.1,-21);
-\fill[black,even odd rule] (52,-43.22)--(55.38,-42.92)--(58.75,-42.81)--(61,-42.86)--(65.5,-43.22)--(75.62,-44.5)--(79,-44.74)--(81.25,-44.79)--(85.75,-44.6)--(92.5,-43.8)--(92.5,-46)--(47.5,-46)--(47.5,-43.8)--cycle (82,-33.75)--(85.47,-33.64)--(92.5,-32.95)--(92.5,-33.85)--(85.52,-34.54)--(80.23,-34.62)--(76.72,-34.41)--(73,-34.03)--(72.81,-35.69)--(70.12,-38.93)--(69.85,-39.08)--(68.46,-39.18)--(68.46,-41.51)--(71.88,-41.51)--(74.33,-40.4)--(75.03,-38.57)--(73.99,-37.38)--(73.87,-37.03)--(73.97,-36.77)--(74.2,-36.61)--(74.65,-36.68)--(75.95,-38.15)--(76.06,-38.39)--(76.04,-38.65)--(75.16,-40.93)--(74.91,-41.2)--(72.08,-42.47)--(53.94,-42.48)--(53.67,-42.39)--(53.49,-42.18)--(53.54,-41.72)--(53.85,-41.52)--(57.92,-41.51)--(58.55,-39.62)--(54.7,-38.54)--(54.46,-38.37)--(53.16,-32.49)--(53.19,-32.22)--(54.02,-30.76)--(54.15,-29.73)--(54.6,-28.66)--(55.32,-27.78)--(56.19,-27.21)--(55.54,-25.74)--(55.6,-25.35)--(56.03,-25.1)--(56.48,-25.32)--(57.21,-26.91)--(58.08,-26.89)--(58.81,-27.04)--(59.51,-27.34)--(60.42,-28.05)--(60.91,-28.66)--(61.28,-29.36)--(61.51,-30.12)--(61.6,-30.87)--(61.97,-29.98)--(62.37,-29.4)--(63.14,-28.72)--(63.89,-28.38)--(63.72,-27.75)--(63.78,-27.04)--(63.26,-27.12)--(63.06,-27.02)--(61.92,-24.75)--(61.65,-25.11)--(61.25,-25.3)--(60.8,-25.28)--(60.48,-25.11)--(60.25,-24.83)--(60.15,-24.3)--(60.25,-23.96)--(60.55,-23.62)--(60.98,-23.47)--(61.46,-23.55)--(61.67,-23.42)--(65.65,-23.26)--(65.77,-23.36)--(67.75,-26.09)--(67.65,-26.36)--(67.24,-26.46)--(67.5,-27)--(67.58,-27.57)--(67.9,-27.84)--(68.16,-28.22)--(68.28,-28.94)--(68,-29.62)--(67.44,-30.09)--(67.52,-30.25)--(69.88,-30.5)--(71.7,-29.84)--(72.03,-29.82)--(72.23,-29.91)--(72.46,-30.29)--(72.35,-30.71)--(72.19,-30.87)--(71.63,-31.08)--(72.91,-31.37)--(73.14,-31.54)--(73.21,-31.78)--(73.09,-33.13)--(78.53,-33.64)--cycle (60.3,-34.03)--(59.54,-34.54)--(62.2,-34.65)--(61.67,-33.62)--(61.42,-32.23)--(61.21,-32.81)--(60.81,-33.47)--cycle (69.9,-31.65)--(67.88,-31.44)--(67.92,-32.52)--(67.79,-33.26)--(67.55,-33.96)--(67,-34.84)--(67.45,-34.86)--(69.62,-33.41)--(70.69,-31.42)--cycle (59.42,-39.78)--(58.85,-41.51)--(67.58,-41.51)--(67.58,-39.24)--cycle;
-\fill[ga!0!dim] (95,-46) rectangle (108.5,-21); \fill[ga!0!dim] (126.5,-46) rectangle (140,-21);
-\shade[left color=ga!0!dim,right color=ga!0!dim] (108.4,-46) rectangle (126.6,-21);
-\fill[black,even odd rule] (99.5,-43.31)--(108.5,-44.47)--(111.88,-44.73)--(114.12,-44.79)--(116.38,-44.75)--(119.75,-44.53)--(129.88,-43.25)--(133.25,-42.94)--(136.62,-42.81)--(140,-42.9)--(140,-46)--(95,-46)--(95,-42.9)--cycle (99.21,-42.15)--(98.99,-41.78)--(99.17,-41.4)--(101.52,-39.67)--(102.2,-37.83)--(101.93,-37.72)--(100.5,-39.57)--(97.78,-40.43)--(97.33,-40.34)--(97.15,-39.91)--(97.32,-39.58)--(99.96,-38.71)--(101.19,-37.08)--(100.98,-36.69)--(100.84,-36.13)--(100.95,-35.27)--(100.33,-34.75)--(100.04,-34.12)--(95,-33.85)--(95,-32.95)--(107.81,-33.57)--(108.74,-33.24)--(109.54,-33.32)--(111.28,-30.5)--(111.25,-30.39)--(110.78,-30.18)--(110.3,-29.82)--(110.08,-29.5)--(110.08,-29.25)--(110.29,-29.13)--(110.59,-29.15)--(111.4,-29.51)--(111.06,-28.35)--(110.52,-27.8)--(108.91,-27.94)--(108.63,-27.75)--(108.6,-27.46)--(108.78,-27.25)--(109.84,-27.12)--(109.23,-26.42)--(109.28,-26.13)--(109.53,-25.96)--(109.88,-26.07)--(111.26,-27.44)--(111.74,-25.84)--(112.03,-25.65)--(112.35,-25.78)--(112.42,-26.12)--(111.82,-28.15)--(112.25,-29.62)--(112.39,-29.61)--(112.99,-28.01)--(112.83,-25.88)--(112.92,-25.6)--(113.26,-25.47)--(113.56,-25.68)--(113.72,-27.35)--(114.74,-26.49)--(115.02,-26.5)--(115.2,-26.72)--(115.15,-27.06)--(113.68,-28.37)--(113.18,-29.7)--(114.09,-30.02)--(114.82,-30.53)--(115.14,-30.98)--(115.13,-31.5)--(114.9,-31.73)--(114.37,-31.91)--(113.67,-31.92)--(112.9,-31.75)--(112,-33.69)--(121.08,-33.72)--(121.37,-33.57)--(121.83,-33.71)--(128.91,-33.51)--(129.74,-33.24)--(130.54,-33.32)--(132.28,-30.5)--(132.25,-30.39)--(131.78,-30.18)--(131.3,-29.82)--(131.08,-29.5)--(131.08,-29.25)--(131.29,-29.13)--(131.59,-29.15)--(132.4,-29.51)--(132.06,-28.35)--(131.52,-27.8)--(129.84,-27.93)--(129.63,-27.75)--(129.63,-27.4)--(129.85,-27.22)--(130.84,-27.12)--(130.23,-26.42)--(130.28,-26.13)--(130.61,-25.95)--(130.88,-26.07)--(132.26,-27.44)--(132.74,-25.84)--(132.96,-25.66)--(133.24,-25.69)--(133.39,-25.84)--(133.44,-26.05)--(132.82,-28.15)--(133.25,-29.62)--(133.39,-29.61)--(133.99,-28.01)--(133.83,-25.8)--(133.98,-25.55)--(134.19,-25.46)--(134.41,-25.51)--(134.59,-25.75)--(134.72,-27.35)--(135.74,-26.49)--(136.02,-26.5)--(136.2,-26.72)--(136.15,-27.06)--(134.68,-28.37)--(134.18,-29.7)--(135.09,-30.02)--(135.7,-30.42)--(136.08,-30.87)--(136.19,-31.31)--(135.99,-31.66)--(135.52,-31.88)--(134.86,-31.93)--(133.9,-31.75)--(133.17,-33.31)--(140,-32.95)--(140,-33.85)--(132.74,-34.24)--(131.77,-36.47)--(134.09,-37.56)--(134.29,-37.75)--(134.35,-38.1)--(133.87,-40)--(134.92,-40.53)--(134.96,-40.95)--(134.63,-41.22)--(133.62,-40.87)--(133.3,-41.08)--(132.95,-40.99)--(132.79,-40.77)--(132.77,-40.51)--(131.9,-40.08)--(129.76,-37.5)--(128.47,-37.88)--(127.14,-38.07)--(125.81,-38.07)--(124.27,-37.82)--(124.16,-37.85)--(123.23,-40.26)--(120.71,-42.12)--(120.29,-42.18)--(120.03,-41.95)--(120.05,-41.53)--(122.52,-39.67)--(123.2,-37.83)--(122.93,-37.72)--(121.65,-39.43)--(121.41,-39.61)--(118.69,-40.45)--(118.26,-40.27)--(118.15,-39.91)--(118.4,-39.52)--(120.96,-38.71)--(122.19,-37.08)--(121.98,-36.69)--(121.84,-36.13)--(121.95,-35.27)--(121.54,-34.98)--(121.24,-34.62)--(111.59,-34.58)--(110.77,-36.47)--(113.09,-37.56)--(113.29,-37.75)--(113.35,-38.1)--(112.87,-40)--(113.92,-40.53)--(113.99,-40.87)--(113.79,-41.15)--(113.45,-41.22)--(112.62,-40.87)--(112.3,-41.08)--(111.95,-40.99)--(111.79,-40.77)--(111.77,-40.51)--(110.9,-40.08)--(108.76,-37.5)--(107.47,-37.88)--(106.14,-38.07)--(104.81,-38.07)--(103.27,-37.82)--(103.16,-37.85)--(102.23,-40.26)--(99.71,-42.12)--(99.46,-42.21)--cycle (101.5,-34.44)--(101.81,-34.22)--(101.35,-34.19)--cycle (103.77,-34.31)--(103.82,-34.34)--(103.91,-34.31)--cycle (112.34,-38.25)--(110.07,-37.18)--(109.78,-37.33)--(111.53,-39.42)--(111.99,-39.62)--cycle (133.34,-38.25)--(131.07,-37.18)--(130.78,-37.33)--(132.53,-39.42)--(132.99,-39.62)--cycle;
-\node[anchor=north,font=\small\bfseries] at (70,-46.5) {30\,\%};
-\fill[gr!100!dim] (172,-46) rectangle (185.5,-21); \fill[gr!0!dim] (203.5,-46) rectangle (217,-21);
-\shade[left color=gr!100!dim,right color=gr!0!dim] (185.4,-46) rectangle (203.6,-21);
-\fill[black,even odd rule] (175.75,-44.48)--(175.75,-42.2)--(172,-42.2)--(172,-41.8)--(174.38,-38.6)--(172.66,-38.6)--(174.85,-35)--(173.72,-35)--(176.5,-29)--(179.28,-35)--(178.15,-35)--(180.34,-38.6)--(178.62,-38.6)--(181.3,-42.2)--(177.25,-42.2)--(177.25,-44.32)--(187.75,-43.01)--(191.12,-42.83)--(194.39,-42.85)--(193.26,-41.98)--(192.5,-39.93)--(191.05,-40.12)--(189.87,-40.12)--(188.71,-39.96)--(187.58,-39.62)--(185.7,-41.89)--(184.93,-42.26)--(184.92,-42.49)--(184.77,-42.68)--(184.47,-42.76)--(184.18,-42.58)--(183.38,-42.89)--(183.05,-42.72)--(182.99,-42.42)--(183.09,-42.22)--(183.97,-41.81)--(183.55,-40.15)--(183.6,-39.84)--(183.77,-39.67)--(185.81,-38.71)--(183.94,-34.57)--(183.1,-34.73)--(182.52,-34.68)--(182.11,-34.49)--(181.93,-34.18)--(182.02,-33.8)--(182.36,-33.4)--(182.9,-33.05)--(183.69,-32.77)--(183.26,-31.61)--(181.97,-30.45)--(181.92,-30.15)--(182.08,-29.96)--(182.33,-29.95)--(183.22,-30.71)--(183.33,-29.3)--(183.5,-29.09)--(183.69,-29.05)--(183.87,-29.12)--(184,-29.35)--(183.87,-31.29)--(184.39,-32.69)--(184.52,-32.7)--(184.89,-31.41)--(184.35,-29.57)--(184.52,-29.25)--(184.77,-29.23)--(184.96,-29.39)--(185.38,-30.79)--(186.59,-29.58)--(186.83,-29.48)--(187.12,-29.63)--(187.17,-29.89)--(186.63,-30.51)--(187.5,-30.59)--(187.69,-30.75)--(187.72,-31)--(187.5,-31.21)--(186.04,-31.1)--(185.55,-31.59)--(185.26,-32.6)--(185.97,-32.29)--(186.23,-32.27)--(186.42,-32.38)--(186.42,-32.6)--(186.22,-32.87)--(185.39,-33.37)--(185.37,-33.47)--(186.9,-35.94)--(187.41,-35.87)--(187.95,-35.95)--(188.45,-36.19)--(188.83,-36.53)--(190.52,-36.56)--(191.92,-36.84)--(192.4,-36.59)--(193.04,-36.53)--(193.51,-36.65)--(193.95,-36.93)--(194.21,-36.56)--(194.55,-36.28)--(194.88,-36.17)--(195.17,-36.27)--(195.25,-36.54)--(195.12,-36.98)--(194.8,-37.41)--(194.44,-37.66)--(194.53,-38.42)--(194.23,-39.25)--(195.3,-40.69)--(197.55,-41.4)--(197.76,-41.65)--(197.72,-41.98)--(197.54,-42.16)--(197.3,-42.21)--(194.83,-41.43)--(193.57,-39.82)--(193.33,-39.91)--(193.93,-41.53)--(195.83,-42.92)--(200.12,-43.33)--(207.1,-44.25)--(207.1,-41.84)--(202.24,-41.84)--(205.45,-37.52)--(203.39,-37.52)--(206.03,-33.2)--(204.66,-33.2)--(208,-26)--(211.34,-33.2)--(209.97,-33.2)--(211.66,-35.97)--(213.5,-32)--(215.73,-36.8)--(214.82,-36.8)--(216.57,-39.68)--(215.2,-39.68)--(217,-42.1)--(217,-42.56)--(214.1,-42.56)--(214.1,-44.78)--(217,-44.75)--(217,-46)--(172,-46)--(172,-44.75)--cycle (212.9,-44.75)--(212.9,-42.56)--(209.66,-42.56)--(210.2,-41.84)--(208.9,-41.84)--(208.9,-44.46)--cycle (211.2,-38.41)--(211.74,-37.52)--(210.55,-37.52)--cycle (212.18,-36.81)--(212.18,-36.8)--(212.17,-36.8)--cycle (186.68,-39.47)--(186.42,-39.33)--(184.44,-40.28)--(184.74,-41.48)--(185.15,-41.31)--cycle;
-\fill[gr!0!dim] (219.5,-46) rectangle (233,-21); \fill[gr!0!dim] (251,-46) rectangle (264.5,-21);
-\shade[left color=gr!0!dim,right color=gr!0!dim] (232.9,-46) rectangle (251.1,-21);
-\fill[black,even odd rule] (224,-43.22)--(227.38,-42.92)--(230.75,-42.81)--(233,-42.86)--(237.5,-43.22)--(247.62,-44.5)--(251,-44.74)--(253.25,-44.79)--(257.75,-44.6)--(264.5,-43.8)--(264.5,-46)--(219.5,-46)--(219.5,-43.8)--cycle (254,-33.75)--(257.47,-33.64)--(264.5,-32.95)--(264.5,-33.85)--(257.52,-34.54)--(252.23,-34.62)--(248.72,-34.41)--(245,-34.03)--(244.81,-35.69)--(242.12,-38.93)--(241.85,-39.08)--(240.46,-39.18)--(240.46,-41.51)--(243.88,-41.51)--(246.33,-40.4)--(247.03,-38.57)--(245.99,-37.38)--(245.87,-37.03)--(245.97,-36.77)--(246.2,-36.61)--(246.65,-36.68)--(247.95,-38.15)--(248.06,-38.39)--(248.04,-38.65)--(247.16,-40.93)--(246.91,-41.2)--(244.08,-42.47)--(225.94,-42.48)--(225.67,-42.39)--(225.49,-42.18)--(225.54,-41.72)--(225.85,-41.52)--(229.92,-41.51)--(230.55,-39.62)--(226.7,-38.54)--(226.46,-38.37)--(225.16,-32.49)--(225.19,-32.22)--(226.02,-30.76)--(226.15,-29.73)--(226.6,-28.66)--(227.32,-27.78)--(228.19,-27.21)--(227.54,-25.74)--(227.6,-25.35)--(228.03,-25.1)--(228.48,-25.32)--(229.21,-26.91)--(230.08,-26.89)--(230.81,-27.04)--(231.51,-27.34)--(232.42,-28.05)--(232.91,-28.66)--(233.28,-29.36)--(233.51,-30.12)--(233.6,-30.87)--(233.97,-29.98)--(234.37,-29.4)--(235.14,-28.72)--(235.89,-28.38)--(235.72,-27.75)--(235.78,-27.04)--(235.26,-27.12)--(235.06,-27.02)--(233.92,-24.75)--(233.65,-25.11)--(233.25,-25.3)--(232.8,-25.28)--(232.48,-25.11)--(232.25,-24.83)--(232.15,-24.3)--(232.25,-23.96)--(232.55,-23.62)--(232.98,-23.47)--(233.46,-23.55)--(233.67,-23.42)--(237.65,-23.26)--(237.77,-23.36)--(239.75,-26.09)--(239.65,-26.36)--(239.24,-26.46)--(239.5,-27)--(239.58,-27.57)--(239.9,-27.84)--(240.16,-28.22)--(240.28,-28.94)--(240,-29.62)--(239.44,-30.09)--(239.52,-30.25)--(241.88,-30.5)--(243.7,-29.84)--(244.03,-29.82)--(244.23,-29.91)--(244.46,-30.29)--(244.35,-30.71)--(244.19,-30.87)--(243.63,-31.08)--(244.91,-31.37)--(245.14,-31.54)--(245.21,-31.78)--(245.09,-33.13)--(250.53,-33.64)--cycle (232.3,-34.03)--(231.54,-34.54)--(234.2,-34.65)--(233.67,-33.62)--(233.42,-32.23)--(233.21,-32.81)--(232.81,-33.47)--cycle (241.9,-31.65)--(239.88,-31.44)--(239.92,-32.52)--(239.79,-33.26)--(239.55,-33.96)--(239,-34.84)--(239.45,-34.86)--(241.62,-33.41)--(242.69,-31.42)--cycle (231.42,-39.78)--(230.85,-41.51)--(239.58,-41.51)--(239.58,-39.24)--cycle;
-\fill[gr!0!dim] (267,-46) rectangle (280.5,-21); \fill[gr!0!dim] (298.5,-46) rectangle (312,-21);
-\shade[left color=gr!0!dim,right color=gr!0!dim] (280.4,-46) rectangle (298.6,-21);
-\fill[black,even odd rule] (271.5,-43.31)--(280.5,-44.47)--(283.88,-44.73)--(286.12,-44.79)--(288.38,-44.75)--(291.75,-44.53)--(301.88,-43.25)--(305.25,-42.94)--(308.62,-42.81)--(312,-42.9)--(312,-46)--(267,-46)--(267,-42.9)--cycle (271.21,-42.15)--(270.99,-41.78)--(271.17,-41.4)--(273.52,-39.67)--(274.2,-37.83)--(273.93,-37.72)--(272.5,-39.57)--(269.78,-40.43)--(269.33,-40.34)--(269.15,-39.91)--(269.32,-39.58)--(271.96,-38.71)--(273.19,-37.08)--(272.98,-36.69)--(272.84,-36.13)--(272.95,-35.27)--(272.33,-34.75)--(272.04,-34.12)--(267,-33.85)--(267,-32.95)--(279.81,-33.57)--(280.74,-33.24)--(281.54,-33.32)--(283.28,-30.5)--(283.25,-30.39)--(282.78,-30.18)--(282.3,-29.82)--(282.08,-29.5)--(282.08,-29.25)--(282.29,-29.13)--(282.59,-29.15)--(283.4,-29.51)--(283.06,-28.35)--(282.52,-27.8)--(280.91,-27.94)--(280.63,-27.75)--(280.6,-27.46)--(280.78,-27.25)--(281.84,-27.12)--(281.23,-26.42)--(281.28,-26.13)--(281.53,-25.96)--(281.88,-26.07)--(283.26,-27.44)--(283.74,-25.84)--(284.03,-25.65)--(284.35,-25.78)--(284.42,-26.12)--(283.82,-28.15)--(284.25,-29.62)--(284.39,-29.61)--(284.99,-28.01)--(284.83,-25.88)--(284.92,-25.6)--(285.26,-25.47)--(285.56,-25.68)--(285.72,-27.35)--(286.74,-26.49)--(287.02,-26.5)--(287.2,-26.72)--(287.15,-27.06)--(285.68,-28.37)--(285.18,-29.7)--(286.09,-30.02)--(286.82,-30.53)--(287.14,-30.98)--(287.13,-31.5)--(286.9,-31.73)--(286.37,-31.91)--(285.67,-31.92)--(284.9,-31.75)--(284,-33.69)--(293.08,-33.72)--(293.37,-33.57)--(293.83,-33.71)--(300.91,-33.51)--(301.74,-33.24)--(302.54,-33.32)--(304.28,-30.5)--(304.25,-30.39)--(303.78,-30.18)--(303.3,-29.82)--(303.08,-29.5)--(303.08,-29.25)--(303.29,-29.13)--(303.59,-29.15)--(304.4,-29.51)--(304.06,-28.35)--(303.52,-27.8)--(301.84,-27.93)--(301.63,-27.75)--(301.63,-27.4)--(301.85,-27.22)--(302.84,-27.12)--(302.23,-26.42)--(302.28,-26.13)--(302.61,-25.95)--(302.88,-26.07)--(304.26,-27.44)--(304.74,-25.84)--(304.96,-25.66)--(305.24,-25.69)--(305.39,-25.84)--(305.44,-26.05)--(304.82,-28.15)--(305.25,-29.62)--(305.39,-29.61)--(305.99,-28.01)--(305.83,-25.8)--(305.98,-25.55)--(306.19,-25.46)--(306.41,-25.51)--(306.59,-25.75)--(306.72,-27.35)--(307.74,-26.49)--(308.02,-26.5)--(308.2,-26.72)--(308.15,-27.06)--(306.68,-28.37)--(306.18,-29.7)--(307.09,-30.02)--(307.7,-30.42)--(308.08,-30.87)--(308.19,-31.31)--(307.99,-31.66)--(307.52,-31.88)--(306.86,-31.93)--(305.9,-31.75)--(305.17,-33.31)--(312,-32.95)--(312,-33.85)--(304.74,-34.24)--(303.77,-36.47)--(306.09,-37.56)--(306.29,-37.75)--(306.35,-38.1)--(305.87,-40)--(306.92,-40.53)--(306.96,-40.95)--(306.63,-41.22)--(305.62,-40.87)--(305.3,-41.08)--(304.95,-40.99)--(304.79,-40.77)--(304.77,-40.51)--(303.9,-40.08)--(301.76,-37.5)--(300.47,-37.88)--(299.14,-38.07)--(297.81,-38.07)--(296.27,-37.82)--(296.16,-37.85)--(295.23,-40.26)--(292.71,-42.12)--(292.29,-42.18)--(292.03,-41.95)--(292.05,-41.53)--(294.52,-39.67)--(295.2,-37.83)--(294.93,-37.72)--(293.65,-39.43)--(293.41,-39.61)--(290.69,-40.45)--(290.26,-40.27)--(290.15,-39.91)--(290.4,-39.52)--(292.96,-38.71)--(294.19,-37.08)--(293.98,-36.69)--(293.84,-36.13)--(293.95,-35.27)--(293.54,-34.98)--(293.24,-34.62)--(283.59,-34.58)--(282.77,-36.47)--(285.09,-37.56)--(285.29,-37.75)--(285.35,-38.1)--(284.87,-40)--(285.92,-40.53)--(285.99,-40.87)--(285.79,-41.15)--(285.45,-41.22)--(284.62,-40.87)--(284.3,-41.08)--(283.95,-40.99)--(283.79,-40.77)--(283.77,-40.51)--(282.9,-40.08)--(280.76,-37.5)--(279.47,-37.88)--(278.14,-38.07)--(276.81,-38.07)--(275.27,-37.82)--(275.16,-37.85)--(274.23,-40.26)--(271.71,-42.12)--(271.46,-42.21)--cycle (273.5,-34.44)--(273.81,-34.22)--(273.35,-34.19)--cycle (275.77,-34.31)--(275.82,-34.34)--(275.91,-34.31)--cycle (284.34,-38.25)--(282.07,-37.18)--(281.78,-37.33)--(283.53,-39.42)--(283.99,-39.62)--cycle (305.34,-38.25)--(303.07,-37.18)--(302.78,-37.33)--(304.53,-39.42)--(304.99,-39.62)--cycle;
-\node[anchor=north,font=\small\bfseries] at (242,-46.5) {5\,\%};
-\end{tikzpicture}
-%@ end
-\end{center}
-
-\begin{tabularx}{\linewidth}{@{}lY@{}}
-\toprule
-\textbf{언제} & \textbf{보이는 것} \\ \midrule
-불을 켤 때, EFFECT를 짧게 누를 때 & 눈금이 3초 \\
-USB를 꽂을 때 & 눈금이 3초. 불을 꺼 둔 트리면 화분만 10초 켜졌다가 꺼진다 \\
-15\,\% 아래로 떨어지면 & 앞뒤의 가운데 창이 4초에 한 번 빨갛게 숨 쉰다 \\
-거의 비면 & 나무가 서서히 어두워지다가 꺼지고, 별이 가끔 빨갛게 깜빡인다 \\
-충전할 때 & USB 구멍 옆의 작은 등이 \textbf{빨강이면 충전 중, 초록이면 다 찬 것}. 전원 스위치를 꺼 두어도 된다 \\
-휴대폰 페이지 & 몇 \%인지와 남은 시간, 충전 중인지 \\
-\bottomrule
-\end{tabularx}
-
-\textbf{충전기는 USB 모양이면 된다.} 트리는 늘 보통 USB 전압인 5 V만 받는다. 고속 충전기는 기기가 달라고 해야 전압을 올리는데, 트리는 달라고 하지 않는다.
-
-\begin{tabularx}{\linewidth}{@{}lY@{}}
-\toprule
-\textbf{꽂는 것} & \textbf{어떻게 되나} \\ \midrule
-PD 충전기(노트북용, 20–100 W)와 C–C 케이블 & 된다. 5 V로 주고, 켠 채 충전된다 \\
-휴대폰 고속 충전기(QC, 삼성 AFC) & 된다. 5 V로 받는다 \\
-옛날 충전기 5 V 2 A와 A–C 케이블 & 된다. 켠 채 충전된다 \\
-옛날 충전기 5 V 1 A & 된다. 다만 충전기가 힘을 끝까지 쓴다. KC 표시가 있는 것만 쓰고, 트리를 끄고 충전하는 편이 낫다. 켠 채로는 나무가 저절로 어두워진다 \\
-컴퓨터 USB 단자, 5 V 0.5 A 충전기 & 전원 스위치를 끄고 충전한다. 켠 채로 꽂으면 어둡게만 켜지고, 작은 충전기는 쉬었다 켜졌다 할 수 있다 \\
-보조 배터리 & 된다. 다 차서 전류가 줄면 스스로 꺼지는 제품이 있다 \\
-\textbf{안 되는 것} & 9 V나 12 V로 고정된 어댑터, 전압을 올려 주는 PD 트리거 케이블 \\
-\bottomrule
-\end{tabularx}
-
-빈 배터리를 다 채우는 데 6시간쯤 걸린다(3000 mAh, 0.55 A). 빨리 채우는 것보다 배터리가 오래가고 덜 뜨거운 쪽을 골랐다. 같은 까닭으로 \textbf{배터리가 차는 동안에는 밝기가 60\,\%까지만} 올라가고, 거의 차면 저절로 밝아진다.
-
-\textbf{보호 회로가 없는 알맹이 셀을 써도 되게 보드가 두 겹으로 지킨다.}
-
-\begin{tabularx}{\linewidth}{@{}lYY@{}}
-\toprule
- & \textbf{먼저} & \textbf{그것이 안 되면} \\ \midrule
-과방전 & 펌웨어가 3.3 V쯤에서 불을 끄고 잠든다 & 보드의 보호 칩(DW01A)이 2.5 V에서 배터리를 끊는다 \\
-과충전 & 충전 칩(TP4056)이 4.2 V에서 스스로 끝낸다 & 보호 칩이 4.3 V에서 끊는다 \\
-합선, 과전류 & 보호 칩이 0.02초 안에 끊는다 & \\
-거꾸로 끼우기 & Q1과 Q8이 막는다. 충전 중이어도 전기가 흐르지 않는다 & \\
-너무 빈 셀 & 2 V쯤보다 낮은 셀은 Q8이 이어 주지 않아 충전되지 않는다 & 펌웨어가 2시간 동안 2.9 V를 못 넘는 셀을 알려 준다 \\
-펌웨어가 멈춤 & 30초 안에 저절로 다시 켜진다. 다시 켜지는 동안 LED 전원은 꺼진다 & \\
-\textbf{홀더, 전선, 소켓 J2} & \textbf{지켜 주는 것이 없다.} 그래서 핀을 붙이고, 열기 전에 셀부터 뺀다 & \\
-\bottomrule
-\end{tabularx}
-
-스위치를 끄고 두면 0.03 mA만 쓰므로 몇 달을 두어도 과방전되지 않는다. 다만 온도는 재지 않으니 영하나 뜨거운 차 안에서는 충전하지 않는다.
-
-\subsection{펌웨어 넣기 (한 세트에 한 번)}
-
-\begin{enumerate}
-\item 컴퓨터와 받침 보드를 USB-C로 잇고 스위치를 켠다. 조립하기 전 보드만으로 해도 된다.
-\item \texttt{fw} 폴더에서 \texttt{pio run -t upload}를 실행한다. 안 잡히면 EFFECT 버튼을 누른 채 스위치를 켜고 다시 한다.
-\item 다음부터는 휴대폰 페이지에서 \texttt{firmware.bin}을 골라 바꿀 수도 있다.
-\end{enumerate}
-
-\subsection{안 될 때}
-
-\begin{tabularx}{\linewidth}{@{}lY@{}}
-\toprule
-\textbf{증상} & \textbf{볼 것} \\ \midrule
-배터리로 안 켜진다 & USB를 한 번 꽂았다 뺀다. 새 셀을 끼운 직후에는 보호 칩이 이때 깨어나기도 한다. 그래도 USB로만 켜지면 셀이나 핀의 +와 −가 반대이거나, 핀이 덜 꽂혔거나, 셀이 비었다. 반대여도 전기가 흐르지 않아 안전하고, 휴대폰 페이지에는 \textit{배터리가 없거나 +와 −가 반대}라고 나온다 \\
-USB를 꽂아도 배터리가 안 찬다 & 셀이 2 V쯤보다 낮게 죽어 있으면 일부러 충전하지 않는다. 빼서 전압을 재고 버린다 \\
-날개 하나가 안 켜진다 & 그 날개를 뺐다가 끝까지 다시 꽂는다. 다른 자리에 꽂아 보면 날개 문제인지 소켓 문제인지 안다 \\
-날개 한 면이 중간부터 안 켜진다 & 꺼지기 시작한 LED나 바로 아래 LED가 죽었다. 반대쪽 면은 켜져 있다. 날개는 아무 자리에나 꽂히므로, \textbf{꺼진 면이 벽 쪽을 보는 자리로 옮긴다} \\
-오너먼트의 빨강과 초록이 바뀌었다 & 휴대폰 페이지의 설정에 바로잡는 버튼이 있다. 한 번 누르면 기억한다 \\
-밝기가 저절로 낮아진다 & 충전기가 약하거나 배터리가 거의 비었다. 화분 창의 눈금을 보고, 충전기는 5 V 2 A 이상으로 바꾼다 \\
-USB를 꽂아도 빨간 등이 안 켜진다 & 다 찼으면 초록이다. 둘 다 꺼져 있으면 케이블이나 충전기를 바꾼다. 배터리 없이 꽂으면 초록에 빨강이 희미하게 깜빡이는 것이 정상이다 \\
-\bottomrule
-\end{tabularx}
-
+\Need{120mm}
 \section{회로}
 
-\subsection{한눈에 보기}
+\subsection{전체 구성}
 
-\begin{center}
-\resizebox{\linewidth}{!}{%
+USB를 꽂으면 LED는 USB 전원으로 켜지고 배터리는 따로 충전된다. 뽑으면 배터리로 넘어간다. ESP32는 배터리와 USB의 전압을 보면서 전력이 모자라면 밝기를 낮춘다. 받침 보드의 회로도는 부록 \ref{s:sch}에 있다.
+
+\begin{docfig}{전체 구성}{f:block}
+\resizebox{.84\linewidth}{!}{%
 \begin{tikzpicture}[x=1mm,y=1mm,
  bx/.style={draw=#1!75!black,fill=#1!9,rounded corners=1.3mm,line width=.5pt,align=center,inner sep=1mm,font=\footnotesize},
  pw/.style={berry,line width=1.3pt,-{Stealth[length=2.4mm,width=2mm]}}, pl/.style={berry,line width=1.3pt},
@@ -843,17 +312,17 @@ USB를 꽂아도 빨간 등이 안 켜진다 & 다 찼으면 초록이다. 둘 �
  ct/.style={black!55,line width=.6pt,densely dashed,-{Stealth[length=1.9mm,width=1.5mm]}}, cl/.style={black!55,line width=.6pt,densely dashed},
  sm/.style={font=\scriptsize,black!65,align=center}]
 \node[bx=berry,minimum width=25mm,minimum height=14mm] (usb) at (13,88) {\textbf{USB-C} J1\\5 V};
-\node[bx=berry,minimum width=27mm,minimum height=14mm] (d1) at (62,88) {\textbf{D1}\\USB로 나무를 켠다};
+\node[bx=berry,minimum width=27mm,minimum height=14mm] (d1) at (62,88) {\textbf{D1}\\USB 전원};
 \node[bx=base,minimum width=31mm,minimum height=15mm] (chg) at (38,64) {\textbf{충전기} U1\\TP4056, 0.55 A};
 \node[bx=base,minimum width=25mm,minimum height=15mm] (cell) at (13,36) {\textbf{18650 셀}\\홀더에 끼워 J2에};
-\node[bx=base,minimum width=31mm,minimum height=19mm] (prot) at (48,36) {\textbf{배터리 보호}\\U2, Q7: 과방전, 과충전, 합선\\Q1, Q8: 거꾸로 끼움};
-\node[bx=berry,minimum width=24mm,minimum height=14mm] (q2) at (82,64) {\textbf{Q2}\\USB가 없으면\\배터리로};
-\node[bx=berry,minimum width=27mm,minimum height=14mm] (q3) at (121,88) {\textbf{Q3} LED 전원 스위치\\불을 끄면 끊는다};
+\node[bx=base,minimum width=31mm,minimum height=19mm] (prot) at (48,36) {\textbf{배터리 보호}\\U2, Q7: 과방전, 과충전, 합선\\Q1, Q8: 역삽입};
+\node[bx=berry,minimum width=24mm,minimum height=14mm] (q2) at (82,64) {\textbf{Q2}\\USB가 없으면\\배터리 전원};
+\node[bx=berry,minimum width=27mm,minimum height=14mm] (q3) at (121,88) {\textbf{Q3} LED 전원 스위치\\소등 시 차단};
 \node[bx=tree,minimum width=27mm,minimum height=13mm] (w) at (159,90) {\textbf{날개 6장}\\LED 420개};
 \node[bx=tree,minimum width=27mm,minimum height=13mm] (la) at (159,72) {\textbf{랜턴}\\LED 12개};
 \node[bx=tree,minimum width=27mm,minimum height=11mm] (bz) at (159,55) {\textbf{버저} BZ1};
-\node[bx=berry,minimum width=27mm,minimum height=14mm] (ldo) at (121,61) {\textbf{전원 스위치} SW1\\U3: 3.3 V 만들기};
-\node[bx=sig,minimum width=44mm,minimum height=20mm] (esp) at (112,28) {\textbf{두뇌 ESP32-C3} U4\\불빛 계산, 잔량 계산,\\휴대폰 페이지};
+\node[bx=berry,minimum width=27mm,minimum height=14mm] (ldo) at (121,61) {\textbf{전원 스위치} SW1\\U3: 3.3 V 전원};
+\node[bx=sig,minimum width=44mm,minimum height=20mm] (esp) at (112,28) {\textbf{ESP32-C3} U4\\조명 계산, 잔량 계산,\\휴대폰 페이지};
 \node[bx=sig,minimum width=27mm,minimum height=13mm] (ph) at (159,28) {\textbf{휴대폰}\\QR로 연결};
 \node[bx=sig,minimum width=27mm,minimum height=11mm] (bt) at (48,10) {\textbf{버튼} MODE, EFFECT};
 % 전원
@@ -870,21 +339,20 @@ USB를 꽂아도 빨간 등이 안 켜진다 & 다 찼으면 초록이다. 둘 �
 \node[sm,sig,anchor=north west] at (142.6,46.6) {날개 줄 6, 랜턴 줄 1, 버저}; \draw[da,{Stealth[length=2.1mm,width=1.7mm]}-{Stealth[length=2.1mm,width=1.7mm]}] (esp)--node[sm,sig,above=-.3mm]{Wi-Fi}(ph);
 \draw[da] (bt.east)-|(96,18);
 % 제어와 재기
-\draw[cl] (104,38)--(104,74)--(121,74); \draw[ct] (121,74)--(121,81); \node[sm,anchor=east] at (103.6,48) {켜고\\끄기};
-\draw[ct] (76,51)--(76,31)--(90,31); \node[sm,anchor=south west] at (76.3,31) {잔량 재기}; \fill[black!55] (76,51) circle (.7);
-\draw[cl] (.5,85)--(-4,85)--(-4,19)--(72,19)--(72,25); \draw[ct] (72,25)--(90,25); \node[sm,anchor=north west] at (72.3,25) {USB 재기};
+\draw[cl] (104,38)--(104,74)--(121,74); \draw[ct] (121,74)--(121,81); \node[sm,anchor=east] at (103.6,48) {제어};
+\draw[ct] (76,51)--(76,31)--(90,31); \node[sm,anchor=south west] at (76.3,31) {잔량 측정}; \fill[black!55] (76,51) circle (.7);
+\draw[cl] (.5,85)--(-4,85)--(-4,19)--(72,19)--(72,25); \draw[ct] (72,25)--(90,25); \node[sm,anchor=north west] at (72.3,25) {USB 측정};
 % 범례
-\draw[pw] (0,4)--(8,4); \node[sm,anchor=west] at (9,4) {전기}; \draw[da] (0,0)--(8,0); \node[sm,anchor=west] at (9,0) {데이터}; \draw[ct] (0,-4)--(8,-4); \node[sm,anchor=west] at (9,-4) {켜고 끄기, 전압 재기};
+\draw[pw] (0,4)--(8,4); \node[sm,anchor=west] at (9,4) {전원}; \draw[da] (0,0)--(8,0); \node[sm,anchor=west] at (9,0) {데이터}; \draw[ct] (0,-4)--(8,-4); \node[sm,anchor=west] at (9,-4) {제어, 전압 측정};
 \end{tikzpicture}%
 }
-\end{center}
+\end{docfig}
 
-USB를 꽂으면 나무는 USB로 켜지고 셀은 따로 충전된다. USB가 없으면 셀이 나무를 켠다. ESP32가 불빛을 계산해 날개 6장과 랜턴에 데이터를 보내고, 배터리와 USB의 전압을 재서 밝기를 맞춘다.
-
+\Need{85mm}
 \subsection{전원}
 
-\begin{center}
-\resizebox{\linewidth}{!}{%
+\begin{docfig}{전원 회로}{f:power}
+\resizebox{.95\linewidth}{!}{%
 \begin{circuitikz}[line width=.55pt,european resistors,every node/.style={font=\footnotesize},
  ic/.style={draw=black!70,fill=star!10,line width=.6pt}, rail/.style={berry,line width=1pt}, nm/.style={font=\footnotesize\bfseries}, pn/.style={font=\scriptsize,black!65}, net/.style={font=\footnotesize,berry}]
 \ctikzset{bipoles/length=.85cm,tripoles/mos style/arrows,diodes/scale=.75,resistors/scale=.8,capacitors/scale=.8}
@@ -897,11 +365,11 @@ USB를 꽂으면 나무는 USB로 켜지고 셀은 따로 충전된다. USB가 �
 \draw[ic] (4.4,2.5) rectangle (6.6,4.7); \node[nm,align=center] at (5.6,3.75) {충전기 U1\\TP4056}; \node[pn,anchor=north] at (5.8,4.68) {VCC}; \node[pn,anchor=east] at (6.58,3.2) {BAT}; \node[pn,anchor=south] at (5.8,2.5) {PROG};
 \draw (5.8,6.6) to[short,*-] (5.8,4.7); \draw (5.8,2.5) to[R] (5.8,1.3) node[ground,scale=.7]{}; \node[anchor=west,align=left] at (6.0,1.9) {R4 2k\\(0.55 A)};
 \draw (3.9,6.6) to[R,*-] (3.9,5.6) to[leD,color=berry] (3.9,4.3)--(4.4,4.3); \node[anchor=west,align=left,berry] at (4.2,5.35) {D2 빨강\\충전 중};
-\draw (2.95,6.6) to[R,*-] (2.95,5.6) to[leD,color=tree] (2.95,4.3)--(2.95,3.1)--(4.4,3.1); \node[anchor=east,align=right,tree!80!black] at (2.8,4.6) {D16 초록\\다 참};
+\draw (2.95,6.6) to[R,*-] (2.95,5.6) to[leD,color=tree] (2.95,4.3)--(2.95,3.1)--(4.4,3.1); \node[anchor=east,align=right,tree!80!black] at (2.8,4.6) {D16 초록\\충전 완료};
 % D1, Q2
 \draw[rail] (7.9,6.6) to[sD,color=black] (9.5,6.6); \node at (8.7,7.05) {D1 SS34}; \draw[rail] (9.5,6.6)--(13.1,6.6); \node[net,above] at (10.6,6.6) {SYS};
-\node[pmos,bodydiode] (Q2) at (9.6,5.0) {}; \draw (Q2.S)--(9.6,6.6) node[circ]{}; \draw (Q2.D)--(9.6,3.2); \draw[rail] (6.6,3.2)--(9.6,3.2); \node[net,below] at (7.2,3.2) {VBAT}; \draw[rail,-{Stealth}] (8.4,3.2)--(8.4,2.0); \node[circ,berry] at (8.4,3.2) {}; \node[net,align=center] at (8.4,1.55) {배터리 쪽으로\\(아래 그림)};
-\draw (Q2.G)--(7.3,5.0)--(7.3,6.6) node[circ]{}; \draw (7.9,5.0) to[R,*-] (7.9,3.95) node[ground,scale=.6]{}; \node[anchor=west] at (8.05,4.45) {R3 1k}; \node[anchor=west,align=left] at (10.0,5.0) {\textbf{Q2}\\USB가\\꽂히면\\배터리를\\뗀다};
+\node[pmos,bodydiode] (Q2) at (9.6,5.0) {}; \draw (Q2.S)--(9.6,6.6) node[circ]{}; \draw (Q2.D)--(9.6,3.2); \draw[rail] (6.6,3.2)--(9.6,3.2); \node[net,below] at (7.2,3.2) {VBAT}; \draw[rail,-{Stealth}] (8.4,3.2)--(8.4,2.0); \node[circ,berry] at (8.4,3.2) {}; \node[net,align=center] at (8.4,1.55) {배터리 쪽으로\\(그림 \ref{f:bat})};
+\draw (Q2.G)--(7.3,5.0)--(7.3,6.6) node[circ]{}; \draw (7.9,5.0) to[R,*-] (7.9,3.95) node[ground,scale=.6]{}; \node[anchor=west] at (8.05,4.45) {R3 1k}; \node[anchor=west,align=left] at (10.0,5.0) {\textbf{Q2}\\USB 연결 시\\배터리\\분리};
 % Q3
 \node[pmos,bodydiode,rotate=90] (Q3) at (13.9,6.6) {}; \draw[rail] (13.1,6.6)--(Q3.S); \draw[rail] (Q3.D)--(15.9,6.6); \node[net,above] at (15.3,6.6) {VLED}; \node[nm] at (13.9,7.3) {Q3};
 \draw (Q3.G)--(13.9,5.1); \draw (12.9,6.6) to[R,*-] (12.9,5.1)--(13.9,5.1); \node[rotate=90] at (12.55,5.85) {R11 100k}; \draw (13.9,5.1) to[R,*-] (13.9,4.1); \node[anchor=west] at (14.05,4.6) {R12 10k};
@@ -913,19 +381,19 @@ USB를 꽂으면 나무는 USB로 켜지고 셀은 따로 충전된다. USB가 �
 \node[spdt,xscale=-1] (S) at (12.35,.65) {}; \draw (S.in)--(13.1,.65); \draw (S.out 1)--(11.65,0 |- S.out 1)--(11.65,1.55) node[circ]{}; \draw (S.out 2)--(11.65,0 |- S.out 2) node[ground,scale=.6]{}; \node[anchor=north] at (12.7,.2) {SW1 전원 스위치};
 \end{circuitikz}%
 }
-\end{center}
+\end{docfig}
 
-\begin{itemize}
-\item \textbf{충전과 사용을 동시에:} USB를 꽂으면 나무는 USB로 켜지고 배터리는 따로 0.55 A로 찬다. 뽑으면 Q2가 배터리를 바로 잇는다. 스위치를 꺼도 충전된다. 배터리가 없어도 USB로 켜진다.
-\item \textbf{전류:} LED 전체를 0.9 A로 묶었고, 배터리가 차는 동안에는 0.55 A까지만 쓴다. 충전까지 합쳐 1.4 A쯤이라 5 V 2 A 어댑터면 넉넉하다. 약한 충전기에서는 USB 전압이 처지는 것을 보고 저절로 어두워진다.
-\item \textbf{USB-C:} CC1과 CC2에 5.1 kΩ을 따로 달았다. 그래서 C–C 케이블과 PD 충전기도 5 V를 준다. D17이 꽂는 순간 튀는 전압을, U5가 정전기를 막는다. \textbf{U5의 5번 핀은 일부러 비웠다.} 흔히 하듯 USB 전원에 이으면 꽂기 전의 CC 전압이 0.8 V 아래로 눌려, 3 A짜리 PD 충전기가 아무것도 안 꽂힌 줄 알고 전기를 안 준다.
-\item \textbf{LED 전원을 따로 끈다:} LED 칩은 까맣게 있어도 모두 합쳐 0.17 A를 먹는다. 그래서 불이 꺼지면 ESP32가 Q3으로 LED 전원을 끊는다.
-\end{itemize}
+LED는 모두 합쳐 0.9 A를 넘지 않게 펌웨어에서 막았다. 배터리는 0.55 A로 충전하는데, 그동안에는 LED도 0.55 A까지만 쓴다. 회로까지 더하면 USB에서 약 1.4 A를 끌어온다. 전원 스위치를 꺼도 충전은 되고, 배터리 없이 USB만 꽂아도 켜진다.
 
-\subsection{배터리}
+USB-C의 CC1과 CC2에는 5.1 kΩ을 하나씩 달았다. 이 저항이 있어야 C–C 케이블이나 PD 충전기에서도 5 V가 나온다. 정전기 보호 칩 U5의 5번 핀은 일부러 비워 두었다. 보통은 VBUS에 잇는 핀인데, 그러면 CC 전압이 0.8 V 아래로 떨어져서 3 A PD 충전기에서 전원이 나오지 않는다.
 
-\begin{center}
-\resizebox{\linewidth}{!}{%
+LED는 꺼져 있어도 칩이 전류를 쓰고 432개면 0.17 A나 된다. 불을 끄면 ESP32가 Q3으로 LED 전원을 아예 끊는다.
+
+\Need{82mm}
+\subsection{배터리}\label{s:bat}
+
+\begin{docfig}{배터리 회로}{f:bat}
+\resizebox{.9\linewidth}{!}{%
 \begin{circuitikz}[line width=.55pt,european resistors,every node/.style={font=\footnotesize},
  ic/.style={draw=black!70,fill=star!10,line width=.6pt}, rp/.style={berry,line width=1.1pt}, rn/.style={black,line width=1.1pt}, nm/.style={font=\footnotesize\bfseries}, pn/.style={font=\scriptsize,black!65}, net/.style={font=\footnotesize,berry}]
 \ctikzset{bipoles/length=.85cm,tripoles/mos style/arrows,diodes/scale=.75,resistors/scale=.8,capacitors/scale=.8}
@@ -939,27 +407,29 @@ USB를 꽂으면 나무는 USB로 켜지고 셀은 따로 충전된다. USB가 �
 \draw (6.5,5.6) to[short,*-] (6.5,6.6) to[R] (9.1,6.6)--(9.1,5.6) node[circ]{}; \node at (7.8,6.95) {R28 330k}; \node[nm] at (7.15,5.95) {Q1};
 \node[nmos] (Q8) at (7.8,1.75) {}; \draw (Q1.G)--(7.8,4.25) to[R] (7.8,2.75)--(Q8.D); \node[anchor=west] at (8.0,3.45) {R30 10k}; \draw (Q8.S)--(7.8,.2) node[circ]{}; \draw (7.8,4.25) to[R,*-] (9.9,4.25)--(9.9,5.6) node[circ]{}; \node at (8.85,4.6) {R27 330k}; \draw (Q8.G)--(6.4,1.75) to[R] (4.6,1.75)--(4.2,1.75)--(4.2,5.6) node[circ]{}; \node at (5.5,2.15) {R29 330k}; \draw (6.4,1.75) to[R,*-] (6.4,.2) node[circ]{}; \node[anchor=east] at (6.2,.95) {R31 330k}; \node[anchor=west,align=left] at (8.05,1.6) {\textbf{Q8}: 바르게 끼운\\2 V 넘는 셀이면\\Q1을 켠다};
 % - 쪽: Q7
-\node[nmos,bodydiode,rotate=-90] (A) at (12.0,.2) {}; \node[nmos,bodydiode,rotate=-90,yscale=-1] (B) at (14.2,.2) {}; \draw[rn] (2.85,.2)--(A.S); \node[above] at (3.7,.2) {CELL$-$}; \draw[rn] (A.D)--(B.D); \draw[rn] (B.S)--(16.3,.2)--(16.3,0) node[ground]{}; \node[anchor=west] at (16.5,.2) {GND}; \node[align=center] at (11.9,-.85) {\textbf{Q7} (한 몸에 스위치 두 개): 왼쪽이 과방전과 합선, 오른쪽이 과충전을 끊는다};
+\node[nmos,bodydiode,rotate=-90] (A) at (12.0,.2) {}; \node[nmos,bodydiode,rotate=-90,yscale=-1] (B) at (14.2,.2) {}; \draw[rn] (2.85,.2)--(A.S); \node[above] at (3.7,.2) {CELL$-$}; \draw[rn] (A.D)--(B.D); \draw[rn] (B.S)--(16.3,.2)--(16.3,0) node[ground]{}; \node[anchor=west] at (16.5,.2) {GND}; \node[align=center] at (11.9,-.85) {\textbf{Q7} (듀얼 MOSFET): 왼쪽은 과방전과 합선, 오른쪽은 과충전 차단};
 \draw[ic] (11.2,2.1) rectangle (15.0,3.6); \node[nm] at (13.25,3.0) {보호 칩 U2 DW01A}; \node[pn,anchor=south] at (12.0,2.1) {OD}; \node[pn,anchor=south] at (14.2,2.1) {OC}; \node[pn,anchor=north] at (11.7,3.6) {VCC}; \node[pn,anchor=west] at (11.2,2.5) {VSS}; \node[pn,anchor=east] at (15.0,2.6) {CS};
 \draw (A.G)--(12.0,2.1); \draw (B.G)--(14.2,2.1); \draw (11.7,3.6)--(11.7,4.1) to[R,*-] (11.7,5.6) node[circ]{}; \node[anchor=west] at (11.9,4.85) {R7 330}; \draw (11.7,4.1)--(10.9,4.1) to[C] (10.9,2.5); \draw (11.2,2.5)--(10.6,2.5)--(10.6,.2) node[circ]{}; \node[circ] at (10.9,2.5) {}; \node[anchor=east] at (10.8,3.7) {C2}; \draw (15.0,2.6)--(15.6,2.6) to[R] (15.6,.2) node[circ]{}; \node[anchor=west] at (15.75,1.4) {R25 1k};
 \end{circuitikz}%
 }
-\end{center}
+\end{docfig}
 
-\begin{itemize}
-\item \textbf{과방전, 과충전, 합선:} 보호 칩 DW01A가 셀의 전압과 전류를 보다가 2.5 V 아래, 4.3 V 위, 합선이면 Q7로 셀의 −쪽을 끊는다. 보호 회로가 없는 알맹이 셀을 쓸 수 있는 것은 이 칩 덕분이다. 5세트 합쳐 4달러쯤 들었다.
-\item \textbf{거꾸로 끼우기:} 셀이 바르게 들어 있을 때만 Q8이 Q1을 켠다. 반대로 끼우면 충전 중이어도 0.03 mA만 흐른다.
-\item \textbf{너무 빈 셀:} R29와 R31이 셀 전압의 절반을 Q8에 준다. 셀이 2 V쯤보다 낮으면(부품마다 1.1–2.7 V) Q8이 켜지지 않아 충전이 시작되지 않는다. 2 V 아래로 오래 있던 셀은 속이 상해서 다시 채우면 위험하다.
-\item \textbf{R30:} Q1이 고장 나 안에서 붙어 버려도, 셀의 전류가 보호 칩을 피해 Q8로 쏟아지지 못하게 막는다.
-\item \textbf{소켓 J2:} 홀더의 점퍼핀을 그대로 받는 4칸짜리 소켓이다. 가운데 두 칸만 +와 −이고 바깥 두 칸은 비웠다. 같은 극을 두 칸씩 이으면 두 핀을 한쪽에 꽂았을 때 셀이 바로 합선되기 때문이다. 빈칸의 다리도 보드에 납땜되어 소켓을 튼튼하게 잡는다.
-\item \textbf{잔량 재기:} 배터리 전압을 늘 재고(330 kΩ 두 개), 켜진 LED의 전류만큼 처진 것과 충전 중에 올라간 것을 펌웨어가 셈해서 뺀다. 가운데쯤에서는 10\,\% 안팎 틀릴 수 있다.
-\end{itemize}
+보호 회로가 없는 18650 셀을 쓰고 보호는 받침 보드에서 한다. 충전 칩 TP4056이 4.2 V에서 충전을 끝내고, 방전할 때는 펌웨어가 3.3 V쯤에서 불을 끈다. 그래도 셀이 2.5 V 아래로 내려가거나 4.3 V를 넘으면 보호 칩 DW01A가 Q7로 −쪽을 끊는다. 합선되면 0.02초 안에 끊는다.
 
-\subsection{날개의 LED 줄}
+셀을 거꾸로 끼워도 Q1과 Q8이 막아서 충전 중에도 0.03 mA만 흐른다. 극성이 맞아야 Q8이 Q1을 켠다. Q8은 R29와 R31로 반으로 나눈 셀 전압을 받기 때문에 셀이 2 V 아래로 내려가 있어도 켜지지 않는다(부품에 따라 1.1–2.7 V). 그만큼 방전된 셀은 다시 충전하면 위험해서 일부러 막은 것이다. Q1이 단락으로 고장 나면 전류가 보호 칩을 돌아서 Q8로 새기 때문에 R30을 넣었다.
 
-\begin{center}
+J2는 네 칸짜리 소켓이고 가운데 두 칸만 쓴다. 바깥 칸은 비워 두어서 핀을 한쪽으로 몰아 꽂아도 합선되지 않는다.
+
+보호 칩이 받침 보드에 있어서 홀더와 전선, J2에서 생긴 합선은 끊지 못한다. 전선이 달아올라 플라스틱에 불이 붙을 수 있으므로 핀은 꽂은 뒤에 접착한다. \textbf{받침 보드를 들거나 볼트를 풀 때는 먼저 USB를 뽑고, 스위치를 끄고, 셀을 뺀다.}
+
+잔량은 배터리 전압을 재서 어림한다. LED를 켰을 때와 충전할 때 전압이 달라지는 것은 펌웨어가 보정하는데, 그래도 중간쯤에서는 10\,\%까지 틀린다.
+
+\Need{100mm}
+\subsection{날개 LED}
+
+\begin{minipage}[t]{80mm}\vskip0pt
 %@ chain
-\begin{tikzpicture}[x=.60mm,y=.60mm,font=\scriptsize]
+\begin{tikzpicture}[x=.50mm,y=.50mm,font=\scriptsize]
 \fill[tree!88!black] (1.54,156.12)--(3.37,152.03)--(3.51,151.88)--(3.81,151.74)--(10.48,151.05)--(10.83,150.86)--(11.02,150.51)--(11.02,150.18)--(10.86,149.89)--(5.93,145.46)--(5.75,145.24)--(5.68,144.98)--(5.7,144.76)--(7.07,138.35)--(7.08,138.08)--(6.85,137.68)--(6.43,137.51)--(6.1,137.57)--(5.34,137.99)--(4.93,138)--(4.74,137.92)--(4.54,137.73)--(4.42,137.34)--(5.11,133.95)--(5.47,132.56)--(6.26,130.01)--(6.71,128.76)--(7.63,126.62)--(8.72,124.59)--(9.27,123.71)--(10.38,122.24)--(11.71,120.86)--(12.9,119.94)--(13.68,119.48)--(14.42,119.13)--(15.89,118.65)--(16.15,118.43)--(16.31,118.11)--(16.34,117.72)--(15.92,115.55)--(15.65,115.15)--(15.21,114.9)--(14.44,114.73)--(13.75,114.87)--(13.11,115.25)--(12.26,116.07)--(11.93,116.21)--(11.66,116.23)--(11.39,116.16)--(10.84,115.93)--(10.57,115.7)--(10.39,115.29)--(10.4,114.93)--(11.44,111.92)--(12.44,109.7)--(13.56,107.71)--(14.81,105.94)--(16.17,104.41)--(17.57,103.18)--(19.08,102.16)--(19.9,101.73)--(21.39,101.14)--(23.31,100.65)--(23.66,100.38)--(23.83,99.99)--(23.83,99.65)--(23.38,97.37)--(22.91,96.83)--(22.51,96.57)--(21.6,96.19)--(21.08,96.11)--(20.62,96.13)--(19.7,96.42)--(18.87,96.96)--(17.97,97.83)--(17.55,98.08)--(17.28,98.12)--(16.93,98.03)--(15.99,97.54)--(14.91,97.31)--(14.6,97.16)--(14.37,96.89)--(14.27,96.64)--(14.27,96.28)--(14.91,94.57)--(16.11,91.98)--(17.48,89.62)--(18.93,87.61)--(19.74,86.65)--(21.47,84.92)--(23.32,83.48)--(25.13,82.39)--(26.24,81.87)--(28.19,81.18)--(29.34,80.9)--(30.76,80.65)--(31.15,80.35)--(31.33,79.96)--(31.32,79.63)--(30.95,77.57)--(30.81,77.21)--(30.31,76.66)--(29.74,76.24)--(29.1,75.89)--(28.51,75.66)--(27.87,75.52)--(27.26,75.5)--(26.65,75.6)--(26.03,75.8)--(25.37,76.14)--(24.76,76.56)--(23.34,77.89)--(22.85,78.04)--(22.44,77.94)--(21.66,77.41)--(20.53,76.9)--(19.86,76.77)--(18.88,76.79)--(18.54,76.69)--(18.27,76.46)--(18.13,76.23)--(18.07,75.88)--(18.14,75.53)--(19.54,72.42)--(21.05,69.73)--(21.91,68.42)--(22.82,67.17)--(23.78,66.01)--(24.75,64.94)--(26.74,63.08)--(27.85,62.21)--(28.97,61.43)--(30.12,60.73)--(31.35,60.09)--(32.59,59.54)--(34.99,58.74)--(36.37,58.43)--(38.24,58.14)--(38.61,57.9)--(38.83,57.45)--(38.82,57.12)--(38.45,55.04)--(38.3,54.68)--(37.64,53.92)--(36.86,53.33)--(36.08,52.88)--(35.23,52.54)--(34.45,52.36)--(33.66,52.32)--(32.88,52.42)--(32.1,52.66)--(31.31,53.05)--(30.58,53.53)--(29.75,54.2)--(28.7,55.3)--(28.48,55.44)--(28.13,55.51)--(27.7,55.4)--(26.56,54.54)--(25.81,54.11)--(25.03,53.8)--(24.31,53.63)--(23.59,53.58)--(22.36,53.75)--(21.93,53.66)--(21.65,53.44)--(21.47,53.13)--(21.43,52.78)--(21.49,52.51)--(22.24,50.89)--(23.92,47.81)--(24.88,46.32)--(25.87,44.92)--(26.95,43.56)--(28.07,42.29)--(29.22,41.11)--(30.35,40.06)--(31.57,39.06)--(32.87,38.11)--(34.23,37.22)--(35.59,36.46)--(37.01,35.76)--(38.37,35.2)--(39.8,34.7)--(41.32,34.28)--(42.9,33.95)--(45.22,33.64)--(45.65,33.34)--(45.83,32.92)--(45.82,32.61)--(45.41,30.35)--(45.28,30.1)--(44.7,29.41)--(43.93,28.78)--(43.08,28.25)--(42.43,27.95)--(41.75,27.75)--(40.94,27.64)--(40.07,27.71)--(39.39,27.88)--(38.64,28.21)--(37.89,28.65)--(37.22,29.16)--(36.2,30.15)--(35.71,30.34)--(35.19,30.23)--(34.12,29.36)--(33.46,28.95)--(32.76,28.61)--(31.96,28.37)--(31.12,28.28)--(30.47,28.32)--(29.77,28.49)--(28.91,28.85)--(28.17,29.29)--(27.5,29.8)--(26.47,30.79)--(25.98,30.98)--(25.47,30.87)--(24.39,30)--(23.73,29.59)--(23.03,29.25)--(22.24,29.01)--(21.43,28.92)--(20.74,28.96)--(20.05,29.13)--(19.19,29.49)--(18.44,29.93)--(17.77,30.44)--(16.75,31.43)--(16.34,31.61)--(16.08,31.62)--(15.74,31.51)--(14.67,30.64)--(14.01,30.23)--(13.31,29.89)--(12.51,29.65)--(11.77,29.56)--(10.96,29.61)--(10.16,29.82)--(9.42,30.15)--(8.72,30.57)--(7.87,31.21)--(7.63,31.32)--(7.19,31.32)--(6.8,31.12)--(6.59,30.83)--(6.5,30.45)--(6.51,22.76)--(6.73,21.43)--(6.92,20.93)--(7.19,20.46)--(7.74,19.85)--(8.51,19.34)--(9.68,18.88)--(10.84,18.62)--(12.08,18.44)--(14.27,18.27)--(16.01,18.2)--(21.12,18.2)--(21.39,18.15)--(21.64,18.02)--(21.91,17.69)--(22,17.32)--(22,10.08)--(21.94,9.79)--(21.77,9.5)--(21.49,9.29)--(21.22,9.21)--(2.6,9.2)--(2.6,74)--(1.54,75.06)--cycle;
 \draw[sig!55,line width=1pt] (11.69,9.2)--(5.51,38.86);
 \fill[sig] (11.29,3.2) rectangle (12.09,9.2);
@@ -1066,123 +536,332 @@ USB를 꽂으면 나무는 USB로 켜지고 셀은 따로 충전된다. USB가 �
 \fill[star!35] (110.4,148.1) circle (1.1);
 \draw[black!60,line width=.4pt] (110.49,38.86)--(124,38.86) node[anchor=west,inner sep=.6mm,black] {\textbf{D36}};
 \draw[black!60,line width=.4pt] (110.4,148.1)--(124,148.1) node[anchor=west,inner sep=.6mm,black] {\textbf{D70}};
-\draw[sig,line width=1pt,-{Stealth[length=2.4mm]}] (5.51,38.86) to[bend right=14] node[below=1mm,pos=.56,fill=white,inner sep=.5mm] {같은 데이터가 구멍(비아)을 지나 뒷면으로도 간다} (110.49,38.86);
-\node[font=\small\bfseries] at (22,-12) {앞면: 아래에서 별로}; \node[font=\small\bfseries] at (94,-12) {뒷면: 아래에서 별로};
+\draw[sig,line width=1pt,-{Stealth[length=2.4mm]}] (5.51,38.86) to[bend right=14] node[below=1mm,pos=.56,fill=white,inner sep=.5mm] {같은 데이터가 비아를 타고 뒷면으로도 간다} (110.49,38.86);
+\node[font=\footnotesize] at (22,-12) {앞면: 아래에서 별로}; \node[font=\footnotesize] at (94,-12) {뒷면: 아래에서 별로};
 \draw[sig,line width=.5pt] (11.69,3.2)--(11.69,0)--(-2,0) node[anchor=east,inner sep=.5mm] {\textbf{1} 데이터};
 \node[anchor=west] at (21.31,5.2) {\textbf{2, 4} GND, \textcolor{berry}{\textbf{3} VLED}};
 \end{tikzpicture}
 %@ end
-\end{center}
+\figcap{LED가 이어지는 순서. 큰 점이 오너먼트, 작은 점이 꼬마전구}{f:chain}
+\end{minipage}\hfill
+\begin{minipage}[t]{88mm}\vskip0pt\parskip5bp
+앞면은 D1에서 D35까지, 뒷면은 D36에서 D70까지 아래에서 별로 올라간다. 여섯 장이 붙은 판에서는 날개마다 번호가 70씩 밀려서 D420까지 간다. 구리면은 앞이 GND, 뒤가 VLED이고 헤더에서 별까지 저항이 한쪽에 33 mΩ이 안 된다.\par
+꼬마전구 LED는 전원의 55\,\%만 넘으면 High로 읽어서 ESP32의 3.3 V를 바로 이었다. 랜턴 LED는 70\,\%가 필요해서 Q5로 전압을 올린다.\par
+꼬마전구와 오너먼트는 만든 회사가 다르지만 신호 타이밍이 같아서 한 줄에 섞었다. 색 순서만 달라서 오너먼트에는 빨강, 초록, 파랑 순서로 보낸다.\par
+받침의 소켓은 다리가 좌우로 번갈아 나오는데, 어느 쪽부터인지가 제품마다 달라서 양쪽에 다 패드를 만들었다.
+\end{minipage}
+
+\subsection{ESP32와 사용 시간}
+
+\begin{doctable}{ESP32 핀}{L{26mm}L{32mm}Y}{\textbf{GPIO} & \textbf{신호} & \textbf{용도}}
+10, 20, 21, 3, 5, 7 & LED1–LED6 & 날개 소켓 6개(0°, 60°, … 300°). 330 Ω 직렬. SPI 하나로 돌아가며 보내고 초당 146회 \\\RK
+6 & LED7 & 랜턴 12개 \\\RR
+2, 9 & BTN\_MODE, BTN\_FX & 버튼. EFFECT를 누른 채 켜면 펌웨어 쓰기 모드. 절전은 MODE로 깨운다 \\\RR
+8 & BUZZ & 버저. 부팅할 때 High여야 하는 핀이라 풀업을 달았다 \\\RR
+4 & LED\_ON & LED 전원 \\\RR
+0, 1 & VSENSE, VBUS\_S & 배터리 전압(1/2)과 USB 전압(11/21). USB를 꽂아도 절전에서 깬다 \\\RK
+18, 19 & USB\_D−, USB\_D+ & USB-C로 펌웨어 쓰기 \\\RR
+\end{doctable}
+
+3000 mAh 셀로 두 시간 조금 넘게 켜진다. LED가 0.9 A, LED 칩과 회로가 0.25 A를 쓸 때이고, LED를 0.5 A로 낮추면 세 시간을 넘긴다. 배터리가 줄면 LED 전압 3.6 V부터 조금씩 어두워지다가 3.3 V에서 꺼진다.
+
+불을 끄면 20초 뒤에 절전으로 들어가고, 스위치까지 끄면 0.03 mA만 쓴다. 배터리로 켜 놓고 10분 동안 휴대폰을 연결하지 않으면 Wi-Fi도 꺼진다. 집 공유기에 연결해 둔 트리는 켜 둔다. 펌웨어가 멈추면 30초 안에 다시 시작한다.
+
+\section{제작}
+
+\subsection{비용}\label{s:cost}
+
+처음 설계는 5세트에 93만 원이었다. 그중 보드값이 569달러였는데 부품과 조립 방식을 바꿔서 \UsdBoards{}달러까지 내렸다. 지금은 5세트에 \WonAll{}, 한 세트에 \WonOne{}이다. 표 \ref{t:save}에는 큰 것만 적었고, 나머지는 받침 PCB와 세금에서 줄었다.
+
+\begin{doctable}{어디서 얼마나 줄었나\label{t:save}}{L{24mm}L{54mm}YR{26mm}}{\textbf{항목} & \textbf{처음 설계} & \textbf{지금} & \textbf{5세트 차이}}
+LED 2,160개 & Worldsemi V6, 개당 0.058달러 & 다른 회사의 호환품, 0.023–0.032달러 & 71달러 \\\RK
+받침 조립 & Standard. 세팅비 34달러, 부품 25종에 종당 1.5달러 & 부품을 윗면에 모아 Economic으로. \BaseTypes{}종 가운데 \BaseFree{}종은 수수료 없음 & 32달러 \\\RR
+날개 연결 & 카드 에지 슬롯 30개, 손납땜 1,080곳 & 4핀 헤더와 소켓 & 28달러 \\\RR
+표면 처리 & 카드 에지 때문에 금도금 & 무연 HASL & 19달러 \\\RR
+칩 & ESP32-S3, 고급 충전 칩, 앰프 & ESP32-C3, 흔한 충전 칩과 보호 칩 & 26달러 \\\RR
+배송 & DHL 42달러 & UPS 10달러 & 32달러 \\\RR
+회전 모터 & 모터, 드라이버 칩, 톱니, 구슬 & 뺐다 & 9달러, 1만 2천 원 \\\RK
+스피커 & 앰프 칩과 8 Ω 스피커 & 0.2달러짜리 버저 & 2만 원 \\\RR
+\end{doctable}
+
+금도금을 빼면서 보드의 금색 장식이 은색이 되었다. 소리도 버저라서 한 음씩만 난다. 바꾼 LED는 3.5 V부터 제 밝기가 나와서, 배터리가 다 되어 갈 때 처음 설계보다 일찍 어두워진다. LED를 100개씩 빼면 2만 5천 원이 더 줄지만 나무가 비어 보인다.
+
+\begin{doctable}{보드값 (JLCPCB, 5세트)}{L{22mm}YR{16mm}}{\textbf{항목} & \textbf{내용} & \textbf{달러}}
+%@ cost_boards
+날개 PCB & 202 × 174 mm 5판, 무연 HASL, 제조 파일 확인 1.05 & 23.95 \\\RK
+날개 조립 & 양면 세팅 51.5 + 스텐실 16.5 + 납땜 12,720곳 21.8 + 부품 4종 수수료 6.2 + 배치 확인, 포장 1.0 & 97.05 \\\RR
+날개 부품 & 꼬마전구 1,680개 38.1, 오너먼트 LED 420개 13.2, 커패시터 2,100개 3.4, 핀헤더 30개 1.7, 나머지 0.3 & 56.74 \\\RR
+받침 PCB & 99 × 86 mm 5장, 무연 HASL, 제조 파일 확인 1.05 & 6.35 \\\RR
+받침 조립 & 세팅 8.2 + 스텐실 1.6 + 납땜 1,555곳 3.0 + 부품 수수료 30.9(33종 가운데 10종) + 배치 확인, 질소 납땜 1.4 & 45.08 \\\RR
+받침 부품 & ESP32 5개 15.2, 소켓 30개 4.3, 랜턴 LED 60개 3.8, 나머지 11.7 & 35.08 \\\RR\TR
+LED 굽기 & 심사가 끝난 뒤 따로 청구 & 7.94 \\\RR
+소계 & 견적 화면에는 날개 177.74, 받침 86.52 & 272.20 \\\RR
+배송 & UPS. 두 주문을 합쳐 2.9 kg. S.F는 20, FedEx는 28, DHL은 63달러 & 9.80 \\\RR
+부가세 10\% & 150달러를 넘어서 붙는다. 품목에 따라 관세 8\%가 더 붙을 수 있다 & 28.20 \\\RK\TR
+\textbf{합계} &  & \textbf{310} \\\RR
+%@ end
+\end{doctable}
+
+2026-12-05에 주문 파일을 올려서 받은 견적이다. 1달러는 그날 환율에 카드 수수료를 더해 1,350원으로 계산했다. 날개를 양면으로 조립하는 세팅비와 스텐실이 68달러로 제일 크고, 이 돈은 몇 세트를 만들어도 똑같이 든다.
+
+\begin{doctable}{따로 산 것 (5세트)}{L{38mm}R{10mm}YL{13mm}R{16mm}}{\textbf{품목} & \textbf{수량} & \textbf{내용} & \textbf{근거} & \textbf{원}}
+%@ cost_buy
+18650 한 칸 홀더 (점퍼핀) & 5 & 디바이스마트 VLT-BH066. 개당 990원, 배송 2,700원. 크기 75.6 × 21.1 × 18.4 mm, 전선 15 cm & 판매가 & 7,650 \\\RK
+18650 셀 & 5 & 보호 회로가 없는 65 mm짜리 & 있는 것 & 0 \\\RR
+M3 × 10 렌치볼트 & 45 & 한 세트에 9개(금테 4, 기둥 1, 받침단 3, 배터리 뚜껑 1). 머리 지름 5.5 mm, 육각렌치 2.5 mm & 있는 것 & 0 \\\RR
+투명 접착제 & 1 & B-7000 같은 것. 배터리 핀과 헐거운 출력물에 & 어림 & 4,000 \\\RR
+PLA & 1 & 약 1 kg & 어림 & 20,000 \\\RR\TR
+\textbf{합계} &  &  &  & \textbf{31,650} \\\RR\TR
+고무발 & 30 & 선택. 지름 10 mm 이하 & 어림 & (3,000) \\\RK
+USB-C 어댑터 & 5 & 선택. 5 V 2 A 이상. 휴대폰 충전기로도 된다 & 어림 & (35,000) \\\RR
+%@ end
+\end{doctable}
+
+배터리 홀더는 납땜을 안 해도 되게 점퍼핀이 달린 것을 샀다. 보드에 바로 붙이면 셀이 랜턴 빛을 가려서 받침단 아래로 내렸다.
+
+\subsection{JLCPCB 주문}
+
+\url{https://cart.jlcpcb.com/quote}에서 날개와 받침의 견적을 따로 내고, 장바구니에 담아 한꺼번에 결제한다. 표 \ref{t:order}에서 굵은 글씨가 기본값에서 바꾼 것이다.
+
+\begin{doctable}{주문 설정\label{t:order}}{L{40mm}YL{50mm}}{\textbf{항목} & \textbf{날개 (\texttt{hw/Tree/fab})} & \textbf{받침 (\texttt{hw/Base/fab})}}
+Add gerber file & \texttt{Tree\_gerber.zip}(업로드 1–2분) & \texttt{Base\_gerber.zip} \\\RK
+PCB Qty, Different Design & 5, 1 & 5, 1 \\\RR
+Delivery Format & \textbf{Panel by Customer}. Panel Format은 \textbf{Column 6, Row 1} & Single PCB \\\RR
+Surface Finish & \textbf{LeadFree HASL}(기본값 OSP) & \textbf{LeadFree HASL} \\\RR
+Confirm Production file & \textbf{Yes}. 팝업에서 \textbf{Do not confirm automatically}에 체크 & 같음 \\\RR
+PCB Assembly & \textbf{켠다} & \textbf{켠다} \\\RR
+PCBA Type, Side, Qty & \textbf{Standard}, \textbf{Both Sides}, 5 & Economic, Top Side, 5 \\\RR
+틀과 작업 구멍 & Edge Rails/Fiducials: \textbf{Added by Customer} & Tooling holes: \textbf{Added by Customer} \\\RR
+Confirm Parts Placement & \textbf{Yes}. \textbf{Do not confirm automatically}에 체크 & 같음 \\\RR
+Advanced Options의 Bake Components & \textbf{Yes}. 창에 \texttt{Please bake the RGB LEDs: C41413181 and C51933368.} & 선택 불가 \\\RR
+Advanced Options의 Assembly remark & \textbf{Yes}. 표 \ref{t:remark}의 문구 & 같음 \\\RR
+NEXT 두 번, BOM과 CPL & \textbf{Complete File, just proceed with my own files}를 고르고 \texttt{Tree\_BOM.csv}, \texttt{Tree\_CPL.csv} & \texttt{Base\_BOM.csv}, \texttt{Base\_CPL.csv} \\\RR
+부품 화면 & 4종 모두 체크 & 33종 모두 체크 \\\RR
+Product Description & Reserch/Education/DIY 아래의 DIY Hobby Circuit Board & 같음 \\\RK\TR
+예상 견적 & 177.74달러, 2.16 kg & 86.52달러, 0.76 kg \\\RR
+\end{doctable}
+
+\Need{48mm}
+\begin{doctable}{Assembly remark에 넣는 문구\label{t:remark}}{L{12mm}Y}{\textbf{보드} & \textbf{문구}}
+날개 & \ttfamily\footnotesize LED POLARITY: a white silkscreen dot marks the polarity side of each LED, on both sides. C41413181: the side with the green mark is next to the dot. C51933368: the cut corner (pin 3, GND) is next to the dot. No dot (no space), place by CPL: D35, D56, D105, D126, D175, D196, D245, D266, D315, D336, D385, D406. Please check the first panel against the dots. J1-J6: the header pins overhang the board edge by 6 mm on purpose. \\\RR
+받침 & \ttfamily\footnotesize LED POLARITY: D3-D14 (C5378731) are reverse-mount LEDs: the lens goes down into the board hole and shines to the bottom side. The cut-corner lead (pin 3, GND) is next to the white dot. J1, U4, SW1, SW2 and SW3 sit at the board edge on purpose. The opening of J2 faces the square hole. Please solder the four shell tabs of J1. \\\RR
+\end{doctable}
+
+주문할 때마다 파일을 새로 올린다. Projects의 Quotes에 저장해 둔 견적을 열면 조립 종류가 초기화되고 작은 LED 줄의 체크가 풀려서, 그대로 주문하면 LED 1,680개가 빠진 채로 온다.
+
+배송은 기본이 DHL이라서 UPS로 바꾼다. 50달러 넘게 차이 난다. 금액이 150달러를 넘어서 개인통관고유부호도 넣어야 한다. 받기까지는 견적 화면의 기간으로 12–17일이다.
+
+LED 굽기(Bake Components)는 7.94달러이고 심사가 끝난 뒤에 청구된다. \href{https://jlcpcb.com/help/article/common-pcba-after-sales-issues-and-faq}{굽지 않으면 습기 때문에 LED가 죽어도 JLCPCB가 보상하지 않는다}. 지그값 16달러도 견적에는 안 나오고 심사에서 붙을 수 있다. 날개를 낱장으로 떼어 주는 옵션(Depanel)은 떼다가 깨질 수 있다고 해서 고르지 않았다.
+
+결제하고 나면 제작 파일과 부품 배치를 확인해 달라는 메일이 따로 온다. Order History에서 승인해야 제작이 시작된다. 제작 파일에서는 없던 구멍이나 틀이 생기지 않았는지 보고, 배치에서는 다음을 본다.
 
 \begin{itemize}
-\item \textbf{앞뒤 두 줄에 35개씩:} D1–D35가 앞면을, D36–D70이 뒷면을 아래에서 별로 올라간다. 데이터선은 헤더에서 갈라져 비아로 뒷면에도 간다. 두 줄이 같은 신호를 받으므로 앞뒤가 똑같이 켜지고, LED 하나가 죽어도 그 면의 위쪽만 꺼진다. 한 줄이 짧아져 1초에 146번 새로 보낸다. 노란 큰 점이 오너먼트 LED, 작은 점이 꼬마전구이다. 앞면은 GND, 뒷면은 VLED로 채웠고 헤더에서 별까지 저항은 한쪽에 33 mΩ 아래이다. 판에서는 k번째 날개의 번호가 70k씩 커진다(D1–D420).
-\item \textbf{승압 회로가 없다:} 꼬마전구 LED는 신호 문턱이 전원의 55\%라서 ESP32의 3.3 V 신호로 바로 켜진다. 오너먼트는 늘 앞 LED의 신호를 받는다. 문턱이 70\%인 랜턴은 Q5가 신호를 높여 준다.
-\item \textbf{두 LED를 한 줄에:} 꼬마전구와 오너먼트는 회사가 달라도 신호 시간표와 전기 특성이 같은 계열의 칩이다. 오너먼트만 색 순서가 빨강, 초록, 파랑이다.
-\item \textbf{소켓의 패드:} 소켓의 다리는 좌우 번갈아 나오는데 제품마다 시작하는 쪽이 달라서, 보드에는 핀마다 양쪽에 패드를 두었다.
+\item 받침: ESP32의 안테나, USB-C 입구, 배터리 소켓(J2)의 금색 다리가 보드 바깥쪽에 있다. J2의 입구는 네모 구멍 쪽이다.
+\item 받침: U1, U2, U3, U5, Q7은 1번 핀의 점이 보드의 세모와 같은 쪽이고, D1, D15, D17은 줄무늬가 그림 \ref{f:base}와 같은 쪽이다.
+\item 받침: D3–D14가 구멍에 들어가서 흰 뒷면이 위로 보인다.
+\item 날개: 핀헤더의 핀이 보드 아래로 나와 있고, LED 방향이 흰 점과 맞고, 여섯 장이 똑같다.
 \end{itemize}
 
-\subsection{ESP32의 다리와 사용 시간}
+\subsection{부품}
 
-\begin{tabularx}{\linewidth}{@{}llY@{}}
-\toprule
-\textbf{GPIO} & \textbf{신호} & \textbf{용도} \\ \midrule
-10, 20, 21, 3, 5, 7 & LED1–LED6 & 소켓 6개의 데이터 (0°, 60°, … 300°), 330 Ω 직렬, 70개씩. SPI 하나로 차례로 보낸다(1초에 76번) \\
-6 & LED7 & 랜턴 12개 \\
-2, 9 & BTN\_MODE, BTN\_FX & 버튼 2개. EFFECT를 누른 채 켜면 펌웨어 쓰기 모드, 깊이 잠든 트리는 MODE로 깨운다 \\
-8 & BUZZ & 버저. 부팅할 때 높아야 하는 핀이라 풀업이 있다 \\
-4 & LED\_ON & LED 전원 \\
-0, 1 & VSENSE, VBUS\_S & 배터리 전압(1/2)과 USB 전압(11/21). USB를 꽂으면 잠든 트리도 깬다 \\
-18, 19 & USB\_D−, USB\_D+ & USB-C로 펌웨어 쓰기 \\
-\bottomrule
-\end{tabularx}
+저항과 커패시터는 \texttt{Base\_BOM.csv}에 있다. 2026-12-05에 소켓 재고가 738개밖에 없었다. 품절이면 C48641754로 바꾼다.
 
-\textbf{사용 시간.} LED 0.9 A, LED 칩과 회로 0.25 A로 3000 mAh 셀이면 2시간 남짓이다. LED를 0.5 A로 낮추면 3시간이 넘는다. 배터리가 줄면 LED 전압 3.6 V부터 서서히 어두워지다가 3.3 V에서 끈다. \textbf{제한을 0.9 A보다 올리지 않는다.} 배터리로 쓸 때 10분 동안 휴대폰이 없으면 Wi-Fi를 끄고, 불을 끄면 20초 뒤 깊이 잠든다.
+\begin{doctable}{부품 목록}{L{15mm}L{46mm}L{37mm}R{14mm}Y}{\textbf{보드} & \textbf{부품} & \textbf{LCSC} & \textbf{1세트} & \textbf{쓰는 곳}}
+날개 & XL-0807RGBC-2812B-S & C41413181 & 336 & 꼬마전구. 한 색에 5 mA \\\RK
+날개 & GL5050RGB01H-W & C51933368 & 84 & 오너먼트. 한 색에 11.5 mA \\\RR
+날개 & KH-2.54PH-1X4P-L13.5-WT & C20610213 & 6 & J1 핀헤더 \\\RR
+날개, 받침 & 100 nF 0402 & C1525 & 420 + 16 & LED마다 하나씩 \\\RR
+받침 & PM2.54-1x4PLT-H8.5-R & C55218895 & 6 & J3–J8 소켓 \\\RR
+받침 & SK6812MINI-EA & C5378731 & 12 & 랜턴. 한 색에 12 mA \\\RR
+받침 & ESP32-C3-WROOM-02-N4 & C2934560 & 1 & U4 MCU \\\RR
+받침 & TP4056-42-ESOP8 & C16581 & 1 & U1 충전기 \\\RR
+받침 & DW01A / HJ8205 & C351410 / C20069150 & 1, 1 & U2 배터리 보호 칩, Q7 스위치 \\\RR
+받침 & AP2112K-3.3 & C51118 & 1 & U3 3.3 V \\\RR
+받침 & SRV05-4A / SMF6.0A & C20615829 / C19077499 & 1, 1 & U5 USB 정전기 보호, D17 서지 보호 \\\RR
+받침 & AO3401A & C15127 & 3 & Q1 역삽입 보호, Q2 배터리 전원 전환, Q3 LED 전원 \\\RR
+받침 & AO3400A / BSS138 & C20917 / C7420339 & 3, 1 & Q4 LED 전원, Q6 버저, Q8 역삽입 검출, Q5 랜턴 신호 \\\RR
+받침 & SS34 / 1N4148W & C8678 / C81598 & 1, 1 & D1 USB, D15 버저 \\\RR
+받침 & MLT-8530 & C94599 & 1 & BZ1 버저 \\\RR
+받침 & TYPE-C-31-M-12 & C165948 & 1 & J1 USB-C \\\RR
+받침 & HX PM2.54-1x4P WT & C46061768 & 1 & J2 배터리 소켓. 옆으로 꽂는다 \\\RR
+받침 & MSK12C02-HB / TSA002A3512A02 & C431541 / C2888932 & 1, 2 & SW1 전원, SW2·SW3 버튼 \\\RR
+받침 & 10 µF 0805 & C15850 & 9 & 전원별 \\\RK
+받침 & LED 빨강 / 초록 & C2286 / C2297 & 1, 1 & D2 충전 중, D16 충전 완료 \\\RR
+\end{doctable}
 
-\subsection{회로도 원본}
+\subsection{3D 출력}
 
-KiCad 프로젝트(\texttt{hw/Base})의 회로도이다. PDF에서 크게 키워 볼 수 있다.
+P1S에서 0.4 노즐, PLA, 0.16 mm로 뽑는다. 베드는 Textured PEI이고 55도이다. 서포트는 별 덮개에만 들어간다. 그림 창과 이름판은 도중에 필라멘트를 바꿔서 두 색으로 뽑고, 바꾸는 높이(0.52 mm, 0.84 mm)는 3mf에 넣어 두었다. 3mf를 열면 필라멘트 색부터 AMS에 맞춘다. 하나씩 따로 뽑을 때는 \texttt{hw/Print}의 STL을 쓰는데, 눈언덕은 넓은 밑면을, 꼬리표는 QR이 있는 앞면을 바닥에 댄다.
 
-\begin{center}
-\includegraphics[trim=10mm 74mm 184mm 10mm,clip,angle=90,width=\linewidth,height=.86\textheight,keepaspectratio]{../sim/schematic_base.pdf}
-\end{center}
+\begin{doctable}{5세트 출력판 (\texttt{hw/Print/plates\_5sets})}{L{26mm}L{20mm}R{19mm}R{13mm}Y}{\textbf{파일} & \textbf{색} & \textbf{시간} & \textbf{무게} & \textbf{들어 있는 것}}
+%@ plates 5
+\texttt{1\_red\_a} & 빨강 & 6시간 53분 & 147 g & 화분 틀 4, 루돌프 코 5, 선물(빨강) 10 \\\RK
+\texttt{1\_red\_b} & 빨강 & 1시간 38분 & 35 g & 화분 틀 \\\RR
+\texttt{2\_white\_a} & 흰색 & 6시간 38분 & 192 g & 받침단 4, 배터리 뚜껑 2, 중심 기둥 3 \\\RR
+\texttt{2\_white\_b} & 흰색 & 7시간 26분 & 183 g & 받침단, 눈언덕 3, 배터리 뚜껑 2, 중심 기둥 3 \\\RR
+\texttt{2\_white\_c} & 흰색 & 5시간 19분 & 130 g & 눈언덕 2, 반사통 2, 배터리 뚜껑, 중심 기둥, 선물(흰색) 8 \\\RR
+\texttt{2\_white\_d} & 흰색 & 1시간 47분 & 56 g & 반사통 3, 선물(흰색) 2 \\\RR
+\texttt{3\_gold\_a} & 금색 & 3시간 6분 & 84 g & 금테 3, 꼭대기 캡 6, 선물(금색) \\\RR
+\texttt{3\_gold\_b} & 금색 & 3시간 19분 & 74 g & 금테 2, 구슬 32, 스위치 손잡이 7, 꼭대기 캡, 선물(금색) 9 \\\RR
+\texttt{4\_windows\_a} & 흰색 → 검정 & 1시간 48분 & 41 g & 그림 창 12, QR 꼬리표 5 \\\RR
+\texttt{4\_windows\_b} & 흰색 → 검정 & 1시간 23분 & 28 g & 그림 창 18 \\\RR
+\texttt{5\_nameplates} & 빨강 → 금색 & 1시간 17분 & 22 g & 이름판 15, MODE/EFFECT 판 5, ON/OFF 판 5 \\\RR
+\texttt{6\_star} & 흰색 & 2시간 57분 & 40 g & 별 덮개 반쪽 10 \\\RK\TR
+\textbf{합계} & 12판 & \textbf{43시간 31분} & \textbf{1034 g} &  \\\RR
+%@ end
+\end{doctable}
 
-\section{확인한 것과 남은 위험}
+\begin{doctable}{1세트 출력판 (\texttt{hw/Print/plates})}{L{26mm}L{20mm}R{19mm}R{13mm}Y}{\textbf{파일} & \textbf{색} & \textbf{시간} & \textbf{무게} & \textbf{들어 있는 것}}
+%@ plates 1
+\texttt{1\_red} & 빨강 & 1시간 45분 & 36 g & 화분 틀, 루돌프 코, 선물(빨강) 2 \\\RK
+\texttt{2\_white} & 흰색 & 4시간 27분 & 114 g & 받침단, 눈언덕, 반사통, 배터리 뚜껑, 중심 기둥 2, 선물(흰색) 2 \\\RR
+\texttt{3\_gold} & 금색 & 1시간 21분 & 33 g & 금테, 구슬 7, 스위치 손잡이 2, 꼭대기 캡 2, 선물(금색) 2 \\\RR
+\texttt{4\_windows} & 흰색 → 검정 & 40분 & 14 g & 그림 창 6, QR 꼬리표 \\\RR
+\texttt{5\_nameplates} & 빨강 → 금색 & 19분 & 5 g & 이름판 3, MODE/EFFECT 판, ON/OFF 판 \\\RR
+\texttt{6\_star} & 흰색 & 33분 & 8 g & 별 덮개 반쪽 2 \\\RK\TR
+\textbf{합계} & 6판 & \textbf{9시간 5분} & \textbf{211 g} &  \\\RR
+%@ end
+\end{doctable}
 
-\begin{tabularx}{\linewidth}{@{}lY@{}}
-\toprule
-\textbf{확인한 것} & \textbf{결과} \\ \midrule
-회로도 & 두 보드 ERC 0건, 넷리스트를 의도한 연결과 하나씩 대조 \\
-PCB & 받침, 날개, 날개 판 모두 배선 100\%, DRC 0건 \\
-조립 좌표 & CPL대로 JLCPCB 도면을 놓았을 때 우리 패드와 최대 0.07 mm(날개), 0.43 mm(받침의 충전기, 패드 길이 차이) 차이 \\
-전류 길 & 받침에서 가장 큰 전류가 흐를 때 전압 손실 14 mV 아래, 큰 전류는 늘 비아 두 개 이상으로 나뉨 \\
-부품 & 받침의 부품이 모두 싼 조립(Economic)에 쓸 수 있는 것이고 재고가 5세트의 세 배를 넘음 \\
-3D 출력물 & 모든 STL이 닫힌 모형, 보드와 부품과 플러그까지 조립했을 때 겹치는 곳 0곳, 모든 판 슬라이스 성공 \\
-펌웨어 & ESP32-C3용 컴파일 성공. 불빛은 미리보기와 같은 값, 전류 제한을 넘는 장면 없음. 약한 충전기와 배터리가 비는 과정을 PC에서 흉내 내 시험. 계산량은 명령어 흉내로 재서 한 장면에 CPU의 25\% 아래 \\
-조립 순서 & 조립 설명서의 순서대로 부품마다 끼우는 길을 따라가며 겹침을 계산(\texttt{tools/assembly\_check.py}). 부딪히는 곳 0곳. 버튼과 스위치는 눌렀을 때와 밀었을 때의 틈까지 계산 \\
-따로 돌린 검토 1 & 설계 과정을 모르는 다른 AI에게 부품의 방향, 핀 24개의 자리, 전원이 바뀌는 순간을 처음부터 다시 계산하게 했다. 일곱 가지를 고쳤다(USB 고정 다리의 납, USB를 뽑는 순간의 전압, 금테가 가지 끝에 걸림, 소켓 높이 여유, 짧은 버튼, 헐거운 스위치 손잡이, 옛 파일) \\
-따로 돌린 검토 2 & 배터리 보호와 볼트를 바꾼 뒤 전기와 기구를 따로 다시 맡겼다. \textbf{큰 것 두 가지를 고쳤다.} U5의 핀 하나 때문에 큰 PD 충전기가 안 켜질 수 있던 것, 배터리를 거꾸로 끼우고 충전하면 조금씩 잘못 흐르던 것. 그 밖에 USB 전원이 비아 하나로 몰리던 것, 공중에서 찍히기 시작하던 출력물 세 가지(누름쇠, 받침단, 눈언덕), 날개 안쪽에 크게 남던 다리 자국을 고쳤다 \\
-따로 돌린 검토 3 & 배터리를 홀더로 바꾼 뒤 다시 맡겼다. \textbf{주문 전에 꼭 고칠 것 두 가지를 찾아 고쳤다.} 새 소켓의 주문 좌표가 거꾸로 돌아 있던 것, 두 핀을 한쪽 극에 꽂으면 셀이 합선되던 것. 그 밖에 뻑뻑해서 안 닫힐 뻔한 뚜껑, 핀을 꽂을 때 걸리던 기둥 발, 낮은 칸막이를 고쳤다 \\
-따로 돌린 검토 4 & 주문 직전에 \textbf{되돌릴 수 없는 실수}와 \textbf{안전}만 따로 맡겼다. 꼭 고쳐야 할 것은 없었다. 그래도 공짜로 줄일 수 있는 위험을 고쳤다. 판의 다리 폭(JLCPCB 권장 5 mm), LED 방향을 보는 흰 점, 받침 보드의 작업 구멍, 랜턴 창의 모서리 여유, 죽은 셀을 충전하지 않는 회로(저항 세 개), 충전 중 밝기 제한. 이 문서의 LED 그림에서 잘린 모서리가 반대로 그려져 있던 것도 바로잡았다 \\
-따로 돌린 검토 5 & 날개의 LED를 앞뒤 두 줄로 나눈 뒤 다시 맡겼다. 판에서 날개를 떼는 다리 두 개가 공용 데이터선에서 0.35 mm였던 것을 찾았다. 거기에 금이 가면 날개 전체가 꺼지므로, 다리를 데이터선에서 0.8 mm 넘게 떨어뜨렸다. 두 줄로 나눈 회로, 펌웨어의 전류 셈, 배터리 회로의 새 저항, 주문 좌표 140개는 모두 맞았다 \\
-LED 방향 & 예전에 만든 다른 보드에서 LED 하나가 거꾸로 붙어 온 적이 있다. 파일은 맞았고, 보드에 방향 표시가 없어 조립에서 못 잡았다. 그래서 LED 5종 모두 데이터시트, JLCPCB의 부품 도면, 우리 회로와 주문 좌표의 세 곳에서 핀을 하나씩 맞춰 보았다. 거의 모든 LED 옆에 흰 점을 찍고, 조립 메모로 점을 보고 확인해 달라고 적고, 배치 확인을 받는다 \\
-JLCPCB 화면 & 실제로 올려서 날개 4종과 받침 33종이 모두 재고로 잡히는지, 미리보기에서 부품의 1번 핀과 +극이 우리 회로와 같은지 하나씩 보았다 \\
-\bottomrule
-\end{tabularx}
+보드가 오기 전에 끼워 보려고 모형 보드도 만들었다. \texttt{hw/Print/fit\_test}의 \texttt{wing.stl} 두 장과 \texttt{base.stl}이다. 날개가 빡빡하거나 헐거우면 \texttt{tools/print\_parts.py}의 \texttt{core()}에서 홈 여유(0.26 mm)를 바꾼다.
 
-\textbf{실물이 없어 확인하지 못한 것:}
+\subsection{첫 세트를 만들고 바꾼 것}
 
-\begin{enumerate}
-\item \textbf{v2 출력물의 끼우는 느낌.} 스위치와 버튼의 틈은 데이터시트의 크기로 계산한 것이고 실물로 끼워 보지는 않았다. 프린터마다 여유도 조금 다르다. \textbf{조립해 둔 세트를 고치는 판(\texttt{plates\_upgrade})부터 찍어} 확인한 뒤 5세트를 찍는다.
-\item \textbf{소켓의 실제 높이.} 8.5 mm짜리 도면이 공개되어 있지 않아, 같은 제품군의 도면으로 다리까지 8.8 mm로 보고 0.4 mm 여유를 두었다. 보드가 오면 하나를 재 보고, 9.2 mm보다 높으면 기둥 발만 높여 다시 찍는다.
-\item \textbf{두 회사의 LED를 이어 쓰는 것.} 데이터시트의 시간표가 같아서 되는 것이 맞지만 같이 켜 본 적은 없다.
-\item \textbf{싼 LED의 색과 밝기.} 개체마다 조금 다를 수 있다. 색 순서는 휴대폰 페이지에서 바꿀 수 있다.
-\item \textbf{홀더의 실제 크기.} 판매 페이지의 도면(75.6 × 21.1 × 18.4 mm)에 맞추었는데 사진과 도면의 옆벽 모양이 조금 다르다. 0.5 mm까지는 달라도 들어가지만, \textbf{홀더가 오면 재 보고 받침단을 찍는다.}
-\item \textbf{점퍼핀이 꽉 잡히는지.} 소켓과 핀은 같은 2.54 mm 규격이고 3 A까지 쓴다. 빠진 핀이 다른 금속에 닿으면 안 되므로 꽂은 뒤 접착제로 잡아 둔다.
-\item \textbf{충전기마다의 궁합과 열.} 계산으로는 모두 맞지만, 첫 보드가 오면 가진 충전기를 하나씩 꽂아 보고 충전 중에 받침이 뜨겁지 않은지 만져 본다.
-\item \textbf{버저 소리.} 크기와 음색은 들어 봐야 안다. 소리가 거슬리면 휴대폰에서 끈다.
-\item \textbf{랜턴 그림이 얼마나 고르게 비치는지.} LED가 보드 구멍 속에 있어 전보다 빛이 좁게 나온다. 어두우면 밝기를 올린다.
-\item ESP32의 안테나 둘레가 권장보다 좁다. 방 안 거리면 되지만 멀리서는 약할 수 있다.
-\end{enumerate}
+v1으로 첫 세트를 조립해 보고 출력물을 여러 군데 고쳤다. 보드는 그대로이다.
 
-\section{일정}
+꼭대기는 고리 두 조각을 가지 사이에서 맞물리게 했었는데, 지금은 캡 하나를 위에서 눌러 끼운다. 눈언덕은 얇은 조각 여섯 개를 세워서 뽑았더니 휘었고, 얹어만 두는 것이라 고정되지도 않았다. 눕혀서 한 판으로 뽑고 금테의 볼트 네 개로 같이 조이게 바꿨다. 오너먼트마다 씌우던 동그란 덮개는 84개를 하나씩 끼워야 해서 없앴다. 별에만 덮개를 씌우고, 덮개의 턱이 별 보드의 다리에 걸린다.
 
-\textbf{주문은 지금 하는 것이 좋다.} 견적 화면의 기간으로 세면 주문하고 12–17일쯤 뒤에 온다: 심사와 확인 1–2일, 날개 보드 1일, 조립 3–4일, 조립 메모와 굽기 2일, UPS 3–5영업일. 3D 출력은 보드를 기다리는 동안 해도 된다.
+전원 스위치 손잡이는 레버보다 커서 들어가지 않았고, MODE와 EFFECT 조각은 버튼에 닿지 않았다. 둘 다 부품 치수를 다시 보고 새로 그렸다. 손잡이는 금테를 씌운 다음 밖에서 끼우고, 갈래가 레버를 1 mm 문다. 버튼은 판에 달린 얇은 팔이 휘면서 누르고, 팔과 버튼 사이는 0.33 mm이다. 이름판과 선물은 접착하지 않고 눌러서 끼운다.
 
-\begin{tabularx}{\linewidth}{@{}llY@{}}
-\toprule
-\textbf{주문하는 날} & \textbf{도착} & \textbf{크리스마스까지} \\ \midrule
-12/5–12/6 & 12/17–12/21 & 조립하고 나눠 줄 날이 남는다 \\
-12/8 & 12/18–12/24 & 빠듯하다. 배송을 FedEx(2–4일, 19달러쯤 더)로 바꾼다 \\
-12/10 & 12/22–12/28 & 못 맞출 수 있다 \\
-\bottomrule
-\end{tabularx}
+v2는 아직 뽑아 보지 않았다. \texttt{tools/assembly\_check.py}로 조립 순서대로 넣어 봤을 때는 부딪치는 곳이 없었다. 5세트를 뽑기 전에 \texttt{hw/Print/plates\_upgrade}만 뽑아서 첫 세트에 끼워 볼 생각이다. v1 파일은 깃 태그 \texttt{v1.0}에 있다.
 
-\begin{tabularx}{\linewidth}{@{}lY@{}}
-\toprule
-\textbf{때} & \textbf{할 일} \\ \midrule
-주문한 날 & 홀더도 같이 주문 \\
-기다리는 동안 & 확인 메일에 답하기. \texttt{fit\_test}로 끼워 보기, 그림 창 하나 비춰 보기, 홀더가 오면 재 보고 1세트 먼저 출력, 괜찮으면 나머지 출력 \\
-보드가 오면 & 펌웨어 넣기, 조립, 점등 \\
-\bottomrule
-\end{tabularx}
+\subsection{확인한 것}
 
-\section*{파일}
+두 보드 모두 ERC와 DRC를 통과했고, LED 다섯 종류의 핀 번호는 데이터시트와 JLCPCB 부품 도면을 놓고 맞춰 봤다. JLCPCB 도면을 주문 좌표에 올려 보면 패드가 날개에서 0.07 mm, 받침에서 0.43 mm까지 어긋난다. 받침 쪽은 충전 칩인데 도면마다 패드 길이가 달라서 그렇다.
 
-\begin{tabularx}{\linewidth}{@{}lY@{}}
-\toprule
-\texttt{hw/Tree}, \texttt{hw/Base} & KiCad 10 프로젝트(날개, 받침). \texttt{fab} 안에 주문 파일 \\
-\texttt{docs/ChristmaSMTree\_Assembly.pdf} & 조립 설명서 \\
-\texttt{hw/Print} & 3D 프린팅 STL과 출력판 \\
-\texttt{hw/cost.json} & 5세트 비용. \texttt{python tools/cost.py}를 돌리면 지금 가격으로 다시 계산한다 \\
-\texttt{fw} & ESP32-C3 펌웨어 \\
-\texttt{sim/tree\_preview.html} & 움직이는 3D 미리보기. 같은 폴더의 jpg는 이 문서의 그림 \\
-\texttt{tools/geometry.py}, \texttt{lantern.py}, \texttt{songs.py}, \texttt{sign.py} & 나무 모양과 LED 자리, 랜턴 그림, 캐럴 악보, 사인. 여기만 고치면 나머지가 따라온다 \\
-\texttt{tools/doc.py} & 이 문서와 조립 설명서의 표, 비용, 그림 이름표를 지금 파일에 맞게 고치고 PDF를 만든다. 글은 \texttt{docs}의 tex에서 바로 고친다 \\
-\texttt{tools/build\_all.py} & 회로도부터 주문 파일과 비용까지 전부 다시 만들고 검사한다(15분쯤). \texttt{-{}-plates}는 출력판, \texttt{-{}-pictures}는 그림까지. KiCad에서 직접 고친 내용은 덮어쓴다 \\
-\bottomrule
-\end{tabularx}
+조명은 PC에서 돌려서 전류 제한을 넘는 장면이 없는지 봤다. 약한 충전기에 꽂았을 때와 배터리가 끝까지 방전될 때도 PC에서만 해 봤다. 충전기를 종류별로 꽂아 보는 것과 온도 재는 것은 아직 못 했다.
 
-\section*{참고 자료}
+\section{사용}
+
+\subsection{조작}
+
+3D로 뽑은 꼬리표의 QR을 찍거나 Wi-Fi \texttt{ChristmaSMTree}(비밀번호 \texttt{merryxmas})에 연결하면 조종 페이지가 열린다. 안 열리면 \texttt{http://192.168.4.1}로 들어간다. 효과와 캐럴을 고르고, 트리와 창문의 밝기를 따로 맞추고, 매일 불을 켜고 끄거나 캐럴을 틀 시각을 정해 둘 수 있다. Wi-Fi 이름은 다섯 세트가 다 같아서 여러 대가 있으면 한 대씩 켜서 연결한다.
+
+Wi-Fi 탭에서 집 공유기를 고르고 비밀번호를 넣으면 트리가 공유기에 붙고 트리의 Wi-Fi는 꺼진다. 그다음부터는 집 Wi-Fi에 연결된 휴대폰에서 \texttt{http://tree.local}로 연다. Windows에서는 \texttt{http://tree}이다. 트리가 두 대면 나중 것은 \texttt{tree-2}가 된다.
+
+전원 스위치는 밖에서 볼 때 왼쪽이 ON이다. MODE를 짧게 누르면 다음 효과로 넘어가고, 길게 누르면 불이 꺼지거나 켜진다. 꺼져 있을 때는 짧게 눌러도 켜진다. EFFECT를 짧게 누르면 밝기가 네 단계로 바뀌고, 길게 누르면 캐럴이 한 곡 나온다.
+
+효과는 열두 가지이다. ‘꼬마전구’는 작은 LED가 전구색으로 제멋대로 반짝이고, 그동안 오너먼트가 빨강, 금색, 초록으로 천천히 밝아졌다 어두워진다. ‘산타 썰매’는 썰매 행렬이 랜턴을 한 바퀴 돌고, 빨간 코가 나무를 감고 올라가서 별을 켠다. ‘캐럴’은 \Songs{}곡이 있고 가락에 맞춰 오너먼트가 켜진다. ‘따뜻한 점등식’은 아래부터 켜져서 별에서 끝난다. 나머지는 함박눈, 촛불, 반짝이는 우주, 빨간 나선, 내리는 눈, 하얀 숨결, 황금빛 물결, 반딧불이이다.
+
+\subsection{잔량과 충전}
+
+잔량은 화분의 그림 창에 나온다. 창 하나가 두 칸이라 앞쪽 세 장이 왼쪽부터 여섯 칸이다. 뒤쪽도 똑같이 켜진다. 절반이 넘으면 초록, 20\,\%까지는 노랑, 그 아래는 빨강이다.
+
+\begin{docfig}{그림 창에 나오는 잔량}{f:gauge}
+%@ gauge
+\begin{tikzpicture}[x=.275mm,y=.275mm]
+\fill[gg!100!dim] (0,0) rectangle (13.5,25); \fill[gg!100!dim] (31.5,0) rectangle (45,25);
+\shade[left color=gg!100!dim,right color=gg!100!dim] (13.4,0) rectangle (31.6,25);
+\fill[black,even odd rule] (3.75,1.52)--(3.75,3.8)--(0,3.8)--(0,4.2)--(2.38,7.4)--(0.66,7.4)--(2.85,11)--(1.72,11)--(4.5,17)--(7.28,11)--(6.15,11)--(8.34,7.4)--(6.62,7.4)--(9.3,3.8)--(5.25,3.8)--(5.25,1.68)--(15.75,2.99)--(19.12,3.17)--(22.39,3.15)--(21.26,4.02)--(20.5,6.07)--(19.05,5.88)--(17.87,5.88)--(16.71,6.04)--(15.58,6.38)--(13.7,4.11)--(12.93,3.74)--(12.92,3.51)--(12.77,3.32)--(12.47,3.24)--(12.18,3.42)--(11.38,3.11)--(11.05,3.28)--(10.99,3.58)--(11.09,3.78)--(11.97,4.19)--(11.55,5.85)--(11.6,6.16)--(11.77,6.33)--(13.81,7.29)--(11.94,11.43)--(11.1,11.27)--(10.52,11.32)--(10.11,11.51)--(9.93,11.82)--(10.02,12.2)--(10.36,12.6)--(10.9,12.95)--(11.69,13.23)--(11.26,14.39)--(9.97,15.55)--(9.92,15.85)--(10.08,16.04)--(10.33,16.05)--(11.22,15.29)--(11.33,16.7)--(11.5,16.91)--(11.69,16.95)--(11.87,16.88)--(12,16.65)--(11.87,14.71)--(12.39,13.31)--(12.52,13.3)--(12.89,14.59)--(12.35,16.43)--(12.52,16.75)--(12.77,16.77)--(12.96,16.61)--(13.38,15.21)--(14.59,16.42)--(14.83,16.52)--(15.12,16.37)--(15.17,16.11)--(14.63,15.49)--(15.5,15.41)--(15.69,15.25)--(15.72,15)--(15.5,14.79)--(14.04,14.9)--(13.55,14.41)--(13.26,13.4)--(13.97,13.71)--(14.23,13.73)--(14.42,13.62)--(14.42,13.4)--(14.22,13.13)--(13.39,12.63)--(13.37,12.53)--(14.9,10.06)--(15.41,10.13)--(15.95,10.05)--(16.45,9.81)--(16.83,9.47)--(18.52,9.44)--(19.92,9.16)--(20.4,9.41)--(21.04,9.47)--(21.51,9.35)--(21.95,9.07)--(22.21,9.44)--(22.55,9.72)--(22.88,9.83)--(23.17,9.73)--(23.25,9.46)--(23.12,9.02)--(22.8,8.59)--(22.44,8.34)--(22.53,7.58)--(22.23,6.75)--(23.3,5.31)--(25.55,4.6)--(25.76,4.35)--(25.72,4.02)--(25.54,3.84)--(25.3,3.79)--(22.83,4.57)--(21.57,6.18)--(21.33,6.09)--(21.93,4.47)--(23.83,3.08)--(28.12,2.67)--(35.1,1.75)--(35.1,4.16)--(30.24,4.16)--(33.45,8.48)--(31.39,8.48)--(34.03,12.8)--(32.66,12.8)--(36,20)--(39.34,12.8)--(37.97,12.8)--(39.66,10.03)--(41.5,14)--(43.73,9.2)--(42.82,9.2)--(44.57,6.32)--(43.2,6.32)--(45,3.9)--(45,3.44)--(42.1,3.44)--(42.1,1.22)--(45,1.25)--(45,0)--(0,0)--(0,1.25)--cycle (40.9,1.25)--(40.9,3.44)--(37.66,3.44)--(38.2,4.16)--(36.9,4.16)--(36.9,1.54)--cycle (39.2,7.59)--(39.74,8.48)--(38.55,8.48)--cycle (40.18,9.19)--(40.18,9.2)--(40.17,9.2)--cycle (14.68,6.53)--(14.42,6.67)--(12.44,5.72)--(12.74,4.52)--(13.15,4.69)--cycle;
+\fill[gg!100!dim] (47.5,0) rectangle (61,25); \fill[gg!100!dim] (79,0) rectangle (92.5,25);
+\shade[left color=gg!100!dim,right color=gg!100!dim] (60.9,0) rectangle (79.1,25);
+\fill[black,even odd rule] (52,2.78)--(55.38,3.08)--(58.75,3.19)--(61,3.14)--(65.5,2.78)--(75.62,1.5)--(79,1.26)--(81.25,1.21)--(85.75,1.4)--(92.5,2.2)--(92.5,0)--(47.5,0)--(47.5,2.2)--cycle (82,12.25)--(85.47,12.36)--(92.5,13.05)--(92.5,12.15)--(85.52,11.46)--(80.23,11.38)--(76.72,11.59)--(73,11.97)--(72.81,10.31)--(70.12,7.07)--(69.85,6.92)--(68.46,6.82)--(68.46,4.49)--(71.88,4.49)--(74.33,5.6)--(75.03,7.43)--(73.99,8.62)--(73.87,8.97)--(73.97,9.23)--(74.2,9.39)--(74.65,9.32)--(75.95,7.85)--(76.06,7.61)--(76.04,7.35)--(75.16,5.07)--(74.91,4.8)--(72.08,3.53)--(53.94,3.52)--(53.67,3.61)--(53.49,3.82)--(53.54,4.28)--(53.85,4.48)--(57.92,4.49)--(58.55,6.38)--(54.7,7.46)--(54.46,7.63)--(53.16,13.51)--(53.19,13.78)--(54.02,15.24)--(54.15,16.27)--(54.6,17.34)--(55.32,18.22)--(56.19,18.79)--(55.54,20.26)--(55.6,20.65)--(56.03,20.9)--(56.48,20.68)--(57.21,19.09)--(58.08,19.11)--(58.81,18.96)--(59.51,18.66)--(60.42,17.95)--(60.91,17.34)--(61.28,16.64)--(61.51,15.88)--(61.6,15.13)--(61.97,16.02)--(62.37,16.6)--(63.14,17.28)--(63.89,17.62)--(63.72,18.25)--(63.78,18.96)--(63.26,18.88)--(63.06,18.98)--(61.92,21.25)--(61.65,20.89)--(61.25,20.7)--(60.8,20.72)--(60.48,20.89)--(60.25,21.17)--(60.15,21.7)--(60.25,22.04)--(60.55,22.38)--(60.98,22.53)--(61.46,22.45)--(61.67,22.58)--(65.65,22.74)--(65.77,22.64)--(67.75,19.91)--(67.65,19.64)--(67.24,19.54)--(67.5,19)--(67.58,18.43)--(67.9,18.16)--(68.16,17.78)--(68.28,17.06)--(68,16.38)--(67.44,15.91)--(67.52,15.75)--(69.88,15.5)--(71.7,16.16)--(72.03,16.18)--(72.23,16.09)--(72.46,15.71)--(72.35,15.29)--(72.19,15.13)--(71.63,14.92)--(72.91,14.63)--(73.14,14.46)--(73.21,14.22)--(73.09,12.87)--(78.53,12.36)--cycle (60.3,11.97)--(59.54,11.46)--(62.2,11.35)--(61.67,12.38)--(61.42,13.77)--(61.21,13.19)--(60.81,12.53)--cycle (69.9,14.35)--(67.88,14.56)--(67.92,13.48)--(67.79,12.74)--(67.55,12.04)--(67,11.16)--(67.45,11.14)--(69.62,12.59)--(70.69,14.58)--cycle (59.42,6.22)--(58.85,4.49)--(67.58,4.49)--(67.58,6.76)--cycle;
+\fill[gg!100!dim] (95,0) rectangle (108.5,25); \fill[gg!100!dim] (126.5,0) rectangle (140,25);
+\shade[left color=gg!100!dim,right color=gg!100!dim] (108.4,0) rectangle (126.6,25);
+\fill[black,even odd rule] (99.5,2.69)--(108.5,1.53)--(111.88,1.27)--(114.12,1.21)--(116.38,1.25)--(119.75,1.47)--(129.88,2.75)--(133.25,3.06)--(136.62,3.19)--(140,3.1)--(140,0)--(95,0)--(95,3.1)--cycle (99.21,3.85)--(98.99,4.22)--(99.17,4.6)--(101.52,6.33)--(102.2,8.17)--(101.93,8.28)--(100.5,6.43)--(97.78,5.57)--(97.33,5.66)--(97.15,6.09)--(97.32,6.42)--(99.96,7.29)--(101.19,8.92)--(100.98,9.31)--(100.84,9.87)--(100.95,10.73)--(100.33,11.25)--(100.04,11.88)--(95,12.15)--(95,13.05)--(107.81,12.43)--(108.74,12.76)--(109.54,12.68)--(111.28,15.5)--(111.25,15.61)--(110.78,15.82)--(110.3,16.18)--(110.08,16.5)--(110.08,16.75)--(110.29,16.87)--(110.59,16.85)--(111.4,16.49)--(111.06,17.65)--(110.52,18.2)--(108.91,18.06)--(108.63,18.25)--(108.6,18.54)--(108.78,18.75)--(109.84,18.88)--(109.23,19.58)--(109.28,19.87)--(109.53,20.04)--(109.88,19.93)--(111.26,18.56)--(111.74,20.16)--(112.03,20.35)--(112.35,20.22)--(112.42,19.88)--(111.82,17.85)--(112.25,16.38)--(112.39,16.39)--(112.99,17.99)--(112.83,20.12)--(112.92,20.4)--(113.26,20.53)--(113.56,20.32)--(113.72,18.65)--(114.74,19.51)--(115.02,19.5)--(115.2,19.28)--(115.15,18.94)--(113.68,17.63)--(113.18,16.3)--(114.09,15.98)--(114.82,15.47)--(115.14,15.02)--(115.13,14.5)--(114.9,14.27)--(114.37,14.09)--(113.67,14.08)--(112.9,14.25)--(112,12.31)--(121.08,12.28)--(121.37,12.43)--(121.83,12.29)--(128.91,12.49)--(129.74,12.76)--(130.54,12.68)--(132.28,15.5)--(132.25,15.61)--(131.78,15.82)--(131.3,16.18)--(131.08,16.5)--(131.08,16.75)--(131.29,16.87)--(131.59,16.85)--(132.4,16.49)--(132.06,17.65)--(131.52,18.2)--(129.84,18.07)--(129.63,18.25)--(129.63,18.6)--(129.85,18.78)--(130.84,18.88)--(130.23,19.58)--(130.28,19.87)--(130.61,20.05)--(130.88,19.93)--(132.26,18.56)--(132.74,20.16)--(132.96,20.34)--(133.24,20.31)--(133.39,20.16)--(133.44,19.95)--(132.82,17.85)--(133.25,16.38)--(133.39,16.39)--(133.99,17.99)--(133.83,20.2)--(133.98,20.45)--(134.19,20.54)--(134.41,20.49)--(134.59,20.25)--(134.72,18.65)--(135.74,19.51)--(136.02,19.5)--(136.2,19.28)--(136.15,18.94)--(134.68,17.63)--(134.18,16.3)--(135.09,15.98)--(135.7,15.58)--(136.08,15.13)--(136.19,14.69)--(135.99,14.34)--(135.52,14.12)--(134.86,14.07)--(133.9,14.25)--(133.17,12.69)--(140,13.05)--(140,12.15)--(132.74,11.76)--(131.77,9.53)--(134.09,8.44)--(134.29,8.25)--(134.35,7.9)--(133.87,6)--(134.92,5.47)--(134.96,5.05)--(134.63,4.78)--(133.62,5.13)--(133.3,4.92)--(132.95,5.01)--(132.79,5.23)--(132.77,5.49)--(131.9,5.92)--(129.76,8.5)--(128.47,8.12)--(127.14,7.93)--(125.81,7.93)--(124.27,8.18)--(124.16,8.15)--(123.23,5.74)--(120.71,3.88)--(120.29,3.82)--(120.03,4.05)--(120.05,4.47)--(122.52,6.33)--(123.2,8.17)--(122.93,8.28)--(121.65,6.57)--(121.41,6.39)--(118.69,5.55)--(118.26,5.73)--(118.15,6.09)--(118.4,6.48)--(120.96,7.29)--(122.19,8.92)--(121.98,9.31)--(121.84,9.87)--(121.95,10.73)--(121.54,11.02)--(121.24,11.38)--(111.59,11.42)--(110.77,9.53)--(113.09,8.44)--(113.29,8.25)--(113.35,7.9)--(112.87,6)--(113.92,5.47)--(113.99,5.13)--(113.79,4.85)--(113.45,4.78)--(112.62,5.13)--(112.3,4.92)--(111.95,5.01)--(111.79,5.23)--(111.77,5.49)--(110.9,5.92)--(108.76,8.5)--(107.47,8.12)--(106.14,7.93)--(104.81,7.93)--(103.27,8.18)--(103.16,8.15)--(102.23,5.74)--(99.71,3.88)--(99.46,3.79)--cycle (101.5,11.56)--(101.81,11.78)--(101.35,11.81)--cycle (103.77,11.69)--(103.82,11.66)--(103.91,11.69)--cycle (112.34,7.75)--(110.07,8.82)--(109.78,8.67)--(111.53,6.58)--(111.99,6.38)--cycle (133.34,7.75)--(131.07,8.82)--(130.78,8.67)--(132.53,6.58)--(132.99,6.38)--cycle;
+\node[anchor=north,font=\footnotesize] at (70,-0.5) {100\,\%};
+\fill[gg!100!dim] (158,0) rectangle (171.5,25); \fill[gg!100!dim] (189.5,0) rectangle (203,25);
+\shade[left color=gg!100!dim,right color=gg!100!dim] (171.4,0) rectangle (189.6,25);
+\fill[black,even odd rule] (161.75,1.52)--(161.75,3.8)--(158,3.8)--(158,4.2)--(160.38,7.4)--(158.66,7.4)--(160.85,11)--(159.72,11)--(162.5,17)--(165.28,11)--(164.15,11)--(166.34,7.4)--(164.62,7.4)--(167.3,3.8)--(163.25,3.8)--(163.25,1.68)--(173.75,2.99)--(177.12,3.17)--(180.39,3.15)--(179.26,4.02)--(178.5,6.07)--(177.05,5.88)--(175.87,5.88)--(174.71,6.04)--(173.58,6.38)--(171.7,4.11)--(170.93,3.74)--(170.92,3.51)--(170.77,3.32)--(170.47,3.24)--(170.18,3.42)--(169.38,3.11)--(169.05,3.28)--(168.99,3.58)--(169.09,3.78)--(169.97,4.19)--(169.55,5.85)--(169.6,6.16)--(169.77,6.33)--(171.81,7.29)--(169.94,11.43)--(169.1,11.27)--(168.52,11.32)--(168.11,11.51)--(167.93,11.82)--(168.02,12.2)--(168.36,12.6)--(168.9,12.95)--(169.69,13.23)--(169.26,14.39)--(167.97,15.55)--(167.92,15.85)--(168.08,16.04)--(168.33,16.05)--(169.22,15.29)--(169.33,16.7)--(169.5,16.91)--(169.69,16.95)--(169.87,16.88)--(170,16.65)--(169.87,14.71)--(170.39,13.31)--(170.52,13.3)--(170.89,14.59)--(170.35,16.43)--(170.52,16.75)--(170.77,16.77)--(170.96,16.61)--(171.38,15.21)--(172.59,16.42)--(172.83,16.52)--(173.12,16.37)--(173.17,16.11)--(172.63,15.49)--(173.5,15.41)--(173.69,15.25)--(173.72,15)--(173.5,14.79)--(172.04,14.9)--(171.55,14.41)--(171.26,13.4)--(171.97,13.71)--(172.23,13.73)--(172.42,13.62)--(172.42,13.4)--(172.22,13.13)--(171.39,12.63)--(171.37,12.53)--(172.9,10.06)--(173.41,10.13)--(173.95,10.05)--(174.45,9.81)--(174.83,9.47)--(176.52,9.44)--(177.92,9.16)--(178.4,9.41)--(179.04,9.47)--(179.51,9.35)--(179.95,9.07)--(180.21,9.44)--(180.55,9.72)--(180.88,9.83)--(181.17,9.73)--(181.25,9.46)--(181.12,9.02)--(180.8,8.59)--(180.44,8.34)--(180.53,7.58)--(180.23,6.75)--(181.3,5.31)--(183.55,4.6)--(183.76,4.35)--(183.72,4.02)--(183.54,3.84)--(183.3,3.79)--(180.83,4.57)--(179.57,6.18)--(179.33,6.09)--(179.93,4.47)--(181.83,3.08)--(186.12,2.67)--(193.1,1.75)--(193.1,4.16)--(188.24,4.16)--(191.45,8.48)--(189.39,8.48)--(192.03,12.8)--(190.66,12.8)--(194,20)--(197.34,12.8)--(195.97,12.8)--(197.66,10.03)--(199.5,14)--(201.73,9.2)--(200.82,9.2)--(202.57,6.32)--(201.2,6.32)--(203,3.9)--(203,3.44)--(200.1,3.44)--(200.1,1.22)--(203,1.25)--(203,0)--(158,0)--(158,1.25)--cycle (198.9,1.25)--(198.9,3.44)--(195.66,3.44)--(196.2,4.16)--(194.9,4.16)--(194.9,1.54)--cycle (197.2,7.59)--(197.74,8.48)--(196.55,8.48)--cycle (198.18,9.19)--(198.18,9.2)--(198.17,9.2)--cycle (172.68,6.53)--(172.42,6.67)--(170.44,5.72)--(170.74,4.52)--(171.15,4.69)--cycle;
+\fill[gg!100!dim] (205.5,0) rectangle (219,25); \fill[gg!30!dim] (237,0) rectangle (250.5,25);
+\shade[left color=gg!100!dim,right color=gg!30!dim] (218.9,0) rectangle (237.1,25);
+\fill[black,even odd rule] (210,2.78)--(213.38,3.08)--(216.75,3.19)--(219,3.14)--(223.5,2.78)--(233.62,1.5)--(237,1.26)--(239.25,1.21)--(243.75,1.4)--(250.5,2.2)--(250.5,0)--(205.5,0)--(205.5,2.2)--cycle (240,12.25)--(243.47,12.36)--(250.5,13.05)--(250.5,12.15)--(243.52,11.46)--(238.23,11.38)--(234.72,11.59)--(231,11.97)--(230.81,10.31)--(228.12,7.07)--(227.85,6.92)--(226.46,6.82)--(226.46,4.49)--(229.88,4.49)--(232.33,5.6)--(233.03,7.43)--(231.99,8.62)--(231.87,8.97)--(231.97,9.23)--(232.2,9.39)--(232.65,9.32)--(233.95,7.85)--(234.06,7.61)--(234.04,7.35)--(233.16,5.07)--(232.91,4.8)--(230.08,3.53)--(211.94,3.52)--(211.67,3.61)--(211.49,3.82)--(211.54,4.28)--(211.85,4.48)--(215.92,4.49)--(216.55,6.38)--(212.7,7.46)--(212.46,7.63)--(211.16,13.51)--(211.19,13.78)--(212.02,15.24)--(212.15,16.27)--(212.6,17.34)--(213.32,18.22)--(214.19,18.79)--(213.54,20.26)--(213.6,20.65)--(214.03,20.9)--(214.48,20.68)--(215.21,19.09)--(216.08,19.11)--(216.81,18.96)--(217.51,18.66)--(218.42,17.95)--(218.91,17.34)--(219.28,16.64)--(219.51,15.88)--(219.6,15.13)--(219.97,16.02)--(220.37,16.6)--(221.14,17.28)--(221.89,17.62)--(221.72,18.25)--(221.78,18.96)--(221.26,18.88)--(221.06,18.98)--(219.92,21.25)--(219.65,20.89)--(219.25,20.7)--(218.8,20.72)--(218.48,20.89)--(218.25,21.17)--(218.15,21.7)--(218.25,22.04)--(218.55,22.38)--(218.98,22.53)--(219.46,22.45)--(219.67,22.58)--(223.65,22.74)--(223.77,22.64)--(225.75,19.91)--(225.65,19.64)--(225.24,19.54)--(225.5,19)--(225.58,18.43)--(225.9,18.16)--(226.16,17.78)--(226.28,17.06)--(226,16.38)--(225.44,15.91)--(225.52,15.75)--(227.88,15.5)--(229.7,16.16)--(230.03,16.18)--(230.23,16.09)--(230.46,15.71)--(230.35,15.29)--(230.19,15.13)--(229.63,14.92)--(230.91,14.63)--(231.14,14.46)--(231.21,14.22)--(231.09,12.87)--(236.53,12.36)--cycle (218.3,11.97)--(217.54,11.46)--(220.2,11.35)--(219.67,12.38)--(219.42,13.77)--(219.21,13.19)--(218.81,12.53)--cycle (227.9,14.35)--(225.88,14.56)--(225.92,13.48)--(225.79,12.74)--(225.55,12.04)--(225,11.16)--(225.45,11.14)--(227.62,12.59)--(228.69,14.58)--cycle (217.42,6.22)--(216.85,4.49)--(225.58,4.49)--(225.58,6.76)--cycle;
+\fill[gg!0!dim] (253,0) rectangle (266.5,25); \fill[gg!0!dim] (284.5,0) rectangle (298,25);
+\shade[left color=gg!0!dim,right color=gg!0!dim] (266.4,0) rectangle (284.6,25);
+\fill[black,even odd rule] (257.5,2.69)--(266.5,1.53)--(269.88,1.27)--(272.12,1.21)--(274.38,1.25)--(277.75,1.47)--(287.88,2.75)--(291.25,3.06)--(294.62,3.19)--(298,3.1)--(298,0)--(253,0)--(253,3.1)--cycle (257.21,3.85)--(256.99,4.22)--(257.17,4.6)--(259.52,6.33)--(260.2,8.17)--(259.93,8.28)--(258.5,6.43)--(255.78,5.57)--(255.33,5.66)--(255.15,6.09)--(255.32,6.42)--(257.96,7.29)--(259.19,8.92)--(258.98,9.31)--(258.84,9.87)--(258.95,10.73)--(258.33,11.25)--(258.04,11.88)--(253,12.15)--(253,13.05)--(265.81,12.43)--(266.74,12.76)--(267.54,12.68)--(269.28,15.5)--(269.25,15.61)--(268.78,15.82)--(268.3,16.18)--(268.08,16.5)--(268.08,16.75)--(268.29,16.87)--(268.59,16.85)--(269.4,16.49)--(269.06,17.65)--(268.52,18.2)--(266.91,18.06)--(266.63,18.25)--(266.6,18.54)--(266.78,18.75)--(267.84,18.88)--(267.23,19.58)--(267.28,19.87)--(267.53,20.04)--(267.88,19.93)--(269.26,18.56)--(269.74,20.16)--(270.03,20.35)--(270.35,20.22)--(270.42,19.88)--(269.82,17.85)--(270.25,16.38)--(270.39,16.39)--(270.99,17.99)--(270.83,20.12)--(270.92,20.4)--(271.26,20.53)--(271.56,20.32)--(271.72,18.65)--(272.74,19.51)--(273.02,19.5)--(273.2,19.28)--(273.15,18.94)--(271.68,17.63)--(271.18,16.3)--(272.09,15.98)--(272.82,15.47)--(273.14,15.02)--(273.13,14.5)--(272.9,14.27)--(272.37,14.09)--(271.67,14.08)--(270.9,14.25)--(270,12.31)--(279.08,12.28)--(279.37,12.43)--(279.83,12.29)--(286.91,12.49)--(287.74,12.76)--(288.54,12.68)--(290.28,15.5)--(290.25,15.61)--(289.78,15.82)--(289.3,16.18)--(289.08,16.5)--(289.08,16.75)--(289.29,16.87)--(289.59,16.85)--(290.4,16.49)--(290.06,17.65)--(289.52,18.2)--(287.84,18.07)--(287.63,18.25)--(287.63,18.6)--(287.85,18.78)--(288.84,18.88)--(288.23,19.58)--(288.28,19.87)--(288.61,20.05)--(288.88,19.93)--(290.26,18.56)--(290.74,20.16)--(290.96,20.34)--(291.24,20.31)--(291.39,20.16)--(291.44,19.95)--(290.82,17.85)--(291.25,16.38)--(291.39,16.39)--(291.99,17.99)--(291.83,20.2)--(291.98,20.45)--(292.19,20.54)--(292.41,20.49)--(292.59,20.25)--(292.72,18.65)--(293.74,19.51)--(294.02,19.5)--(294.2,19.28)--(294.15,18.94)--(292.68,17.63)--(292.18,16.3)--(293.09,15.98)--(293.7,15.58)--(294.08,15.13)--(294.19,14.69)--(293.99,14.34)--(293.52,14.12)--(292.86,14.07)--(291.9,14.25)--(291.17,12.69)--(298,13.05)--(298,12.15)--(290.74,11.76)--(289.77,9.53)--(292.09,8.44)--(292.29,8.25)--(292.35,7.9)--(291.87,6)--(292.92,5.47)--(292.96,5.05)--(292.63,4.78)--(291.62,5.13)--(291.3,4.92)--(290.95,5.01)--(290.79,5.23)--(290.77,5.49)--(289.9,5.92)--(287.76,8.5)--(286.47,8.12)--(285.14,7.93)--(283.81,7.93)--(282.27,8.18)--(282.16,8.15)--(281.23,5.74)--(278.71,3.88)--(278.29,3.82)--(278.03,4.05)--(278.05,4.47)--(280.52,6.33)--(281.2,8.17)--(280.93,8.28)--(279.65,6.57)--(279.41,6.39)--(276.69,5.55)--(276.26,5.73)--(276.15,6.09)--(276.4,6.48)--(278.96,7.29)--(280.19,8.92)--(279.98,9.31)--(279.84,9.87)--(279.95,10.73)--(279.54,11.02)--(279.24,11.38)--(269.59,11.42)--(268.77,9.53)--(271.09,8.44)--(271.29,8.25)--(271.35,7.9)--(270.87,6)--(271.92,5.47)--(271.99,5.13)--(271.79,4.85)--(271.45,4.78)--(270.62,5.13)--(270.3,4.92)--(269.95,5.01)--(269.79,5.23)--(269.77,5.49)--(268.9,5.92)--(266.76,8.5)--(265.47,8.12)--(264.14,7.93)--(262.81,7.93)--(261.27,8.18)--(261.16,8.15)--(260.23,5.74)--(257.71,3.88)--(257.46,3.79)--cycle (259.5,11.56)--(259.81,11.78)--(259.35,11.81)--cycle (261.77,11.69)--(261.82,11.66)--(261.91,11.69)--cycle (270.34,7.75)--(268.07,8.82)--(267.78,8.67)--(269.53,6.58)--(269.99,6.38)--cycle (291.34,7.75)--(289.07,8.82)--(288.78,8.67)--(290.53,6.58)--(290.99,6.38)--cycle;
+\node[anchor=north,font=\footnotesize] at (228,-0.5) {55\,\%};
+\fill[ga!100!dim] (316,0) rectangle (329.5,25); \fill[ga!80!dim] (347.5,0) rectangle (361,25);
+\shade[left color=ga!100!dim,right color=ga!80!dim] (329.4,0) rectangle (347.6,25);
+\fill[black,even odd rule] (319.75,1.52)--(319.75,3.8)--(316,3.8)--(316,4.2)--(318.38,7.4)--(316.66,7.4)--(318.85,11)--(317.72,11)--(320.5,17)--(323.28,11)--(322.15,11)--(324.34,7.4)--(322.62,7.4)--(325.3,3.8)--(321.25,3.8)--(321.25,1.68)--(331.75,2.99)--(335.12,3.17)--(338.39,3.15)--(337.26,4.02)--(336.5,6.07)--(335.05,5.88)--(333.87,5.88)--(332.71,6.04)--(331.58,6.38)--(329.7,4.11)--(328.93,3.74)--(328.92,3.51)--(328.77,3.32)--(328.47,3.24)--(328.18,3.42)--(327.38,3.11)--(327.05,3.28)--(326.99,3.58)--(327.09,3.78)--(327.97,4.19)--(327.55,5.85)--(327.6,6.16)--(327.77,6.33)--(329.81,7.29)--(327.94,11.43)--(327.1,11.27)--(326.52,11.32)--(326.11,11.51)--(325.93,11.82)--(326.02,12.2)--(326.36,12.6)--(326.9,12.95)--(327.69,13.23)--(327.26,14.39)--(325.97,15.55)--(325.92,15.85)--(326.08,16.04)--(326.33,16.05)--(327.22,15.29)--(327.33,16.7)--(327.5,16.91)--(327.69,16.95)--(327.87,16.88)--(328,16.65)--(327.87,14.71)--(328.39,13.31)--(328.52,13.3)--(328.89,14.59)--(328.35,16.43)--(328.52,16.75)--(328.77,16.77)--(328.96,16.61)--(329.38,15.21)--(330.59,16.42)--(330.83,16.52)--(331.12,16.37)--(331.17,16.11)--(330.63,15.49)--(331.5,15.41)--(331.69,15.25)--(331.72,15)--(331.5,14.79)--(330.04,14.9)--(329.55,14.41)--(329.26,13.4)--(329.97,13.71)--(330.23,13.73)--(330.42,13.62)--(330.42,13.4)--(330.22,13.13)--(329.39,12.63)--(329.37,12.53)--(330.9,10.06)--(331.41,10.13)--(331.95,10.05)--(332.45,9.81)--(332.83,9.47)--(334.52,9.44)--(335.92,9.16)--(336.4,9.41)--(337.04,9.47)--(337.51,9.35)--(337.95,9.07)--(338.21,9.44)--(338.55,9.72)--(338.88,9.83)--(339.17,9.73)--(339.25,9.46)--(339.12,9.02)--(338.8,8.59)--(338.44,8.34)--(338.53,7.58)--(338.23,6.75)--(339.3,5.31)--(341.55,4.6)--(341.76,4.35)--(341.72,4.02)--(341.54,3.84)--(341.3,3.79)--(338.83,4.57)--(337.57,6.18)--(337.33,6.09)--(337.93,4.47)--(339.83,3.08)--(344.12,2.67)--(351.1,1.75)--(351.1,4.16)--(346.24,4.16)--(349.45,8.48)--(347.39,8.48)--(350.03,12.8)--(348.66,12.8)--(352,20)--(355.34,12.8)--(353.97,12.8)--(355.66,10.03)--(357.5,14)--(359.73,9.2)--(358.82,9.2)--(360.57,6.32)--(359.2,6.32)--(361,3.9)--(361,3.44)--(358.1,3.44)--(358.1,1.22)--(361,1.25)--(361,0)--(316,0)--(316,1.25)--cycle (356.9,1.25)--(356.9,3.44)--(353.66,3.44)--(354.2,4.16)--(352.9,4.16)--(352.9,1.54)--cycle (355.2,7.59)--(355.74,8.48)--(354.55,8.48)--cycle (356.18,9.19)--(356.18,9.2)--(356.17,9.2)--cycle (330.68,6.53)--(330.42,6.67)--(328.44,5.72)--(328.74,4.52)--(329.15,4.69)--cycle;
+\fill[ga!0!dim] (363.5,0) rectangle (377,25); \fill[ga!0!dim] (395,0) rectangle (408.5,25);
+\shade[left color=ga!0!dim,right color=ga!0!dim] (376.9,0) rectangle (395.1,25);
+\fill[black,even odd rule] (368,2.78)--(371.38,3.08)--(374.75,3.19)--(377,3.14)--(381.5,2.78)--(391.62,1.5)--(395,1.26)--(397.25,1.21)--(401.75,1.4)--(408.5,2.2)--(408.5,0)--(363.5,0)--(363.5,2.2)--cycle (398,12.25)--(401.47,12.36)--(408.5,13.05)--(408.5,12.15)--(401.52,11.46)--(396.23,11.38)--(392.72,11.59)--(389,11.97)--(388.81,10.31)--(386.12,7.07)--(385.85,6.92)--(384.46,6.82)--(384.46,4.49)--(387.88,4.49)--(390.33,5.6)--(391.03,7.43)--(389.99,8.62)--(389.87,8.97)--(389.97,9.23)--(390.2,9.39)--(390.65,9.32)--(391.95,7.85)--(392.06,7.61)--(392.04,7.35)--(391.16,5.07)--(390.91,4.8)--(388.08,3.53)--(369.94,3.52)--(369.67,3.61)--(369.49,3.82)--(369.54,4.28)--(369.85,4.48)--(373.92,4.49)--(374.55,6.38)--(370.7,7.46)--(370.46,7.63)--(369.16,13.51)--(369.19,13.78)--(370.02,15.24)--(370.15,16.27)--(370.6,17.34)--(371.32,18.22)--(372.19,18.79)--(371.54,20.26)--(371.6,20.65)--(372.03,20.9)--(372.48,20.68)--(373.21,19.09)--(374.08,19.11)--(374.81,18.96)--(375.51,18.66)--(376.42,17.95)--(376.91,17.34)--(377.28,16.64)--(377.51,15.88)--(377.6,15.13)--(377.97,16.02)--(378.37,16.6)--(379.14,17.28)--(379.89,17.62)--(379.72,18.25)--(379.78,18.96)--(379.26,18.88)--(379.06,18.98)--(377.92,21.25)--(377.65,20.89)--(377.25,20.7)--(376.8,20.72)--(376.48,20.89)--(376.25,21.17)--(376.15,21.7)--(376.25,22.04)--(376.55,22.38)--(376.98,22.53)--(377.46,22.45)--(377.67,22.58)--(381.65,22.74)--(381.77,22.64)--(383.75,19.91)--(383.65,19.64)--(383.24,19.54)--(383.5,19)--(383.58,18.43)--(383.9,18.16)--(384.16,17.78)--(384.28,17.06)--(384,16.38)--(383.44,15.91)--(383.52,15.75)--(385.88,15.5)--(387.7,16.16)--(388.03,16.18)--(388.23,16.09)--(388.46,15.71)--(388.35,15.29)--(388.19,15.13)--(387.63,14.92)--(388.91,14.63)--(389.14,14.46)--(389.21,14.22)--(389.09,12.87)--(394.53,12.36)--cycle (376.3,11.97)--(375.54,11.46)--(378.2,11.35)--(377.67,12.38)--(377.42,13.77)--(377.21,13.19)--(376.81,12.53)--cycle (385.9,14.35)--(383.88,14.56)--(383.92,13.48)--(383.79,12.74)--(383.55,12.04)--(383,11.16)--(383.45,11.14)--(385.62,12.59)--(386.69,14.58)--cycle (375.42,6.22)--(374.85,4.49)--(383.58,4.49)--(383.58,6.76)--cycle;
+\fill[ga!0!dim] (411,0) rectangle (424.5,25); \fill[ga!0!dim] (442.5,0) rectangle (456,25);
+\shade[left color=ga!0!dim,right color=ga!0!dim] (424.4,0) rectangle (442.6,25);
+\fill[black,even odd rule] (415.5,2.69)--(424.5,1.53)--(427.88,1.27)--(430.12,1.21)--(432.38,1.25)--(435.75,1.47)--(445.88,2.75)--(449.25,3.06)--(452.62,3.19)--(456,3.1)--(456,0)--(411,0)--(411,3.1)--cycle (415.21,3.85)--(414.99,4.22)--(415.17,4.6)--(417.52,6.33)--(418.2,8.17)--(417.93,8.28)--(416.5,6.43)--(413.78,5.57)--(413.33,5.66)--(413.15,6.09)--(413.32,6.42)--(415.96,7.29)--(417.19,8.92)--(416.98,9.31)--(416.84,9.87)--(416.95,10.73)--(416.33,11.25)--(416.04,11.88)--(411,12.15)--(411,13.05)--(423.81,12.43)--(424.74,12.76)--(425.54,12.68)--(427.28,15.5)--(427.25,15.61)--(426.78,15.82)--(426.3,16.18)--(426.08,16.5)--(426.08,16.75)--(426.29,16.87)--(426.59,16.85)--(427.4,16.49)--(427.06,17.65)--(426.52,18.2)--(424.91,18.06)--(424.63,18.25)--(424.6,18.54)--(424.78,18.75)--(425.84,18.88)--(425.23,19.58)--(425.28,19.87)--(425.53,20.04)--(425.88,19.93)--(427.26,18.56)--(427.74,20.16)--(428.03,20.35)--(428.35,20.22)--(428.42,19.88)--(427.82,17.85)--(428.25,16.38)--(428.39,16.39)--(428.99,17.99)--(428.83,20.12)--(428.92,20.4)--(429.26,20.53)--(429.56,20.32)--(429.72,18.65)--(430.74,19.51)--(431.02,19.5)--(431.2,19.28)--(431.15,18.94)--(429.68,17.63)--(429.18,16.3)--(430.09,15.98)--(430.82,15.47)--(431.14,15.02)--(431.13,14.5)--(430.9,14.27)--(430.37,14.09)--(429.67,14.08)--(428.9,14.25)--(428,12.31)--(437.08,12.28)--(437.37,12.43)--(437.83,12.29)--(444.91,12.49)--(445.74,12.76)--(446.54,12.68)--(448.28,15.5)--(448.25,15.61)--(447.78,15.82)--(447.3,16.18)--(447.08,16.5)--(447.08,16.75)--(447.29,16.87)--(447.59,16.85)--(448.4,16.49)--(448.06,17.65)--(447.52,18.2)--(445.84,18.07)--(445.63,18.25)--(445.63,18.6)--(445.85,18.78)--(446.84,18.88)--(446.23,19.58)--(446.28,19.87)--(446.61,20.05)--(446.88,19.93)--(448.26,18.56)--(448.74,20.16)--(448.96,20.34)--(449.24,20.31)--(449.39,20.16)--(449.44,19.95)--(448.82,17.85)--(449.25,16.38)--(449.39,16.39)--(449.99,17.99)--(449.83,20.2)--(449.98,20.45)--(450.19,20.54)--(450.41,20.49)--(450.59,20.25)--(450.72,18.65)--(451.74,19.51)--(452.02,19.5)--(452.2,19.28)--(452.15,18.94)--(450.68,17.63)--(450.18,16.3)--(451.09,15.98)--(451.7,15.58)--(452.08,15.13)--(452.19,14.69)--(451.99,14.34)--(451.52,14.12)--(450.86,14.07)--(449.9,14.25)--(449.17,12.69)--(456,13.05)--(456,12.15)--(448.74,11.76)--(447.77,9.53)--(450.09,8.44)--(450.29,8.25)--(450.35,7.9)--(449.87,6)--(450.92,5.47)--(450.96,5.05)--(450.63,4.78)--(449.62,5.13)--(449.3,4.92)--(448.95,5.01)--(448.79,5.23)--(448.77,5.49)--(447.9,5.92)--(445.76,8.5)--(444.47,8.12)--(443.14,7.93)--(441.81,7.93)--(440.27,8.18)--(440.16,8.15)--(439.23,5.74)--(436.71,3.88)--(436.29,3.82)--(436.03,4.05)--(436.05,4.47)--(438.52,6.33)--(439.2,8.17)--(438.93,8.28)--(437.65,6.57)--(437.41,6.39)--(434.69,5.55)--(434.26,5.73)--(434.15,6.09)--(434.4,6.48)--(436.96,7.29)--(438.19,8.92)--(437.98,9.31)--(437.84,9.87)--(437.95,10.73)--(437.54,11.02)--(437.24,11.38)--(427.59,11.42)--(426.77,9.53)--(429.09,8.44)--(429.29,8.25)--(429.35,7.9)--(428.87,6)--(429.92,5.47)--(429.99,5.13)--(429.79,4.85)--(429.45,4.78)--(428.62,5.13)--(428.3,4.92)--(427.95,5.01)--(427.79,5.23)--(427.77,5.49)--(426.9,5.92)--(424.76,8.5)--(423.47,8.12)--(422.14,7.93)--(420.81,7.93)--(419.27,8.18)--(419.16,8.15)--(418.23,5.74)--(415.71,3.88)--(415.46,3.79)--cycle (417.5,11.56)--(417.81,11.78)--(417.35,11.81)--cycle (419.77,11.69)--(419.82,11.66)--(419.91,11.69)--cycle (428.34,7.75)--(426.07,8.82)--(425.78,8.67)--(427.53,6.58)--(427.99,6.38)--cycle (449.34,7.75)--(447.07,8.82)--(446.78,8.67)--(448.53,6.58)--(448.99,6.38)--cycle;
+\node[anchor=north,font=\footnotesize] at (386,-0.5) {30\,\%};
+\fill[gr!100!dim] (474,0) rectangle (487.5,25); \fill[gr!0!dim] (505.5,0) rectangle (519,25);
+\shade[left color=gr!100!dim,right color=gr!0!dim] (487.4,0) rectangle (505.6,25);
+\fill[black,even odd rule] (477.75,1.52)--(477.75,3.8)--(474,3.8)--(474,4.2)--(476.38,7.4)--(474.66,7.4)--(476.85,11)--(475.72,11)--(478.5,17)--(481.28,11)--(480.15,11)--(482.34,7.4)--(480.62,7.4)--(483.3,3.8)--(479.25,3.8)--(479.25,1.68)--(489.75,2.99)--(493.12,3.17)--(496.39,3.15)--(495.26,4.02)--(494.5,6.07)--(493.05,5.88)--(491.87,5.88)--(490.71,6.04)--(489.58,6.38)--(487.7,4.11)--(486.93,3.74)--(486.92,3.51)--(486.77,3.32)--(486.47,3.24)--(486.18,3.42)--(485.38,3.11)--(485.05,3.28)--(484.99,3.58)--(485.09,3.78)--(485.97,4.19)--(485.55,5.85)--(485.6,6.16)--(485.77,6.33)--(487.81,7.29)--(485.94,11.43)--(485.1,11.27)--(484.52,11.32)--(484.11,11.51)--(483.93,11.82)--(484.02,12.2)--(484.36,12.6)--(484.9,12.95)--(485.69,13.23)--(485.26,14.39)--(483.97,15.55)--(483.92,15.85)--(484.08,16.04)--(484.33,16.05)--(485.22,15.29)--(485.33,16.7)--(485.5,16.91)--(485.69,16.95)--(485.87,16.88)--(486,16.65)--(485.87,14.71)--(486.39,13.31)--(486.52,13.3)--(486.89,14.59)--(486.35,16.43)--(486.52,16.75)--(486.77,16.77)--(486.96,16.61)--(487.38,15.21)--(488.59,16.42)--(488.83,16.52)--(489.12,16.37)--(489.17,16.11)--(488.63,15.49)--(489.5,15.41)--(489.69,15.25)--(489.72,15)--(489.5,14.79)--(488.04,14.9)--(487.55,14.41)--(487.26,13.4)--(487.97,13.71)--(488.23,13.73)--(488.42,13.62)--(488.42,13.4)--(488.22,13.13)--(487.39,12.63)--(487.37,12.53)--(488.9,10.06)--(489.41,10.13)--(489.95,10.05)--(490.45,9.81)--(490.83,9.47)--(492.52,9.44)--(493.92,9.16)--(494.4,9.41)--(495.04,9.47)--(495.51,9.35)--(495.95,9.07)--(496.21,9.44)--(496.55,9.72)--(496.88,9.83)--(497.17,9.73)--(497.25,9.46)--(497.12,9.02)--(496.8,8.59)--(496.44,8.34)--(496.53,7.58)--(496.23,6.75)--(497.3,5.31)--(499.55,4.6)--(499.76,4.35)--(499.72,4.02)--(499.54,3.84)--(499.3,3.79)--(496.83,4.57)--(495.57,6.18)--(495.33,6.09)--(495.93,4.47)--(497.83,3.08)--(502.12,2.67)--(509.1,1.75)--(509.1,4.16)--(504.24,4.16)--(507.45,8.48)--(505.39,8.48)--(508.03,12.8)--(506.66,12.8)--(510,20)--(513.34,12.8)--(511.97,12.8)--(513.66,10.03)--(515.5,14)--(517.73,9.2)--(516.82,9.2)--(518.57,6.32)--(517.2,6.32)--(519,3.9)--(519,3.44)--(516.1,3.44)--(516.1,1.22)--(519,1.25)--(519,0)--(474,0)--(474,1.25)--cycle (514.9,1.25)--(514.9,3.44)--(511.66,3.44)--(512.2,4.16)--(510.9,4.16)--(510.9,1.54)--cycle (513.2,7.59)--(513.74,8.48)--(512.55,8.48)--cycle (514.18,9.19)--(514.18,9.2)--(514.17,9.2)--cycle (488.68,6.53)--(488.42,6.67)--(486.44,5.72)--(486.74,4.52)--(487.15,4.69)--cycle;
+\fill[gr!0!dim] (521.5,0) rectangle (535,25); \fill[gr!0!dim] (553,0) rectangle (566.5,25);
+\shade[left color=gr!0!dim,right color=gr!0!dim] (534.9,0) rectangle (553.1,25);
+\fill[black,even odd rule] (526,2.78)--(529.38,3.08)--(532.75,3.19)--(535,3.14)--(539.5,2.78)--(549.62,1.5)--(553,1.26)--(555.25,1.21)--(559.75,1.4)--(566.5,2.2)--(566.5,0)--(521.5,0)--(521.5,2.2)--cycle (556,12.25)--(559.47,12.36)--(566.5,13.05)--(566.5,12.15)--(559.52,11.46)--(554.23,11.38)--(550.72,11.59)--(547,11.97)--(546.81,10.31)--(544.12,7.07)--(543.85,6.92)--(542.46,6.82)--(542.46,4.49)--(545.88,4.49)--(548.33,5.6)--(549.03,7.43)--(547.99,8.62)--(547.87,8.97)--(547.97,9.23)--(548.2,9.39)--(548.65,9.32)--(549.95,7.85)--(550.06,7.61)--(550.04,7.35)--(549.16,5.07)--(548.91,4.8)--(546.08,3.53)--(527.94,3.52)--(527.67,3.61)--(527.49,3.82)--(527.54,4.28)--(527.85,4.48)--(531.92,4.49)--(532.55,6.38)--(528.7,7.46)--(528.46,7.63)--(527.16,13.51)--(527.19,13.78)--(528.02,15.24)--(528.15,16.27)--(528.6,17.34)--(529.32,18.22)--(530.19,18.79)--(529.54,20.26)--(529.6,20.65)--(530.03,20.9)--(530.48,20.68)--(531.21,19.09)--(532.08,19.11)--(532.81,18.96)--(533.51,18.66)--(534.42,17.95)--(534.91,17.34)--(535.28,16.64)--(535.51,15.88)--(535.6,15.13)--(535.97,16.02)--(536.37,16.6)--(537.14,17.28)--(537.89,17.62)--(537.72,18.25)--(537.78,18.96)--(537.26,18.88)--(537.06,18.98)--(535.92,21.25)--(535.65,20.89)--(535.25,20.7)--(534.8,20.72)--(534.48,20.89)--(534.25,21.17)--(534.15,21.7)--(534.25,22.04)--(534.55,22.38)--(534.98,22.53)--(535.46,22.45)--(535.67,22.58)--(539.65,22.74)--(539.77,22.64)--(541.75,19.91)--(541.65,19.64)--(541.24,19.54)--(541.5,19)--(541.58,18.43)--(541.9,18.16)--(542.16,17.78)--(542.28,17.06)--(542,16.38)--(541.44,15.91)--(541.52,15.75)--(543.88,15.5)--(545.7,16.16)--(546.03,16.18)--(546.23,16.09)--(546.46,15.71)--(546.35,15.29)--(546.19,15.13)--(545.63,14.92)--(546.91,14.63)--(547.14,14.46)--(547.21,14.22)--(547.09,12.87)--(552.53,12.36)--cycle (534.3,11.97)--(533.54,11.46)--(536.2,11.35)--(535.67,12.38)--(535.42,13.77)--(535.21,13.19)--(534.81,12.53)--cycle (543.9,14.35)--(541.88,14.56)--(541.92,13.48)--(541.79,12.74)--(541.55,12.04)--(541,11.16)--(541.45,11.14)--(543.62,12.59)--(544.69,14.58)--cycle (533.42,6.22)--(532.85,4.49)--(541.58,4.49)--(541.58,6.76)--cycle;
+\fill[gr!0!dim] (569,0) rectangle (582.5,25); \fill[gr!0!dim] (600.5,0) rectangle (614,25);
+\shade[left color=gr!0!dim,right color=gr!0!dim] (582.4,0) rectangle (600.6,25);
+\fill[black,even odd rule] (573.5,2.69)--(582.5,1.53)--(585.88,1.27)--(588.12,1.21)--(590.38,1.25)--(593.75,1.47)--(603.88,2.75)--(607.25,3.06)--(610.62,3.19)--(614,3.1)--(614,0)--(569,0)--(569,3.1)--cycle (573.21,3.85)--(572.99,4.22)--(573.17,4.6)--(575.52,6.33)--(576.2,8.17)--(575.93,8.28)--(574.5,6.43)--(571.78,5.57)--(571.33,5.66)--(571.15,6.09)--(571.32,6.42)--(573.96,7.29)--(575.19,8.92)--(574.98,9.31)--(574.84,9.87)--(574.95,10.73)--(574.33,11.25)--(574.04,11.88)--(569,12.15)--(569,13.05)--(581.81,12.43)--(582.74,12.76)--(583.54,12.68)--(585.28,15.5)--(585.25,15.61)--(584.78,15.82)--(584.3,16.18)--(584.08,16.5)--(584.08,16.75)--(584.29,16.87)--(584.59,16.85)--(585.4,16.49)--(585.06,17.65)--(584.52,18.2)--(582.91,18.06)--(582.63,18.25)--(582.6,18.54)--(582.78,18.75)--(583.84,18.88)--(583.23,19.58)--(583.28,19.87)--(583.53,20.04)--(583.88,19.93)--(585.26,18.56)--(585.74,20.16)--(586.03,20.35)--(586.35,20.22)--(586.42,19.88)--(585.82,17.85)--(586.25,16.38)--(586.39,16.39)--(586.99,17.99)--(586.83,20.12)--(586.92,20.4)--(587.26,20.53)--(587.56,20.32)--(587.72,18.65)--(588.74,19.51)--(589.02,19.5)--(589.2,19.28)--(589.15,18.94)--(587.68,17.63)--(587.18,16.3)--(588.09,15.98)--(588.82,15.47)--(589.14,15.02)--(589.13,14.5)--(588.9,14.27)--(588.37,14.09)--(587.67,14.08)--(586.9,14.25)--(586,12.31)--(595.08,12.28)--(595.37,12.43)--(595.83,12.29)--(602.91,12.49)--(603.74,12.76)--(604.54,12.68)--(606.28,15.5)--(606.25,15.61)--(605.78,15.82)--(605.3,16.18)--(605.08,16.5)--(605.08,16.75)--(605.29,16.87)--(605.59,16.85)--(606.4,16.49)--(606.06,17.65)--(605.52,18.2)--(603.84,18.07)--(603.63,18.25)--(603.63,18.6)--(603.85,18.78)--(604.84,18.88)--(604.23,19.58)--(604.28,19.87)--(604.61,20.05)--(604.88,19.93)--(606.26,18.56)--(606.74,20.16)--(606.96,20.34)--(607.24,20.31)--(607.39,20.16)--(607.44,19.95)--(606.82,17.85)--(607.25,16.38)--(607.39,16.39)--(607.99,17.99)--(607.83,20.2)--(607.98,20.45)--(608.19,20.54)--(608.41,20.49)--(608.59,20.25)--(608.72,18.65)--(609.74,19.51)--(610.02,19.5)--(610.2,19.28)--(610.15,18.94)--(608.68,17.63)--(608.18,16.3)--(609.09,15.98)--(609.7,15.58)--(610.08,15.13)--(610.19,14.69)--(609.99,14.34)--(609.52,14.12)--(608.86,14.07)--(607.9,14.25)--(607.17,12.69)--(614,13.05)--(614,12.15)--(606.74,11.76)--(605.77,9.53)--(608.09,8.44)--(608.29,8.25)--(608.35,7.9)--(607.87,6)--(608.92,5.47)--(608.96,5.05)--(608.63,4.78)--(607.62,5.13)--(607.3,4.92)--(606.95,5.01)--(606.79,5.23)--(606.77,5.49)--(605.9,5.92)--(603.76,8.5)--(602.47,8.12)--(601.14,7.93)--(599.81,7.93)--(598.27,8.18)--(598.16,8.15)--(597.23,5.74)--(594.71,3.88)--(594.29,3.82)--(594.03,4.05)--(594.05,4.47)--(596.52,6.33)--(597.2,8.17)--(596.93,8.28)--(595.65,6.57)--(595.41,6.39)--(592.69,5.55)--(592.26,5.73)--(592.15,6.09)--(592.4,6.48)--(594.96,7.29)--(596.19,8.92)--(595.98,9.31)--(595.84,9.87)--(595.95,10.73)--(595.54,11.02)--(595.24,11.38)--(585.59,11.42)--(584.77,9.53)--(587.09,8.44)--(587.29,8.25)--(587.35,7.9)--(586.87,6)--(587.92,5.47)--(587.99,5.13)--(587.79,4.85)--(587.45,4.78)--(586.62,5.13)--(586.3,4.92)--(585.95,5.01)--(585.79,5.23)--(585.77,5.49)--(584.9,5.92)--(582.76,8.5)--(581.47,8.12)--(580.14,7.93)--(578.81,7.93)--(577.27,8.18)--(577.16,8.15)--(576.23,5.74)--(573.71,3.88)--(573.46,3.79)--cycle (575.5,11.56)--(575.81,11.78)--(575.35,11.81)--cycle (577.77,11.69)--(577.82,11.66)--(577.91,11.69)--cycle (586.34,7.75)--(584.07,8.82)--(583.78,8.67)--(585.53,6.58)--(585.99,6.38)--cycle (607.34,7.75)--(605.07,8.82)--(604.78,8.67)--(606.53,6.58)--(606.99,6.38)--cycle;
+\node[anchor=north,font=\footnotesize] at (544,-0.5) {5\,\%};
+\end{tikzpicture}
+%@ end
+\end{docfig}
+
+불을 켤 때, USB를 꽂을 때, EFFECT를 짧게 누를 때 3초씩 보인다. 불이 꺼진 채로 USB를 꽂으면 화분만 10초 켜진다. 15\,\% 아래면 가운데 창이 4초마다 빨갛게 밝아지고, 다 쓰면 별만 가끔 빨갛게 깜빡인다. 휴대폰에는 퍼센트와 남은 시간이 나온다.
+
+USB 포트 옆의 표시등이 빨강이면 충전 중, 초록이면 끝난 것이다. 3000 mAh면 여섯 시간쯤 걸리고, 그동안 밝기는 60\,\%까지이다.
+
+휴대폰 충전기는 대부분 쓸 수 있다. PD, QC, AFC 고속 충전기에 꽂아도 5 V만 들어온다. 9 V나 12 V로 고정된 어댑터와 PD 트리거 케이블은 쓰면 안 된다. 1 A 이하 충전기나 컴퓨터 USB로 충전할 때는 트리를 끈다. 켜 두면 어둡거나 깜빡인다.
+
+\subsection{조심할 것}
+
+배터리 온도를 재는 부품이 없어서 영하이거나 뜨거운 곳에서는 충전하지 않는다. 첫 충전은 끝날 때까지 지켜본다. 가득 찬 셀을 빼서 일주일 뒤에 재 봤을 때 4.10 V 아래로 내려가 있으면 안에서 전기가 새는 셀이다. 2시간을 충전해도 2.9 V를 넘지 못하면 휴대폰 페이지에 “배터리가 상했어요”가 뜬다. 둘 다 빼서 버린다. 몇 달 둔 트리는 셀 전압부터 잰다.
+
+PLA는 55도쯤에서 물러진다. 금속 장식과 스프레이 눈은 보드를 합선시킬 수 있다. 구슬은 아이가 삼킬 수 있는 크기라서, 아이가 있는 집에 줄 세트는 구슬을 접착한다. 택배로 보낼 때는 셀을 뺀다. 선물할 때는 그림 \ref{f:card}의 카드를 같이 넣는다.
+
+\begin{docfig}{선물할 때 같이 넣는 카드}{f:card}
+\begin{tikzpicture}
+\node[draw=tree,line width=1.2pt,rounded corners=2mm,inner sep=4mm,text width=150mm,align=left,font=\small] (c) {%
+{\Large\bfseries Christma\textcolor{berry}{S}\textcolor{tree}{MT}ree}\hfill{\color{gray}메리 크리스마스! Taeraemon}\\[2mm]
+\textbf{켜기} \; 금테의 스위치를 ON 쪽으로 밀어 주세요. MODE를 누르면 효과가, EFFECT를 누르면 밝기가 바뀌어요. EFFECT를 길게 누르면 캐럴이 나와요.\\[.8mm]
+\textbf{휴대폰} \; Wi-Fi \texttt{ChristmaSMTree}, 비밀번호 \texttt{merryxmas}\\[.8mm]
+\textbf{충전} \; 휴대폰 충전기(5 V 2 A)와 USB-C 케이블로 하면 돼요. 빨간불은 충전 중, 초록불은 다 된 거예요. 자는 동안에는 충전하지 말고, 이불 위 말고 딱딱한 바닥에 놓아 주세요. 아주 추운 곳이나 뜨거운 차 안에서도 하지 마세요. 12시간이 지나도 빨간불이거나 바닥이 뜨거우면 뽑고 저한테 알려 주세요.\\[.8mm]
+\textbf{조심} \; 작은 구슬이 있어서 아기나 강아지, 고양이가 닿지 않는 곳에 놓아 주세요. 촛불, 난로, 햇볕, 물을 피하고 금속 장식은 걸지 마세요.\\[.8mm]
+\textbf{떨어뜨리거나 젖었을 때} \; 충전기를 뽑고 스위치를 끈 다음, 2.5 mm 육각렌치로 바닥 뚜껑을 열어서 배터리를 빼 주세요. 쉭 소리나 냄새, 연기가 나면 만지지 말고 떨어져서 119에 전화하세요.\\[.8mm]
+\textbf{크리스마스가 지나면} \; 반쯤 충전해서 끄고, 배터리는 빼서 양 끝에 테이프를 붙여 두세요.};
+\draw[dashed,black!35] ([xshift=-2mm,yshift=2mm]c.north west) rectangle ([xshift=2mm,yshift=-2mm]c.south east);
+\end{tikzpicture}
+\end{docfig}
+
+\subsection{펌웨어 올리기}
+
+받침 보드를 USB-C로 컴퓨터에 꽂고 스위치를 켠 다음 \texttt{fw} 폴더에서 \texttt{pio run -t upload}를 돌린다. 보드가 안 잡히면 EFFECT를 누른 채 스위치를 켜고 다시 돌린다.
+
+\subsection{안 될 때}
+
+\begin{doctable}{증상별로 볼 것}{L{48mm}Y}{\textbf{증상} & \textbf{볼 것}}
+배터리로 안 켜짐 & USB를 한 번 꽂았다 뺀다. 새 셀을 끼운 직후에는 보호 칩이 이렇게 해야 풀릴 때가 있다. 그래도 안 되면 셀이나 핀이 거꾸로이거나, 핀이 덜 꽂혔거나, 셀이 방전된 것이다. 거꾸로이면 휴대폰 페이지에 “배터리가 없거나 +와 −가 반대”라고 나온다 \\\RK
+USB를 꽂아도 충전이 안 됨 & 셀을 빼서 전압을 잰다. 2 V 아래이면 충전이 안 되게 막아 두었다(\ref{s:bat}절). 2.5 V 아래인 셀은 버린다 \\\RR
+충전 표시등이 꺼져 있음 & 케이블이나 충전기를 바꿔 본다. 배터리 없이 꽂으면 초록불에 빨간불이 희미하게 깜빡인다 \\\RR
+날개 하나가 안 켜짐 & 끝까지 다시 꽂는다. 그래도 안 되면 다른 자리에 꽂아 본다. 거기서 켜지면 소켓이 문제이다 \\\RR
+날개 한 면이 중간부터 안 켜짐 & 꺼지기 시작하는 LED나 바로 아래 LED가 죽었다. 그 면이 벽을 보게 옮겨 꽂는다 \\\RK
+밝기가 저절로 낮아짐 & 충전기가 약하거나 배터리가 거의 비었다. 충전기는 5 V 2 A 이상을 쓴다 \\\RR
+\end{doctable}
+
+\appendix
+\renewcommand\thesection{\Alph{section}}
+
+\section{파일}
+
+\begin{doctable}{저장소의 파일}{L{72mm}Y}{\textbf{파일} & \textbf{내용}}
+\texttt{hw/Tree}, \texttt{hw/Base} & 날개와 받침의 KiCad 10 프로젝트. 주문 파일은 \texttt{fab}에 있다 \\\RK
+\texttt{hw/Print} & 3D 출력물의 STL과 출력판 \\\RR
+\texttt{hw/cost.json} & 5세트 비용. \texttt{python tools/cost.py}를 돌리면 지금 가격으로 다시 계산한다 \\\RR
+\texttt{fw} & ESP32-C3 펌웨어 \\\RR
+\texttt{sim/tree\_preview.html} & 브라우저로 여는 3D 미리보기. 같은 폴더의 jpg는 이 문서의 그림이다 \\\RR
+\texttt{tools/geometry.py}, \texttt{lantern.py}, \texttt{songs.py}, \texttt{sign.py} & 나무 모양과 LED 위치, 랜턴 그림, 캐럴 악보, 사인. 다른 파일은 모두 여기서 만들어진다 \\\RR
+\texttt{tools/doc.py} & 두 문서의 표와 그림 이름표를 새로 채우고 PDF를 만든다. 글은 \texttt{docs}의 tex에서 고친다 \\\RK
+\texttt{tools/build\_all.py} & 회로도부터 주문 파일, 비용까지 모두 다시 만들고 검사한다(약 15분). KiCad에서 손으로 고친 것은 지워진다. \texttt{-{}-plates}를 붙이면 출력판, \texttt{-{}-pictures}를 붙이면 그림까지 만든다 \\\RR
+\end{doctable}
+
+\section{참고 자료}
 
 \begin{itemize}
 \item 부품: \href{https://jlcpcb.com/partdetail/C41413181}{XL-0807RGBC-2812B-S}, \href{https://jlcpcb.com/partdetail/C51933368}{GL5050RGB01H-W}, \href{https://jlcpcb.com/partdetail/C5378731}{SK6812MINI-EA}, \href{https://jlcpcb.com/partdetail/C2934560}{ESP32-C3-WROOM-02}, \href{https://jlcpcb.com/partdetail/C16581}{TP4056}, \href{https://jlcpcb.com/partdetail/C20610213}{핀헤더}, \href{https://jlcpcb.com/partdetail/C55218895}{날개 소켓}, \href{https://jlcpcb.com/partdetail/C46061768}{배터리 소켓}. 데이터시트는 각 페이지에 있다
@@ -1190,4 +869,12 @@ JLCPCB 화면 & 실제로 올려서 날개 4종과 받침 33종이 모두 재고
 \item JLCPCB: \href{https://jlcpcb.com/capabilities/pcb-assembly-capabilities}{조립 사양(Economic과 Standard의 차이)}, \href{https://jlcpcb.com/help/article/pcb-assembly-price}{조립 요금}
 \end{itemize}
 
+\newpage
+\section{회로도}\label{s:sch}
+
+받침 보드(\texttt{hw/Base})의 회로도이다.
+
+\begin{center}
+\includegraphics[trim=10mm 74mm 184mm 10mm,clip,angle=90,width=\linewidth,height=.84\textheight,keepaspectratio]{../sim/schematic_base.pdf}
+\end{center}
 \end{document}
