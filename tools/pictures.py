@@ -41,9 +41,11 @@ def finish(f, L):
 
 
 if __name__ == "__main__":
-    TMP.mkdir(exist_ok=True); SIM.mkdir(exist_ok=True); boards(); out = TMP / "png"; shutil.rmtree(out, ignore_errors=True); out.mkdir();
-    r = subprocess.run([BLENDER, "-b", "-P", str(pathlib.Path(__file__).with_name("scenes.py")), "--", str(out), str(TMP), *sys.argv[1:]], capture_output=True, text=True, encoding="utf8", errors="replace")
-    if "Traceback" in r.stdout + r.stderr: sys.exit((r.stdout + r.stderr)[-3000:])
-    f = SIM / "labels.json"; L = json.loads(f.read_text(encoding="utf8")) if f.exists() else {}; q = out / "labels.json"; L.update(json.loads(q.read_text()) if q.exists() else {})
-    for p in sorted(out.glob("*.png")): finish(p, L)
-    f.write_text(json.dumps(L, indent=0), encoding="utf8")
+    TMP.mkdir(exist_ok=True); SIM.mkdir(exist_ok=True); boards(); n = min(4, len(sys.argv) - 1 or 4); outs = [TMP / f"png{i}" for i in range(n)]; jobs = []          # Blender 몇 개가 그림을 나눠 그린다
+    for i, out in enumerate(outs): shutil.rmtree(out, ignore_errors=True); out.mkdir(); jobs.append(subprocess.Popen([BLENDER, "-b", "-P", str(pathlib.Path(__file__).with_name("scenes.py")), "--", str(out), str(TMP), f"{i}/{n}", *sys.argv[1:]], stdout=open(out / "log.txt", "w"), stderr=subprocess.STDOUT))
+    [j.wait() for j in jobs]; logs = [(out / "log.txt").read_text(encoding="utf8", errors="replace") for out in outs]; f = SIM / "labels.json"; L = json.loads(f.read_text(encoding="utf8")) if f.exists() else {}
+    for out in outs:
+        q = out / "labels.json"; L.update(json.loads(q.read_text()) if q.exists() else {}); [finish(p, L) for p in sorted(out.glob("*.png"))]
+    L = {k: v for k, v in L.items() if (SIM / f"{k}.jpg").exists()}; f.write_text(json.dumps(L, indent=0), encoding="utf8")
+    for g in logs:
+        if "Traceback" in g: sys.exit(g[g.index("Traceback"):][:3000])

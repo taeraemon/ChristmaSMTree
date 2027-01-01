@@ -31,7 +31,7 @@ BOUGHS = [((r, z + LIFT), (a, b + LIFT)) for (r, z), (a, b) in [((46.0, 16.5), (
           ((24.0, 83.5), (9.5, 106.0)), ((16.5, 101.5), (TOP_R, 126.0))]]
 # 오너먼트(5050 LED) 자리
 BIG = [(r, z + LIFT) for r, z in [(33.5, 21.0), (17.0, 33.0), (27.0, 45.5), (10.5, 56.0), (20.5, 68.0), (9.8, 77.5), (13.8, 88.0)]]
-CAP_D = [10.4, 9.0, 7.6]      # 3D 프린팅 덮개 지름 (5 mm 사각 LED를 덮으므로 7.4 이상)
+CAP_D = [10.4, 9.0, 7.6]      # v1.0에서 큰 LED에 씌우던 동그란 덮개의 지름. 덮개는 없앴지만 날개 보드의 은장식(gold.py)이 이 자리를 비켜 그려져 있어 값을 남긴다
 STARS = [(5.6, 135.6 + LIFT)]   # 별 속 LED
 SEED = 7                   # 꼬마전구를 흩뿌리는 난수. 배선이 깨끗하게 풀리는 값을 골랐다
 SMALL = 28                  # 반쪽 한 면의 꼬마전구(2020 LED) 수
@@ -160,18 +160,18 @@ def chain(p):
 
 
 def cap_room(r):
-    """마주 보는 면에도 같은 자리에 덮개가 있으므로, 두 면의 가운데를 넘지 않는 최대 반지름."""
+    """마주 보는 면과의 가운데를 넘지 않는 최대 반지름."""
     return r * math.sin(math.radians(30)) - T / 2 * math.cos(math.radians(30)) - .25
 
 
 def caps(L):
-    """오너먼트 덮개 크기 번호(0 큰 것 ~ 2 작은 것). 바깥 가지일수록 크게."""
+    """은장식이 비켜 갈 동그라미의 크기 번호(0 큰 것 ~ 2 작은 것). 바깥 가지일수록 크게."""
     out = []
     for r, z, k in L:
         if k != "B": continue
         i = 0 if r > 24 else 1 if r > 14 else 2
         while i < 2 and CAP_D[i] / 2 > cap_room(r): i += 1
-        assert CAP_D[i] / 2 <= cap_room(r), ("덮개가 마주 보는 면과 부딪힘", r, z, cap_room(r))
+        assert CAP_D[i] / 2 <= cap_room(r), ("마주 보는 면과 부딪힘", r, z, cap_room(r))
         out.append(i)
     return out
 

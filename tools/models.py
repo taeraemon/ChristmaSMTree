@@ -6,7 +6,7 @@ build123d가 있는 파이썬이 필요하다. 일반 파이썬으로 부르면 
 import os, pathlib, subprocess, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent; OUT = ROOT / "hw/ChristmaSMTree.3dshapes"
-B3D = os.environ.get("BUILD123D_PY", str(ROOT.parent / "Antares/hw/mech/.venv/Scripts/python.exe"))
+B3D = os.environ.get("BUILD123D_PY", str(ROOT.parent / "Antares/02_Hardware/Mechanical/.venv/Scripts/python.exe"))
 if "--build" not in sys.argv: sys.exit(subprocess.run([B3D, __file__, "--build"]).returncode)
 
 from build123d import Align, Axis, Box, Color, Compound, Cylinder, Plane, Pos, RectangleRounded, Rot, Text, chamfer, export_step, extrude, fillet
@@ -54,8 +54,8 @@ save("C165948", [(shell, SILVER), (b(-3.35, 3.35, -2.9, 3.2, z - .35, z + .35), 
 
 
 save("C46061768", [(b(-5.08, 5.08, 2.55, 11.05, .05, 2.55) - [b(x - .5, x + .5, 9.0, 12, .8, 1.8) for x in X4], BLACK), ([b(x - .5, x + .5, 8.95, 9.0, .8, 1.8) for x in X4], GREY), ([b(x - .32, x + .32, -.65, 1.0, .02, .42) + b(x - .32, x + .32, 1.0, 2.6, .5, .9) for x in X4], GOLD)])          # 배터리 홀더의 점퍼핀을 꽂는다. 입구가 +y
-save("C431541", [(b(-3.35, 3.35, -1.35, 1.35, .05, 1.4), SILVER), (b(.15, 1.45, -2.85, -1.3, .35, 1.05), BLACK), ([b(x - .2, x + .2, 1.3, 2.4, 0, .15) for x in (-2.25, .75, 2.25)] + [b(s * 3.65 - .35, s * 3.65 + .35, y - .25, y + .25, 0, .15) for s in (-1, 1) for y in (-1.1, 1.1)], SILVER)])
-save("C2888932", [(b(-2.35, 2.35, -.9, 1.3, .05, 1.7), SILVER), (b(-.95, .95, 1.3, 2.6, .45, 1.35), WHITE), ([b(s * 1.7 - .25, s * 1.7 + .25, -1.35, -.8, 0, .2) for s in (-1, 1)] + [b(s * 2.45 - .2, s * 2.45 + .2, .5, 1.2, 0, .2) for s in (-1, 1)], SILVER)])
+save("C431541", [(b(-3.35, 3.35, -1.4, 1.4, .05, 1.4), SILVER), (b(.15, 1.45, -2.85, -1.35, .23, 1.25), BLACK), ([b(x - .2, x + .2, 1.3, 2.4, 0, .15) for x in (-2.25, .75, 2.25)] + [b(s * 3.65 - .35, s * 3.65 + .35, y - .25, y + .25, 0, .15) for s in (-1, 1) for y in (-1.1, 1.1)], SILVER)])
+save("C2888932", [(b(-2.4, 2.4, -.9, 1.3, .05, 2.0), SILVER), (b(-.95, .95, 1.3, 2.6, .62, 1.45), WHITE), ([b(s * 1.7 - .25, s * 1.7 + .25, -1.35, -.8, 0, .2) for s in (-1, 1)] + [b(s * 2.45 - .2, s * 2.45 + .2, .5, 1.2, 0, .2) for s in (-1, 1)], SILVER)])
 # 충전기 (SOP-8)
 def sop(name, w, l, n, label, span, pitch=1.27):
     body = chamfer(b(-w / 2, w / 2, -l / 2, l / 2, .12, 1.55).edges().group_by(Axis.Z)[-1], .18); ys = [pitch * (i - (n - 1) / 2) for i in range(n)]; legs = []

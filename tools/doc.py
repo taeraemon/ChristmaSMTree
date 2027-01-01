@@ -1,19 +1,33 @@
-"""문서 docs/ChristmaSMTree.tex의 자동 부분을 지금 파일에 맞게 고치고 PDF를 만든다. 문서는 그 tex 하나뿐이고, 글은 거기서 바로 고친다.
+"""문서 두 개(docs/ChristmaSMTree.tex와 조립 설명서 docs/ChristmaSMTree_Assembly.tex)의 자동 부분을 지금 파일에 맞게 고치고 PDF를 만든다. 글은 tex에서 바로 고친다.
 
 자동 부분은 tex 안에서 '%@ 종류 인자' 줄과 '%@ end' 줄 사이이다. 그 사이는 손으로 고쳐도 다시 쓰인다. 종류는 아래 AUTO에 있다.
 사진의 이름표는 '%@ pic 사진|폭 mm|글자 폭 mm|열쇠>오른쪽 글|열쇠<왼쪽 글|...' 이고, 열쇠는 sim/labels.json의 자리 이름이거나 사진 속 자리 'x,y'(0~1)이다.
 LaTeX 찌꺼기는 임시 폴더에만 생긴다. python tools/doc.py [쪽 그림을 둘 폴더]
 """
-import json, math, pathlib, re, shutil, subprocess, sys, tempfile
+import concurrent.futures, json, math, pathlib, re, shutil, subprocess, sys, tempfile
 import geometry as g, lantern as ln
 from kisch import KICAD, PROJECT
 
-DOC, SIM = PROJECT / "docs/ChristmaSMTree.tex", PROJECT / "sim"; load = lambda f: json.loads((PROJECT / f).read_text(encoding="utf8"))
+DOCS, SIM = [PROJECT / f"docs/{k}.tex" for k in ("ChristmaSMTree", "ChristmaSMTree_Assembly")], PROJECT / "sim"; load = lambda f: json.loads((PROJECT / f).read_text(encoding="utf8"))
 n = lambda v: ("%.2f" % v).rstrip("0").rstrip(".") if abs(v) > 5e-3 else "0"; P = lambda q: "--".join(f"({n(x)},{n(y)})" for x, y in q) + "--cycle"; LEDS = g.leds()
 
 
 # ---------- 이름표가 붙은 사진
 def lines(s, tw): v = re.sub(r"\\[a-zA-Z]+|[{}$]", "", s); k = sum(1.0 if ord(c) > 0x2000 else .52 for c in v) * 2.95; return max(1, -(-k // (tw - 1)))
+
+
+def spread(L, tw, h, big=1):
+    """위에서부터 줄 세운 이름표가 겹치지 않게 조금씩 밀어낸다."""
+    hs = [3.6 * big * lines(q[2], tw / big) + 1.8 for q in L]; y = [q[1] for q in L]
+    for _ in range(400):
+        mv = 0
+        for i in range(len(y) - 1):
+            d = y[i] - y[i + 1] - (hs[i] + hs[i + 1]) / 2
+            if d < -.01: y[i] -= d / 2; y[i + 1] += d / 2; mv = 1
+        if y and y[0] + hs[0] / 2 > 1: y[0] = 1 - hs[0] / 2; mv = 1
+        if y and y[-1] - hs[-1] / 2 < -h - 1: y[-1] = -h - 1 + hs[-1] / 2
+        if not mv: break
+    return y
 
 
 def pic(arg):
@@ -22,17 +36,45 @@ def pic(arg):
         a = re.match(r"([^<>]+)([<>])(.*)", q, re.S); key = a[1].strip(); x, y = map(float, key.split(",")) if "," in key else lab["pts"][key]; side[a[2]].append([x * w, -y * h, a[3].strip()])
     out = ["\\begin{tikzpicture}[x=1mm,y=1mm,font=\\footnotesize]", f"\\node[anchor=north west,inner sep=0] at (0,0) {{\\includegraphics[width={n(w)}mm]{{../sim/{name}.jpg}}}};"]
     for s, L in side.items():
-        L.sort(key=lambda q: -q[1]); hs = [3.6 * lines(q[2], tw) + 1.8 for q in L]; y = [q[1] for q in L]
-        for _ in range(400):                                          # 겹치지 않게 조금씩 밀어낸다
-            mv = 0
-            for i in range(len(y) - 1):
-                d = y[i] - y[i + 1] - (hs[i] + hs[i + 1]) / 2
-                if d < -.01: y[i] -= d / 2; y[i + 1] += d / 2; mv = 1
-            if y and y[0] + hs[0] / 2 > 1: y[0] = 1 - hs[0] / 2; mv = 1
-            if y and y[-1] - hs[-1] / 2 < -h - 1: y[-1] = -h - 1 + hs[-1] / 2
-            if not mv: break
-        for (px, py, txt), yy in zip(L, y):
+        L.sort(key=lambda q: -q[1])
+        for (px, py, txt), yy in zip(L, spread(L, tw, h)):
             X = -3 if s == "<" else w + 3; out.append(f"\\draw[berry!80,line width=.35pt] ({n(X)},{n(yy)})--({n(px)},{n(py)});\\fill[berry] ({n(px)},{n(py)}) circle (.65);\\node[anchor={'east' if s == '<' else 'west'},inner sep=.6mm,text width={n(tw)}mm,align={'right' if s == '<' else 'left'}] at ({n(X)},{n(yy)}) {{{txt}}};")
+    return out + ["\\end{tikzpicture}"]
+
+
+# ---------- 조립 설명서: 쓰는 부품 상자와 단계 그림, 부품표
+ICON = dict(plinth=("받침단", "1", "흰색"), pot=("화분 틀", "1", "빨강"), liner=("반사통", "1", "흰색"), core=("중심 기둥", "1", "흰색. 하나 더 나오는 것은 예비"), snow=("눈언덕", "1", "흰색"), rim=("금테", "1", "금색"), windows=("그림 창", "6", "흰색 바탕에 검은 그림"), nose=("루돌프 코", "1", "빨강"),
+            power=("ON/OFF 판", "1", "빨강에 금색 글자"), keys=("MODE/EFFECT 판", "1", "빨강에 금색 글자"), knob=("스위치 손잡이", "1", "금색. 갈래가 있는 쪽이 안"), plates=("이름판", "3", "빨강에 금색 글자"), plug=("금색 구슬", "6", "금색"), gifts=("선물 상자", "6", "빨강 2, 금색 2, 흰색 2"), cap=("꼭대기 캡", "1", "금색"), star=("별 덮개 반쪽", "2", "흰색. 둘이 똑같다"), lid=("배터리 뚜껑", "1", "흰색"),
+            wing=("날개 보드", "6", "부품이 다 붙어서 온다"), base=("받침 보드", "1", "부품이 다 붙어서 온다"), holder=("18650 홀더", "1", "빨강과 검정 선에 핀이 달린 것"), cell=("18650 셀", "1", "알맹이 셀 65 mm"), bolt=("M3 × 10 렌치볼트", "9", "머리 지름 5.5 mm"), pin=("필라멘트 토막", "3", "1.75 mm를 8 mm로 자른 것"), foot=("고무발", "6", "지름 8 mm"), key=("육각렌치 2.5 mm", "1", ""))
+size = lambda k, w, h: (lambda s: (s[0] * min(w / s[0], h / s[1]), s[1] * min(w / s[0], h / s[1])))(load("sim/labels.json")[k]["size"])
+def image(k, x, y, w, h): a, b = size(k, w, h); return f"\\node[inner sep=0] at ({n(x)},{n(y)}) {{\\includegraphics[width={n(a)}mm,height={n(b)}mm]{{../sim/{k}.jpg}}}};"
+
+
+def fig(arg, W=132, H=109, TW=27, BOX=17):
+    """한 단계의 그림. 위에는 쓰는 부품과 개수, 아래에는 양옆에 이름표가 붙은 그림."""
+    name, parts, *labs = arg.split("|"); lab = load("sim/labels.json")[name]; BOX, H = (BOX, H) if parts else (-3, H + BOX + 3); out = ["\\begin{tikzpicture}[x=1mm,y=1mm,font=\\small]", f"\\path[use as bounding box] (0,{BOX + 3}) rectangle ({W},{-H});"]; x = 2
+    for q in filter(None, parts.split(",")):
+        k, _, c = q.partition("*"); a, _ = size(f"icon_{k}", 24, BOX - 4); out.append(image(f"icon_{k}", x + a / 2 + 1, BOX / 2 + 2, 24, BOX - 4)); x += a + 2
+        out.append(f"\\node[anchor=west,inner sep=0,font=\\large\\bfseries] at ({n(x)},{n(BOX / 2)}) {{{'×' + (c or '1') if k != 'key' else ''}}};"); x += 10 if k != "key" else 2
+    if parts: out.insert(2, f"\\filldraw[fill=white,draw=partline,line width=.9pt,rounded corners=1.5mm] (0,1.5) rectangle ({n(x)},{BOX + 2.5});")
+    side = {"<": [], ">": []}; cut = [re.match(r"([^<>]+)([<>])(.*)", q, re.S) for q in labs]; L = any(c[2] == "<" for c in cut); R = any(c[2] == ">" for c in cut); room = TW - 7
+    for _ in range(2):                                                # 이름표가 가리키는 자리를 덮으면 그림을 그만큼 좁힌다
+        w, h = size(name, W - room * (L + R), H); x0 = (room if L else 0) + (W - room * (L + R) - w) / 2; hit = any(x0 + lab["pts"][c[1].strip()][0] * w < TW + 2 if c[2] == "<" else x0 + lab["pts"][c[1].strip()][0] * w > W - TW - 2 for c in cut); room += 9 * hit
+    top = -(H - h) / 2 if h < H * .8 else 0; out.append(image(name, x0 + w / 2, top - h / 2, w, h))
+    for c in cut: a, b = lab["pts"][c[1].strip()]; side[c[2]].append([x0 + a * w, top - b * h, c[3].strip()])
+    for s, Q in side.items():
+        Q.sort(key=lambda q: -q[1]); l = s == "<"; X = TW if l else W - TW
+        for (px, py, txt), y in zip(Q, spread(Q, TW, H, 1.13)):
+            out.append(f"\\draw[white,line width=1.3pt] ({n(X)},{n(y)})--({n(px)},{n(py)});\\draw[berry,line width=.5pt] ({n(X)},{n(y)})--({n(px)},{n(py)});\\filldraw[fill=berry,draw=white,line width=.4pt] ({n(px)},{n(py)}) circle (.85);\\node[anchor={'east' if l else 'west'},inner sep=.7mm,text width={TW - 1}mm,align={'right' if l else 'left'},fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at ({n(X)},{n(y)}) {{{txt}}};")
+    return out + ["\\end{tikzpicture}"]
+
+
+def icons(arg, C=8, W=273, H=51):
+    """부품표."""
+    out = ["\\begin{tikzpicture}[x=1mm,y=1mm,font=\\footnotesize]"]; w = W / C
+    for i, k in enumerate(arg.split("|")):
+        x, y = (i % C + .5) * w, -(i // C) * H; nm, c, note = ICON[k]
+        out += [f"\\draw[partline,line width=.5pt,rounded corners=1.2mm] ({n(x - w / 2 + .8)},{n(y)}) rectangle ({n(x + w / 2 - .8)},{n(y - H + 2)});", image(f"icon_{k}", x, y - 15.5, w - 7, 26), f"\\node[anchor=north,inner sep=0,align=center,text width={n(w - 4)}mm] at ({n(x)},{n(y - 30.5)}) {{{{\\small\\bfseries {nm} × {c}}}\\\\[.6mm]\\color{{black!60}}\\scriptsize {note}}};"]
     return out + ["\\end{tikzpicture}"]
 
 
@@ -59,17 +101,9 @@ def gauge(_):
     return out + ["\\end{tikzpicture}"]
 
 
-# ---------- 날개 그림: 덮개 크기, LED가 이어지는 순서
+# ---------- 날개 그림: LED가 이어지는 순서
 outline = lambda f=lambda x: x: P([(f(x), y) for x, y in list(g.HALF.simplify(.04).exterior.coords)[:-1]])
 def header(f=lambda x: x, c=("star!80!black",) * 4): return [f"\\fill[{k}] ({n(f(r) - .4)},{n(g.Z0 - 6)}) rectangle ({n(f(r) + .4)},{n(g.Z0)});" for r, k in zip(g.PIN_R, c)] + [f"\\fill[black!85] ({n(f(g.RC - 5.08))},{n(g.Z0)}) rectangle ({n(f(g.RC + 5.08))},{n(g.Z0 + 2.5)});"]
-
-
-def caps(_):
-    cap = iter(g.caps(LEDS)); b = g.HALF.bounds; out = ["\\begin{tikzpicture}[x=.62mm,y=.62mm,font=\\footnotesize]", f"\\fill[tree!85] {outline()};"] + [f"\\filldraw[fill=white,draw=black!25,line width=.1pt] {P(list(s.simplify(.04).exterior.coords)[:-1])};" for s in g.snow() + [g.star_silk()]] + header()
-    for x, z, k in LEDS:
-        if k != "B": out.append(f"\\filldraw[fill=star!45,draw=black!70,line width=.15pt] ({n(x - 1)},{n(z - 1)}) rectangle ({n(x + 1)},{n(z + 1)});"); continue
-        i = next(cap); c = ("berry", "star", "blue!70!black")[i]; out.append(f"\\filldraw[fill={c},fill opacity=.9,draw={c}!60!black,line width=.2pt] ({n(x)},{n(z)}) circle ({n(g.CAP_D[i] / 2)});\\node[font=\\tiny\\bfseries,white,inner sep=0] at ({n(x)},{n(z)}) {{{i + 1}}};")
-    return out + [f"\\draw[{{Stealth}}-{{Stealth}},gray] ({n(b[0])},0)--({n(b[2])},0) node[midway,below,black]{{{b[2] - b[0]:.1f} mm}};", f"\\draw[{{Stealth}}-{{Stealth}},gray] (50,{n(b[1])})--(50,{n(b[3])}) node[midway,right,black]{{{b[3] - b[1]:.1f} mm}};", "\\end{tikzpicture}"]
 
 
 def chain(_):
@@ -87,7 +121,7 @@ def chain(_):
 
 
 # ---------- 출력판과 비용 표
-KO = dict(pot="화분 틀", nose="루돌프 코", gift1="선물(빨강)", gift2="선물(금색)", gift3="선물(흰색)", plinth="받침단", lid="배터리 뚜껑", liner="반사통", snow="눈언덕", core="중심 기둥", ornament1="덮개 1", ornament2="덮개 2", ornament3="덮개 3", rim="금테", plug="구슬", clamp="누름쇠", button="버튼", switch="스위치 손잡이", neck_ring="별 고리", tag="QR 꼬리표", **{f"plate{i}": "이름판" for i in (1, 2, 3)}, **{f"window{i}": "그림 창" for i in range(1, 7)})
+KO = dict(pot="화분 틀", nose="루돌프 코", gift1="선물(빨강)", gift2="선물(금색)", gift3="선물(흰색)", plinth="받침단", lid="배터리 뚜껑", liner="반사통", snow="눈언덕", core="중심 기둥", rim="금테", plug="구슬", knob="스위치 손잡이", cap="꼭대기 캡", keys="MODE/EFFECT 판", power="ON/OFF 판", star="별 덮개 반쪽", tag="QR 꼬리표", **{f"plate{i}": "이름판" for i in (1, 2, 3)}, **{f"window{i}": "그림 창" for i in range(1, 7)})
 mins = lambda s: sum(int(v) * k for v, k in zip((re.search(rf"(\d+){u}", s) or [0, 0] for u in "hms"), (60, 1, 1 / 60)) for v in [v[1]])
 hm = lambda m: f"{int(m // 60)}시간 {round(m % 60):d}분" if m >= 60 else f"{round(m)}분"
 EOL, MID = r" \\", r" \midrule"; esc = lambda s: s.replace(" x ", " × "); f1 = lambda v: f"{v:.1f}"; row = lambda *a: " & ".join(a) + EOL
@@ -134,7 +168,7 @@ def nums(_):
     C = load("hw/cost.json"); B = C["Base"]; return [f"\\def\\{k}{{{v}}}" for k, v in dict(WonAll=man(C["won"]), WonOne=man(C["won"] / 5), UsdBoards=f"{C['usd']:.0f}", BaseTypes=B["types"], BaseFree=B["types"] - B["paid"], PartsAll=f"{sum(p['n'] for d in (C['Tree'], B) for p in d['parts']) // 5:,}").items()]
 
 
-AUTO = dict(pic=pic, lantern=lantern, gauge=gauge, caps=caps, chain=chain, plates=plates, cost_boards=cost_boards, cost_buy=cost_buy, cost_total=cost_total, nums=nums)
+AUTO = dict(pic=pic, fig=fig, icons=icons, lantern=lantern, gauge=gauge, chain=chain, plates=plates, cost_boards=cost_boards, cost_buy=cost_buy, cost_total=cost_total, nums=nums)
 
 
 def schematic():
@@ -144,17 +178,21 @@ def schematic():
         if not dst.exists() or dst.stat().st_mtime < src.stat().st_mtime: subprocess.run([str(KICAD / "bin/kicad-cli.exe"), "sch", "export", "pdf", "--no-background-color", "-o", str(dst), str(src)], check=True, capture_output=True)
 
 
-if __name__ == "__main__":
-    t = DOC.read_text(encoding="utf8"); count = [0]
+def build(doc, png):
+    t = doc.read_text(encoding="utf8"); count = [0]
     def fill(m): count[0] += 1; return f"%@ {m[1]}{' ' + m[2] if m[2] else ''}\n" + "\n".join(AUTO[m[1]](m[2])) + "\n%@ end"
     new = re.sub(r"^%@ (?!end\b)(\w+)(?: ([^\n]*))?\n.*?^%@ end$", fill, t, flags=re.S | re.M); assert len(re.findall(r"^%@ end$", new, re.M)) == count[0] == len(re.findall(r"^%@ (?!end\b)", new, re.M)), "자동 부분의 시작과 끝이 안 맞음"
-    if new != t: DOC.write_text(new, encoding="utf8", newline="\n")
-    schematic(); print(f"자동 부분 {count[0]}곳 {'고침' if new != t else '그대로'}")
+    if new != t: doc.write_text(new, encoding="utf8", newline="\n")
     with tempfile.TemporaryDirectory(prefix="christmasmtree_doc") as tmp:
         for _ in range(3):
-            r = subprocess.run(["xelatex", "-interaction=nonstopmode", "-halt-on-error", f"-output-directory={tmp}", DOC.name], cwd=DOC.parent, capture_output=True, text=True, encoding="utf8", errors="replace")
-            if r.returncode: sys.exit(r.stdout[-1800:])
-        log = (pathlib.Path(tmp) / (DOC.stem + ".log")).read_text(encoding="utf8", errors="replace"); pdf = DOC.with_suffix(".pdf"); shutil.copy(pathlib.Path(tmp) / pdf.name, pdf)
-    for l in re.findall(r"(?:Missing character|LaTeX Warning: Reference|Overfull \\hbox \((?:[3-9]|\d\d)[\d.]*pt)[^\n]*", log): print("  ", l[:150])
-    print(f"{pdf.name}: {re.search(r'Output written on .*?[(](\d+) pages', log, re.S)[1]}쪽")
-    if len(sys.argv) > 1: o = pathlib.Path(sys.argv[1]); o.mkdir(parents=True, exist_ok=True); [f.unlink() for f in o.glob("p-*.png")]; subprocess.run(["pdftoppm", "-r", "100", "-png", str(pdf), str(o / "p")], capture_output=True)
+            r = subprocess.run(["xelatex", "-interaction=nonstopmode", "-halt-on-error", f"-output-directory={tmp}", doc.name], cwd=doc.parent, capture_output=True, text=True, encoding="utf8", errors="replace")
+            if r.returncode: return f"{doc.name}: 실패\n{r.stdout[-1800:]}"
+        log = (pathlib.Path(tmp) / (doc.stem + ".log")).read_text(encoding="utf8", errors="replace"); pdf = doc.with_suffix(".pdf"); shutil.copy(pathlib.Path(tmp) / pdf.name, pdf)
+    if png: o = pathlib.Path(png) / doc.stem; o.mkdir(parents=True, exist_ok=True); [f.unlink() for f in o.glob("p-*.png")]; subprocess.run(["pdftoppm", "-r", "100", "-png", str(pdf), str(o / "p")], capture_output=True)
+    return "\n".join([f"{pdf.name}: {re.search(r'Output written on .*?[(](\d+) pages', log, re.S)[1]}쪽, 자동 부분 {count[0]}곳 {'고침' if new != t else '그대로'}"] + ["   " + l[:150] for l in re.findall(r"(?:Missing character|LaTeX Warning: Reference|Overfull \\[hv]box \((?:[3-9]|\d\d)[\d.]*pt)[^\n]*", log)])
+
+
+if __name__ == "__main__":
+    schematic()
+    with concurrent.futures.ThreadPoolExecutor() as ex: R = list(ex.map(lambda d: build(d, sys.argv[1] if len(sys.argv) > 1 else None), DOCS))
+    print("\n".join(R)); sys.exit(any(": 실패" in r for r in R))

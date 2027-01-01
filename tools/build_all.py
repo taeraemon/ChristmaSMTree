@@ -1,9 +1,9 @@
 """모양(geometry.py)이나 랜턴 그림(lantern.py)을 바꾼 뒤 전부 다시 만든다. 문제가 있으면 그 자리에서 멈춘다.
 
-회로도 -> 연결 검사 -> ERC -> 트리와 받침의 자동 배치, 배선 -> 은장식 -> PCB -> DRC -> 전류 길 저항 -> 3D 출력 부품과 간섭 검사
+회로도 -> 연결 검사 -> ERC -> 트리와 받침의 자동 배치, 배선 -> 은장식 -> PCB -> DRC -> 전류 길 저항 -> 3D 출력 부품, 간섭과 조립 검사
 -> 미리보기 -> 펌웨어 표와 효과 시험 -> 날개 패널 -> 주문 파일 -> 비용(지금 가격) -> 문서. 15분쯤 걸린다. KiCad에서 직접 고친 내용은 덮어쓴다.
 중간부터 다시 돌리려면 --from 파일이름 (예: --from print_parts.py)을 붙인다.
---plates를 붙이면 3D 출력판까지(Bambu Studio, 30분쯤 더), --pictures를 붙이면 문서 그림까지(Blender, 10분쯤 더) 만든다.
+--plates를 붙이면 3D 출력판까지(Bambu Studio, 몇 분 더), --pictures를 붙이면 문서 그림까지(Blender, 10분쯤 더) 만든다.
 """
 import collections, json, os, pathlib, subprocess, sys, tempfile
 from kisch import KICAD, PROJECT
@@ -37,7 +37,7 @@ if __name__ == "__main__":
     for b in ("Tree", "Base"): check(f"hw/{b}/{b}.kicad_sch", "sch", "erc")
     run("route.py"); run("gold.py"); check("hw/Tree/Tree.kicad_pcb", "pcb", "drc", "--schematic-parity")
     run("place_base.py"); run("route_base.py"); run("gen_base_pcb.py", exe=KPY); check("hw/Base/Base.kicad_pcb", "pcb", "drc", "--schematic-parity"); run("check_power.py")
-    run("print_parts.py", "--glb"); run("fit_test.py"); run("build_preview.py"); run("gen_fw.py")
+    run("print_parts.py", "--glb"); run("assembly_check.py"); run("fit_test.py"); run("build_preview.py"); run("gen_fw.py")
     exe = pathlib.Path(tempfile.gettempdir()) / "christmasmtree_host.exe"; subprocess.run(["g++", "-O2", "-std=c++17", "-I", str(PROJECT / "fw/src"), str(PROJECT / "fw/test/host.cpp"), "-o", str(exe)], check=True); r = subprocess.run([str(exe)], capture_output=True, text=True, encoding="utf8"); print("== 효과 시험\n" + r.stdout); exe.unlink(); assert r.returncode == 0
     run("panel.py"); check("hw/Tree/Tree_panel.kicad_pcb", "pcb", "drc"); run("fab.py"); run("cost.py")
     for o in ("plates", "pictures"):

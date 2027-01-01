@@ -9,24 +9,25 @@
 
 | | |
 |---|---|
-| **크기** | 지름 약 114 mm, 높이 약 222 mm |
+| **크기** | 지름 약 114 mm, 높이 약 230 mm |
 | **LED** | 432개 (꼬마전구 336, 오너먼트 84, 랜턴 12) |
 | **조종** | ESP32-C3. 휴대폰을 Wi-Fi로 연결하면 조종 페이지가 열린다 |
 | **조명과 소리** | 조명 효과 12가지, 버저로 연주하는 오르골 8곡 |
 | **전원** | 18650 셀 1개, USB-C 충전 |
-| **조립** | 손납땜 없음. 보드를 꽂고 3D 출력물을 볼트로 조인다 |
+| **조립** | 손납땜 없음. 보드를 꽂고 3D 출력물을 볼트로 조인다. [조립 설명서](docs/ChristmaSMTree_Assembly.pdf)가 한 동작씩 보여 준다 |
 
 <p align="center">
   <img src="sim/panels.jpg" width="95%" alt="날개 보드 6장이 든 판과 받침 보드">
 </p>
 
-맨 위 사진은 실물이고, 나머지 그림은 제작 파일에서 뽑은 렌더링이다.
+맨 위 사진은 출력물을 고치기 전([v1.0](https://github.com/taeraemon/ChristmaSMTree/releases/tag/v1.0))의 실물이고, 나머지 그림은 지금 제작 파일에서 뽑은 렌더링이다.
 
 ## 파일
 
 | 폴더 | 내용 |
 |---|---|
 | [`docs`](docs/ChristmaSMTree.pdf) | 설계와 제작 안내 (PDF) |
+| [`docs`](docs/ChristmaSMTree_Assembly.pdf) | 조립 설명서 (PDF) |
 | [`hw/Tree`](hw/Tree), [`hw/Base`](hw/Base) | 날개 보드와 받침 보드. KiCad 10 프로젝트와 주문 파일 |
 | [`hw/Print`](hw/Print) | 3D 출력물 |
 | [`fw`](fw) | ESP32-C3 펌웨어 (PlatformIO) |

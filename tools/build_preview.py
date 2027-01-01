@@ -16,7 +16,7 @@ def tris(polys):
 
 gold = json.loads((root.parent / "hw/Tree/gold.json").read_text(encoding="utf8")); up = lambda q: Polygon([(x, -y) for x, y in q]).buffer(0)
 side = [dict(silk=tris([r for q in s["silk"] for r in shapely.get_parts(up(q))]), gold=tris([r for q in s["poly"] for r in shapely.get_parts(up(q))] + [Point(x, -y).buffer(gold["bead_d"] / 2, 4) for x, y in s["bead"]])) for s in gold["side"]]
-data = dict(T=g.T, TOP=g.TOP, HEIGHT=g.HEIGHT, half=g.outline(), leds=g.leds(), caps=g.caps(g.leds()), capd=g.CAP_D, tris=tris([g.HALF]), side=side, songs=[dict(name=n, len=L, notes=[[round(a * 1000), p, v, m] for a, p, v, m in ev]) for n, ev, L in songs.SONGS],
+data = dict(T=g.T, TOP=g.TOP, HEIGHT=g.HEIGHT, half=g.outline(), leds=g.leds(), tris=tris([g.HALF]), side=side, songs=[dict(name=n, len=L, notes=[[round(a * 1000), p, v, m] for a, p, v, m in ev]) for n, ev, L in songs.SONGS],
             LW=ln.W, LH=ln.H, panels=[{k: ln.rings(v) for k, v in p.items()} for p in ln.panels()])
 mesh = root.parent / "hw/Print/mesh.json"; data["mesh"] = json.loads(mesh.read_text()) if mesh.exists() else []
 def block(n, c, u0, u1, w, z0, z1):                                    # USB 구멍 속: 네모 상자 하나 (뒤쪽 -y 방향)

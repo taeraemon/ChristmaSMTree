@@ -27,6 +27,6 @@ def wing():
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True); [f.unlink() for f in OUT.glob("*.stl")]; bad = 0; wing().export(OUT / "wing.stl"); base().export(OUT / "base.stl")
     for f in sorted(OUT.glob("*.stl")): q = trimesh.load(f); ok = q.is_watertight; bad += not ok; print(f"   {f.name:12s} {' x '.join(f'{v:.1f}' for v in q.extents)} mm {'' if ok else '구멍 난 모형'}")
-    L = g.leds(); caps = iter(g.caps(L)); room = lambda r, h: r * math.sin(math.radians(30)) - h * math.cos(math.radians(30)); m = dict(보드=room(g.EDGE, g.T / 2))          # 칸의 경계면까지 남는 거리
-    for r, z, k in L: h = (1.1, .9) if k == "S" else (2.5, 1.7); m["LED"] = min(m.get("LED", 9), room(r - h[0], g.T / 2 + h[1])); m["덮개"] = min(m.get("덮개", 9), room(r, g.T / 2) - g.CAP_D[next(caps)] / 2 if k == "B" else 9)
+    L = g.leds(); room = lambda r, h: r * math.sin(math.radians(30)) - h * math.cos(math.radians(30)); m = dict(보드=room(g.EDGE, g.T / 2))          # 칸의 경계면까지 남는 거리
+    for r, z, k in L: h = (1.1, .9) if k == "S" else (2.5, 1.7); m["LED"] = min(m.get("LED", 9), room(r - h[0], g.T / 2 + h[1]))
     print("   옆 칸 경계까지 남는 거리(mm):", {k: round(v, 2) for k, v in m.items()}); sys.exit(bool(bad or min(m.values()) < .05))
