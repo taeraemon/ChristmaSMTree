@@ -27,3 +27,6 @@ _autosave-*
 *.fls
 *.fdb_latexmk
 *.xdv
+
+# Bambu Studio plates: made by tools/plates.py
+*.3mf
