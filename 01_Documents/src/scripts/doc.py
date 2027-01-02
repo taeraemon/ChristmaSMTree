@@ -1,4 +1,4 @@
-"""문서 두 개(01_Documents/src/*.tex)의 자동 부분을 지금 파일에 맞게 고치고 PDF를 만든다. 글은 tex에서 바로 고친다.
+"""문서 세 개(01_Documents/src/*.tex)의 자동 부분을 지금 파일에 맞게 고치고 PDF를 만든다. 글은 tex에서 바로 고친다.
 
 자동 부분은 tex 안에서 '%@ 종류 인자' 줄과 '%@ end' 줄 사이이다. 그 사이는 손으로 고쳐도 다시 쓰인다. 종류는 아래 AUTO에 있다.
 사진의 이름표는 '%@ pic 사진|폭 mm|글자 폭 mm|열쇠>오른쪽 글|열쇠<왼쪽 글|...' 이고, 열쇠는 01_Documents/src/figures/labels.json의 자리 이름이거나 사진 속 자리 'x,y'(0~1)이다.
@@ -9,7 +9,7 @@ import concurrent.futures, json, math, pathlib, re, shutil, subprocess, sys, tem
 import geometry as g, lantern as ln
 from kisch import KICAD, PROJECT
 
-DOCS, SIM = [PROJECT / f"01_Documents/src/{k}.tex" for k in ("ChristmaSMTree", "ChristmaSMTree_Assembly", "ChristmaSMTree_Production")], PROJECT / "01_Documents/src/figures"; load = lambda f: json.loads((PROJECT / f).read_text(encoding="utf8"))
+DOCS, SIM = [PROJECT / f"01_Documents/src/{k}.tex" for k in ("01_ChristmaSMTree", "02_ChristmaSMTree_Production", "03_ChristmaSMTree_Assembly")], PROJECT / "01_Documents/src/figures"; load = lambda f: json.loads((PROJECT / f).read_text(encoding="utf8"))
 n = lambda v: ("%.2f" % v).rstrip("0").rstrip(".") if abs(v) > 5e-3 else "0"; P = lambda q: "--".join(f"({n(x)},{n(y)})" for x, y in q) + "--cycle"; LEDS = g.leds()
 
 

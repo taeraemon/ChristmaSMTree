@@ -1,6 +1,6 @@
 % =====================================================================
 % CSM-AS-001  ChristmaSMTree 조립 설명서
-% 글은 이 파일에서 고치고, 양식은 devdoc.cls와 csmt.sty에서 고친다. 설계와 쓰는 법은 ChristmaSMTree.tex에 있다.
+% 글은 이 파일에서 고치고, 양식은 devdoc.cls와 csmt.sty에서 고친다. 설계와 쓰는 법은 01_ChristmaSMTree.tex에 있다.
 % 빌드: python 01_Documents/src/scripts/doc.py
 % '%@ 종류 ...' 줄과 '%@ end' 줄 사이는 doc.py가 다시 쓴다.
 % '%@ fig 그림|쓰는 부품(이름*개수, ...)|열쇠>오른쪽 글|열쇠<왼쪽 글|...' 이고, 그림은 scripts/scenes.py의 step_* 장면이다.
@@ -37,14 +37,14 @@
 
 \begin{document}
 
-\titleblock
+\makecover
 
 \noindent\begin{minipage}[t]{108mm}\vskip0pt\parskip5bp
-\textbf{\textcolor{berry}{배터리 셀은 \ref{s:cell}단계 전에는 넣지 않는다.}} 들어 있으면 조립하다가 핀끼리 닿았을 때 합선된다. USB는 펌웨어를 넣을 때와 \ref{e:5}단계에서만 꽂는다.\par
-준비물은 M3 $\times$ 10 렌치볼트 9개, 2.5 mm ㄱ자 육각렌치, 니퍼, 멀티미터, B-7000 접착제, 비닐 테이프이다.\par
-펌웨어는 조립하기 전에 넣는다. 받침 보드만 USB로 꽂고 스위치를 켠 다음 \code{03\_Software/firmware}에서 \code{pio run -t upload}를 돌린다. 랜턴 LED가 켜지면 USB를 뽑는다. 보드가 안 잡히면 EFFECT를 누른 채 스위치를 켜고 다시 돌린다. 날개는 여섯 장이 한 판에 붙어 오니 다리를 니퍼로 끊는다.\par
-볼트는 플라스틱에 나사산을 내면서 들어가고, 머리가 닿은 뒤에 더 조이면 헛돈다. 얇은 막으로 막힌 구멍은 볼트를 밀면 뚫린다. 안 들어가는 부품은 힘을 더 주지 말고 방향과 구멍 속 찌꺼기를 본다. 헐거운 것은 B-7000을 조금 찍는다. 순간접착제를 쓰면 다시 뗄 수 없다.\par
-산타가 있는 쪽이 앞, USB가 있는 쪽이 뒤이다. 그림마다 보는 방향이 달라서 창문 그림으로 맞춘다. 출력물 v2는 아직 뽑아서 끼워 보지 않았다.
+\textbf{\textcolor{berry}{배터리 셀은 \ref{s:cell}단계에서 넣는다.}} 그 전에 넣으면 조립하다가 핀끼리 닿아 합선될 수 있다.\par
+준비물은 M3 $\times$ 10 렌치볼트 9개, 2.5 mm ㄱ자 육각렌치, 니퍼, 멀티미터, B-7000 접착제, 비닐 테이프이다. 날개는 여섯 장이 한 판에 붙어 오니 니퍼로 다리를 끊는다.\par
+펌웨어는 조립하기 전에 넣는다. 받침 보드만 USB로 꽂고 스위치를 켠 뒤 \code{03\_Software/firmware}에서 \code{pio run -t upload}를 돌린다. 랜턴 LED가 켜지면 USB를 뽑는다. 보드가 안 잡히면 EFFECT를 누른 채 스위치를 켜고 다시 돌린다.\par
+볼트는 플라스틱에 나사산을 내면서 들어가서, 머리가 닿은 뒤에 더 조이면 헛돈다. 얇은 막으로 막힌 구멍은 볼트로 밀면 뚫린다. 부품이 안 들어가면 방향과 구멍 속 찌꺼기를 본다. 헐거운 것은 B-7000을 조금 찍는다. 순간접착제로 붙이면 다시 못 뗀다.\par
+산타 쪽이 앞, USB 쪽이 뒤이다. 단계 그림은 보는 방향이 제각각이라 창에 있는 그림을 보고 맞춘다. 출력물 v2는 아직 뽑아서 끼워 보지 않았다.
 \end{minipage}\hfill
 \begin{minipage}[t]{70mm}\vskip0pt\centering
 \begin{tikzpicture}[x=.42mm,y=.42mm,font=\footnotesize]
@@ -55,7 +55,7 @@
 \node[align=right,anchor=east] at (150:42) {순록\\\textit{Taeraemon}}; \node[align=right,anchor=east] at (210:42) {루돌프\\\textbf{ON / OFF}};
 \foreach \a in {0,180,240,300} {\fill[black!70] (\a:36.5) circle (1.9); } \foreach \a in {60,120} \draw[black!60,line width=.5pt] (\a:36.5) circle (1.9);
 \end{tikzpicture}
-\par\vskip3bp{\raggedright\footnotesize\color{doc@caption}위에서 본 방향. 초록 줄이 날개 여섯 장이다. 볼트는 검은 점 네 곳에만 넣고 흰 점 두 곳은 비운다. 앞쪽에 Wi-Fi 안테나가 있어서 금속이 가까우면 신호가 약해진다.\par}
+\par\vskip3bp{\raggedright\footnotesize\color{doc@caption}위에서 본 방향이다. 초록 줄이 날개 여섯 장이고, 볼트는 검은 점 네 곳에만 넣는다.\par}
 \end{minipage}\par\prevdepth=0pt
 
 \plainhead{부품}
@@ -183,7 +183,7 @@
 \draw[white,line width=1.3pt] (101,-4.99)--(67.62,-4.99);\draw[berry,line width=.5pt] (101,-4.99)--(67.62,-4.99);\filldraw[fill=berry,draw=white,line width=.4pt] (67.62,-4.99) circle (.85);\node[anchor=west,inner sep=.7mm,text width=26mm,align=left,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (101,-4.99) {두 선을 먼저 구멍으로};
 \end{tikzpicture}}
 %@ end
-\Do{두 선을 화분 바닥의 둥근 구멍으로 빼고 화분 틀을 내린다. 어느 쪽으로 돌려도 맞는다. 화분 틀과 받침단 사이에 선이 끼지 않게 한다.}
+\Do{두 선을 화분 바닥의 둥근 구멍으로 빼고 화분 틀을 내린다. 돌리는 방향은 상관없다. 선이 틀 밑에 끼지 않게 한다.}
 \end{step}
 \begin{step}{뒤집어서 볼트 3개}
 %@ fig step_bolts3|bolt*3,key,foot*6|key<렌치의 긴 쪽을 넣는다|bolt>M3 × 10|hole>깊은 구멍 세 곳
@@ -204,7 +204,7 @@
 \draw[white,line width=1.3pt] (101,-23.63)--(69.22,-23.63);\draw[berry,line width=.5pt] (101,-23.63)--(69.22,-23.63);\filldraw[fill=berry,draw=white,line width=.4pt] (69.22,-23.63) circle (.85);\node[anchor=west,inner sep=.7mm,text width=26mm,align=left,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (101,-23.63) {M3 × 10};
 \end{tikzpicture}}
 %@ end
-\Do{선이 빠지지 않게 잡고 뒤집어서 깊은 구멍 세 곳에 볼트를 조인다. 구멍이 깊어서 렌치의 긴 쪽을 넣는다. 고무발은 동그란 자국 여섯 곳에 붙인다.}
+\Do{선이 빠지지 않게 잡은 채 통째로 뒤집어서 깊은 구멍 세 곳에 볼트를 조인다. 렌치는 긴 쪽을 넣어야 닿는다. 고무발은 동그란 자국 여섯 곳에 붙인다.}
 \end{step}
 \begin{step}{반사통 넣기}
 %@ fig step_liner|liner|wires<두 선을 살 사이로|liner>흰 반사통|rib>가운데에서 뻗은~살
@@ -221,7 +221,7 @@
 \draw[white,line width=1.3pt] (101,-21.65)--(67.97,-21.65);\draw[berry,line width=.5pt] (101,-21.65)--(67.97,-21.65);\filldraw[fill=berry,draw=white,line width=.4pt] (67.97,-21.65) circle (.85);\node[anchor=west,inner sep=.7mm,text width=26mm,align=left,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (101,-21.65) {가운데에서 뻗은~살};
 \end{tikzpicture}}
 %@ end
-\Do{두 선을 살 사이로 빼면서 반사통을 바닥까지 내린다. 다 들어가면 화분 기둥보다 낮다.}
+\Do{두 선을 살 사이로 빼면서 반사통을 바닥까지 내린다. 다 들어가면 반사통 윗면이 화분 기둥보다 낮다.}
 \end{step}
 \begin{step}{루돌프 코 끼우기}
 %@ fig step_nose|nose|nose<빨간 코. 넓은 쪽이 뒤|hole>코 구멍|back<루돌프 창의 뒷면
@@ -259,8 +259,7 @@
 \draw[white,line width=1.3pt] (101,-47.18)--(64.9,-47.18);\draw[berry,line width=.5pt] (101,-47.18)--(64.9,-47.18);\filldraw[fill=berry,draw=white,line width=.4pt] (64.9,-47.18) circle (.85);\node[anchor=west,inner sep=.7mm,text width=26mm,align=left,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (101,-47.18) {눈송이가 새겨진 면 위가 산타};
 \end{tikzpicture}}
 %@ end
-\Do{검은 그림이 바깥으로 오게 해서 위에서 홈에 꽂는다. 눈송이 위가 산타이고, 위에서 볼 때 시계 반대 방향으로 순록, 루돌프, 마을, 눈사람, 사슴과 달이다.}
-\StepCheck{여섯 장 모두 화분 틀 윗면보다 낮다.}
+\Do{검은 그림이 바깥으로 가게 위에서 홈에 꽂는다. 눈송이가 새겨진 면 위가 산타이고, 위에서 볼 때 시계 반대 방향으로 순록, 루돌프, 마을, 눈사람, 사슴과 달 차례이다.}
 \end{step}
 
 % ------------------------------------------------------------------ 2
@@ -283,7 +282,7 @@
 \draw[white,line width=1.3pt] (101,-49.87)--(68.17,-49.87);\draw[berry,line width=.5pt] (101,-49.87)--(68.17,-49.87);\filldraw[fill=berry,draw=white,line width=.4pt] (68.17,-49.87) circle (.85);\node[anchor=west,inner sep=.7mm,text width=26mm,align=left,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (101,-49.87) {배터리 소켓};
 \end{tikzpicture}}
 %@ end
-\Do{보드를 책상에 놓고 소켓 여섯 개 한가운데에 기둥을 세운다. 발에 비스듬히 파인 쪽이 배터리 소켓으로 간다.}
+\Do{보드를 책상에 놓고 소켓 여섯 개 한가운데에 기둥을 세운다. 발에 비스듬히 파인 쪽이 배터리 소켓을 본다.}
 \StepCheck{발의 납작한 면 여섯 개가 소켓 여섯 개와 마주 본다.}
 \end{step}
 \begin{step}{눈언덕을 잠깐 씌우기}\label{s:jig}
@@ -301,7 +300,7 @@
 \draw[white,line width=1.3pt] (101,-12.23)--(67.8,-12.23);\draw[berry,line width=.5pt] (101,-12.23)--(67.8,-12.23);\filldraw[fill=berry,draw=white,line width=.4pt] (67.8,-12.23) circle (.85);\node[anchor=west,inner sep=.7mm,text width=26mm,align=left,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (101,-12.23) {길쭉한 홈 여섯 개};
 \end{tikzpicture}}
 %@ end
-\Do{눈언덕을 기둥에 끼워 내린다. 볼트를 조이는 동안 기둥이 안 돌게 잡는 용도라 \ref{s:jigoff}단계에서 다시 뺀다.}
+\Do{눈언덕을 기둥에 끼워 내린다. 볼트를 조일 때 기둥이 안 돌게 잡아 두는 것이라 \ref{s:jigoff}단계에서 다시 뺀다.}
 \end{step}
 \begin{step}{뒤집어서 볼트 1개}
 %@ fig step_corebolt|bolt,key|bolt>M3 × 10|hole<보드 한가운데 구멍|snow<눈언덕을 같이 쥔다|key<렌치
@@ -321,7 +320,7 @@
 \draw[white,line width=1.3pt] (101,-14.95)--(65.54,-14.95);\draw[berry,line width=.5pt] (101,-14.95)--(65.54,-14.95);\filldraw[fill=berry,draw=white,line width=.4pt] (65.54,-14.95) circle (.85);\node[anchor=west,inner sep=.7mm,text width=26mm,align=left,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (101,-14.95) {M3 × 10};
 \end{tikzpicture}}
 %@ end
-\Do{보드와 기둥, 눈언덕을 한 손에 쥐고 뒤집어서 가운데 구멍에 볼트를 조인다. 기둥이 보드에서 뜨지 않게 누른 채 조인다.}
+\Do{보드와 기둥, 눈언덕을 한 손에 쥐고 뒤집어 가운데 구멍에 볼트를 조인다. 기둥이 보드에서 뜨지 않게 누른 채로 한다.}
 \end{step}
 \begin{step}{눈언덕 다시 빼기}\label{s:jigoff}
 %@ fig step_jigoff||snow<똑바로 위로|core>기둥은 그대로
@@ -359,8 +358,7 @@
 \draw[white,line width=1.3pt] (101,-37.43)--(67.37,-37.43);\draw[berry,line width=.5pt] (101,-37.43)--(67.37,-37.43);\filldraw[fill=berry,draw=white,line width=.4pt] (67.37,-37.43) circle (.85);\node[anchor=west,inner sep=.7mm,text width=26mm,align=left,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (101,-37.43) {네 칸 중 안쪽~두~칸};
 \end{tikzpicture}}
 %@ end
-\Do{\textbf{빨강은 +, 검정은 −}이다. 소켓 네 칸 가운데 안쪽 두 칸에 꽂고, 은색 핀이 안 보일 때까지 민다.}
-\StepCheck{선 색이 보드에 적힌 RED, BLACK과 같다.}
+\Do{\textbf{빨강이 +, 검정이 −}이다. 소켓 네 칸 중 안쪽 두 칸에 꽂고 은색 핀이 안 보일 때까지 민다.}
 \end{step}
 \begin{step}{핀을 접착제로 붙이기}
 %@ fig step_glue||pins>두 핀과 소켓이 만나는 곳|legs>소켓 뒤의 은색 다리 네 개
@@ -371,8 +369,7 @@
 \draw[white,line width=1.3pt] (101,-39.51)--(55.27,-39.51);\draw[berry,line width=.5pt] (101,-39.51)--(55.27,-39.51);\filldraw[fill=berry,draw=white,line width=.4pt] (55.27,-39.51) circle (.85);\node[anchor=west,inner sep=.7mm,text width=26mm,align=left,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (101,-39.51) {소켓 뒤의 은색 다리 네 개};
 \end{tikzpicture}}
 %@ end
-\Do{B-7000을 핀 위에 한 방울씩 찍고 소켓 뒤로 나온 은색 다리 네 개도 덮는다. 안 덮으면 빠진 핀이나 떨어진 볼트가 다리에 닿아 합선된다.}
-\StepCheck{몇 분 두어 겉이 굳은 뒤에 선을 살짝 당겨도 핀이 안 움직인다.}
+\Do{B-7000을 핀 위에 한 방울씩 찍고 소켓 뒤로 나온 은색 다리 네 개도 덮는다. 안 덮으면 빠진 핀이나 떨어진 볼트가 다리에 닿아 합선된다. 몇 분 뒤 겉이 굳으면 선을 살짝 당겨 본다.}
 \end{step}
 \begin{step}{보드를 화분에 얹기}\label{e:2}
 %@ fig step_board||lever<스위치 레버를 왼쪽 끝으로 밀어 둔다|usb>USB-C|sign>받침단의 사인|cable<남는 선은 반사통 속으로
@@ -424,7 +421,7 @@
 \draw[white,line width=1.3pt] (101,-16.53)--(74.59,-16.53);\draw[berry,line width=.5pt] (101,-16.53)--(74.59,-16.53);\filldraw[fill=berry,draw=white,line width=.4pt] (74.59,-16.53) circle (.85);\node[anchor=west,inner sep=.7mm,text width=26mm,align=left,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (101,-16.53) {모서리의 귀~여섯~개};
 \end{tikzpicture}}
 %@ end
-\Do{눈언덕을 기둥에 끼워 내린다. 어느 쪽으로 돌려도 된다.}
+\Do{눈언덕을 기둥에 끼워 내린다.}
 \StepCheck{귀 여섯 개가 금테 모서리의 둥근 자리에 들어갔고 홈 속으로 소켓 구멍이 보인다.}
 \end{step}
 \begin{step}{볼트 4개로 한꺼번에 조이기}
@@ -447,7 +444,7 @@
 \draw[white,line width=1.3pt] (101,-20.17)--(76.42,-20.17);\draw[berry,line width=.5pt] (101,-20.17)--(76.42,-20.17);\filldraw[fill=berry,draw=white,line width=.4pt] (76.42,-20.17) circle (.85);\node[anchor=west,inner sep=.7mm,text width=26mm,align=left,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (101,-20.17) {볼트};
 \end{tikzpicture}}
 %@ end
-\Do{뒤쪽 두 곳과 좌우 두 곳에 볼트를 반쯤 넣고 번갈아 조인다. 이 볼트 네 개가 눈언덕과 금테, 보드를 한꺼번에 잡는다. 산타 쪽 두 구멍은 비운다.}
+\Do{뒤쪽 두 곳과 좌우 두 곳에 볼트를 반쯤 넣은 뒤 번갈아 조인다. 이 네 개로 눈언덕, 금테, 보드가 한꺼번에 조여진다. 산타 쪽 두 구멍은 비운다.}
 \end{step}
 \begin{step}{금색 구슬 6개}
 %@ fig step_plugs|plug*6|plug<금색 구슬|hole<볼트 구멍
@@ -463,7 +460,7 @@
 \draw[white,line width=1.3pt] (27,-26.37)--(61.67,-23.55);\draw[berry,line width=.5pt] (27,-26.37)--(61.67,-23.55);\filldraw[fill=berry,draw=white,line width=.4pt] (61.67,-23.55) circle (.85);\node[anchor=east,inner sep=.7mm,text width=26mm,align=right,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (27,-26.37) {볼트 구멍};
 \end{tikzpicture}}
 %@ end
-\Do{볼트 구멍 여섯 곳에 구슬을 눌러 끼운다. 비워 둔 앞쪽 두 곳에도 끼운다.}
+\Do{비워 둔 앞쪽 두 곳까지, 볼트 구멍 여섯 곳에 구슬을 눌러 끼운다.}
 \end{step}
 \begin{step}{선물 상자 6개}\label{e:3}
 %@ fig step_gifts|gifts*6|gift>선물 상자|peg<눈 위의 꼭지
@@ -479,7 +476,7 @@
 \draw[white,line width=1.3pt] (101,-16.76)--(67.63,-16.76);\draw[berry,line width=.5pt] (101,-16.76)--(67.63,-16.76);\filldraw[fill=berry,draw=white,line width=.4pt] (67.63,-16.76) circle (.85);\node[anchor=west,inner sep=.7mm,text width=26mm,align=left,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (101,-16.76) {선물 상자};
 \end{tikzpicture}}
 %@ end
-\Do{상자 바닥의 구멍을 눈 위의 꼭지에 맞추고 누른다. 색은 마음대로 섞는다.}
+\Do{상자 바닥의 구멍을 눈 위의 꼭지에 맞춰 누른다.}
 \end{step}
 
 % ------------------------------------------------------------------ 4
@@ -499,7 +496,7 @@
 \draw[white,line width=1.3pt] (101,-25.62)--(60.38,-25.62);\draw[berry,line width=.5pt] (101,-25.62)--(60.38,-25.62);\filldraw[fill=berry,draw=white,line width=.4pt] (60.38,-25.62) circle (.85);\node[anchor=west,inner sep=.7mm,text width=26mm,align=left,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (101,-25.62) {구멍 속의 레버. 왼쪽 끝에 있다};
 \end{tikzpicture}}
 %@ end
-\Do{레버가 왼쪽 끝에 있는지 보고, 루돌프 창 위의 네모 구멍에 손잡이의 갈래를 레버에 씌우면서 똑바로 민다.}
+\Do{레버가 왼쪽 끝에 있는지 보고, 루돌프 창 위의 네모 구멍으로 손잡이를 넣어 갈래를 레버에 씌운다.}
 \StepCheck{좌우로 밀면 딸깍 걸린다. 아예 안 들어가면 위아래가 뒤집힌 것이다.}
 \end{step}
 \begin{step}{ON/OFF 판 끼우기}
@@ -535,7 +532,7 @@
 \draw[white,line width=1.3pt] (101,-35.26)--(58.51,-35.26);\draw[berry,line width=.5pt] (101,-35.26)--(58.51,-35.26);\filldraw[fill=berry,draw=white,line width=.4pt] (58.51,-35.26) circle (.85);\node[anchor=west,inner sep=.7mm,text width=26mm,align=left,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (101,-35.26) {EFFECT};
 \end{tikzpicture}}
 %@ end
-\Do{사슴과 달 창 위에 핀 세 개를 맞추고 판의 양 끝을 누른다. 글자가 있는 가운데는 버튼이라 누르지 않는다.}
+\Do{사슴과 달 창 위에 핀 세 개를 맞추고 판의 양 끝을 누른다. 가운데의 MODE, EFFECT 글자는 버튼이라 끼울 때 누르지 않는다.}
 \StepCheck{MODE와 EFFECT를 누르면 딸깍하고 다시 올라온다.}
 \end{step}
 \begin{step}{C타입 속통 넣기}
@@ -553,8 +550,7 @@
 \draw[white,line width=1.3pt] (101,-29.35)--(59.73,-29.35);\draw[berry,line width=.5pt] (101,-29.35)--(59.73,-29.35);\filldraw[fill=berry,draw=white,line width=.4pt] (59.73,-29.35) circle (.85);\node[anchor=west,inner sep=.7mm,text width=26mm,align=left,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (101,-29.35) {귀 두 개가 위};
 \end{tikzpicture}}
 %@ end
-\Do{마을 창 위의 구멍에 속통을 민다. 커넥터 자리만 뚫린 바닥이 먼저 들어가고 옆의 귀 두 개가 위로 간다.}
-\StepCheck{속통 바닥의 구멍으로 USB-C 입이 보인다.}
+\Do{마을 창 위의 구멍에 속통을 밀어 넣는다. 커넥터 자리만 뚫린 바닥이 안쪽으로 먼저 들어가고, 옆의 귀 두 개는 위로 간다.}
 \end{step}
 \begin{step}{C타입 앞판 끼우기}
 %@ fig step_usbplate|usb|chg<CHG가 왼쪽|full>FULL|pin<뒤의 핀 두 개
@@ -608,7 +604,7 @@
 \draw[white,line width=1.3pt] (101,-31.22)--(64.21,-31.22);\draw[berry,line width=.5pt] (101,-31.22)--(64.21,-31.22);\filldraw[fill=berry,draw=white,line width=.4pt] (64.21,-31.22) circle (.85);\node[anchor=west,inner sep=.7mm,text width=26mm,align=left,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (101,-31.22) {기둥의 홈};
 \end{tikzpicture}}
 %@ end
-\Do{날개 안쪽 모서리를 기둥의 홈에 넣고 똑바로 내린다. 여섯 장이 똑같아서 아무 홈에나 넣어도 된다. 날개의 발은 눈언덕의 길쭉한 홈으로 들어간다.}
+\Do{날개 안쪽 모서리를 기둥의 홈에 넣고 똑바로 내린다. 여섯 장이 똑같아서 아무 홈이나 된다. 날개의 발은 눈언덕의 길쭉한 홈으로 들어간다.}
 \end{step}
 \begin{step}{핀 네 개를 소켓에 꽂기}
 %@ fig step_edge||pins<핀 네 개|socket>소켓|core<기둥의 홈|head>검은 몸통이 소켓에 닿을 때까지
@@ -621,7 +617,7 @@
 \draw[white,line width=1.3pt] (101,-40.99)--(65.16,-40.99);\draw[berry,line width=.5pt] (101,-40.99)--(65.16,-40.99);\filldraw[fill=berry,draw=white,line width=.4pt] (65.16,-40.99) circle (.85);\node[anchor=west,inner sep=.7mm,text width=26mm,align=left,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (101,-40.99) {소켓};
 \end{tikzpicture}}
 %@ end
-\Do{핀이 소켓에 닿으면 발 바로 위를 잡고 지그시 누른다. 그림은 안쪽이 보이게 눈언덕을 뺀 것이다.}
+\Do{핀이 소켓에 닿으면 발 바로 위를 잡고 지그시 누른다. 그림은 안이 보이게 눈언덕을 뺐다.}
 \StepCheck{날개의 발이 기둥의 발에 얹혀 더 내려가지 않는다.}
 \Warn{안 들어가면 빼서 핀이 휘었는지 본다. 휜 핀은 손톱으로 편다.}
 \end{step}
@@ -652,7 +648,7 @@
 \draw[white,line width=1.3pt] (101,-2.88)--(64.91,-2.88);\draw[berry,line width=.5pt] (101,-2.88)--(64.91,-2.88);\filldraw[fill=berry,draw=white,line width=.4pt] (64.91,-2.88) circle (.85);\node[anchor=west,inner sep=.7mm,text width=26mm,align=left,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (101,-2.88) {별까지 켜지는지};
 \end{tikzpicture}}
 %@ end
-\Do{셀 없이 USB만 꽂고 스위치를 켠다. 날개 앞뒤와 화분의 창이 다 켜지는지 보고 MODE와 EFFECT도 눌러 본다. 셀이 없으면 충전 표시등의 초록불에 빨간불이 희미하게 깜빡인다.}
+\Do{셀 없이 USB만 꽂고 스위치를 켠다. 날개 앞뒤와 화분의 창이 다 켜지는지 보고 MODE와 EFFECT도 눌러 본다. 셀이 없어서 충전 표시등은 초록불이 켜진 채 빨간불이 희미하게 깜빡인다.}
 \Warn{다 봤으면 \textbf{USB를 뽑고 스위치를 끈다.}}
 \end{step}
 
@@ -725,17 +721,17 @@
 \draw[white,line width=1.3pt] (101,-37.07)--(75.73,-37.07);\draw[berry,line width=.5pt] (101,-37.07)--(75.73,-37.07);\filldraw[fill=berry,draw=white,line width=.4pt] (75.73,-37.07) circle (.85);\node[anchor=west,inner sep=.7mm,text width=26mm,align=left,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (101,-37.07) {빨간 봉};
 \end{tikzpicture}}
 %@ end
-\Do{\textbf{USB를 뽑고 스위치를 끈다.} 트리를 눕히고 멀티미터를 도통 시험(삐 소리)에 놓은 뒤 홀더의 두 금속에 댄다.}
-\Warn{삐 소리가 나면 셀을 넣지 말고, 핀끼리 닿았거나 선이 눌린 곳을 찾아 고친다.}
+\Do{\textbf{USB를 뽑고 스위치를 끈다.} 트리를 눕히고 멀티미터를 도통 시험(삐 소리)에 놓고 홀더의 두 금속에 댄다.}
+\Warn{삐 소리가 나면 셀을 넣지 말고, 핀끼리 닿았거나 선이 눌린 데를 찾는다.}
 \end{step}
 \begin{wide}{셀 고르기}
-\textbf{3.6 V나 3.7 V라고 적힌 리튬이온 18650}을 쓴다. 태양광 정원등에 많이 든 3.2 V 셀(LiFePO4)은 이 트리에 넣으면 4.2 V까지 과충전되므로 쓰지 않는다.
+\textbf{3.6 V나 3.7 V라고 적힌 리튬이온 18650}을 쓴다. 태양광 정원등에 많은 3.2 V 셀(LiFePO4)은 이 트리에 넣으면 4.2 V까지 과충전된다.
 
-보호 회로가 달린 셀은 69 mm라서 안 들어간다. 65 mm짜리를 쓰고, 노트북에서 나온 것(5--10 A)이면 된다. 전동공구용(20 A 이상)은 합선됐을 때 더 위험하다.
+보호 회로가 달린 셀은 69 mm라서 안 들어간다. 65 mm짜리면 되고 노트북에서 뺀 것(5--10 A)도 된다. 전동공구용(20 A 이상)은 합선됐을 때 더 위험하다.
 
-\textbf{2.5 V 아래로 내려간 셀은 버린다.} 껍질이나 + 쪽의 하얀 고리가 찢어졌거나, 찌그러졌거나, 녹이나 샌 자국이 있는 셀도 버린다.
+\textbf{2.5 V 아래로 내려간 셀은 버린다.} 껍질이나 + 쪽의 하얀 고리가 찢어진 셀, 찌그러진 셀, 녹이나 샌 자국이 있는 셀도 버린다.
 
-보호 칩이 받침 보드에 있어서 홀더와 선, 배터리 소켓에서 생긴 합선은 끊지 못한다. \textbf{앞으로 보드를 들거나 볼트를 풀거나 핀을 뺄 때는 먼저 USB를 뽑고, 스위치를 끄고, 셀을 뺀다.}
+받침 보드의 보호 칩은 홀더와 선, 배터리 소켓에서 난 합선은 못 끊는다. \textbf{나중에 보드를 들거나 볼트를 풀거나 핀을 뺄 때는 USB를 뽑고 스위치를 끄고 셀부터 뺀다.}
 \end{wide}
 \begin{step}{셀 넣기}\label{s:cell}
 %@ fig step_cell|cell|minus<납작한 끝(−)|spring<용수철 쪽|plus>볼록한 끝(+)|tape>비닐 테이프 띠. 끝을 밖으로 남긴다
@@ -753,8 +749,7 @@
 \draw[white,line width=1.3pt] (101,-39.88)--(79.13,-37.69);\draw[berry,line width=.5pt] (101,-39.88)--(79.13,-37.69);\filldraw[fill=berry,draw=white,line width=.4pt] (79.13,-37.69) circle (.85);\node[anchor=west,inner sep=.7mm,text width=26mm,align=left,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (101,-39.88) {볼록한 끝(+)};
 \end{tikzpicture}}
 %@ end
-\Do{셀 밑에 비닐 테이프를 띠처럼 깔고 \textbf{납작한 끝(−)을 용수철 쪽}으로 밀어 넣은 다음 눌러 끼운다.}
-\StepCheck{테이프 끝이 밖에 남아 있다. 셀을 뺄 때 이 띠를 당긴다. 금속 도구로 파내면 합선될 수 있다.}
+\Do{셀 밑에 비닐 테이프를 띠처럼 깔고 \textbf{납작한 끝(−)이 용수철 쪽}으로 가게 눌러 끼운다. 테이프 끝은 밖에 남긴다. 셀을 뺄 때 이 띠를 당기는데, 금속 도구로 파내면 합선될 수 있다.}
 \end{step}
 \begin{step}{뚜껑 닫고 볼트 1개}
 %@ fig step_lid|lid,bolt,key|slot>혀가 걸리는 쪽|tongue<뚜껑의 혀를 먼저|bolt>M3 × 10
@@ -787,24 +782,24 @@
 \draw[white,line width=1.3pt] (101,-35.12)--(62.21,-35.12);\draw[berry,line width=.5pt] (101,-35.12)--(62.21,-35.12);\filldraw[fill=berry,draw=white,line width=.4pt] (62.21,-35.12) circle (.85);\node[anchor=west,inner sep=.7mm,text width=26mm,align=left,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (101,-35.12) {충전 표시등. 빨강은 충전 중, 초록은 완료};
 \end{tikzpicture}}
 %@ end
-\Do{USB를 한 번 꽂았다 빼고 스위치를 켠다. 새 셀을 넣은 직후에는 보호 칩이 전원을 막고 있을 때가 있는데 USB를 꽂으면 풀린다.}
+\Do{USB를 한 번 꽂았다 빼고 스위치를 켠다. 새 셀을 넣은 직후에는 이렇게 해야 켜질 때가 있다.}
 \StepCheck{USB를 뽑아도 불이 들어오고, 따로 뽑은 QR 꼬리표를 휴대폰으로 찍으면 조종 페이지가 열린다.}
 \Warn{첫 충전은 딱딱한 바닥에서 하고 끝날 때까지 지켜본다.}
 \end{step}
 
 % =====================================================================
 \plainhead{날개 바꾸기와 막힐 때}
-\textbf{USB를 뽑고, 스위치를 끄고, 바닥 뚜껑을 열어 셀을 뺀다.} 별 덮개의 앞뒤를 벌려 떼고 꼭대기 캡을 위로 뺀 다음, 날개의 발 바로 위를 잡고 똑바로 뽑는다. 좌우로 흔들면 핀이 휜다. 눈언덕과 금테는 풀지 않는다. 스위치 판과 버튼 판, 이름판은 판의 짧은 쪽 끝과 금테 사이에 얇은 플라스틱을 넣어 들어 올린다. 다 만든 뒤에 불이 안 켜지거나 충전이 안 되면 설계 문서의 “안 될 때”를 본다.
+\textbf{USB를 뽑고 스위치를 끄고 바닥 뚜껑을 열어 셀부터 뺀다.} 별 덮개 두 쪽을 벌려 떼고 꼭대기 캡을 위로 뺀 뒤, 날개의 발 바로 위를 잡고 똑바로 뽑는다. 좌우로 흔들면 핀이 휜다. 눈언덕과 금테는 안 풀어도 된다. 스위치 판, 버튼 판, 이름판은 판의 짧은 쪽 끝과 금테 사이에 얇은 플라스틱을 넣어 들어 올린다. 다 만든 뒤에 불이 안 켜지거나 충전이 안 되면 설계 문서의 “안 될 때”를 본다.
 
 \begin{doctable}{조립할 때 생기는 문제}{L{124bp}Y}
 \hd{증상} & \hd{볼 것} \\\HR
-눈언덕이 끝까지 안 내려간다 & 중심 기둥이 돌아갔다. 기둥 볼트를 반 바퀴 풀고 눈언덕을 씌운 채로 다시 조인다 \\\RK
+눈언덕이 끝까지 안 내려간다 & 중심 기둥이 돌아갔다. 기둥 볼트를 반 바퀴 풀고 눈언덕을 씌운 채 다시 조인다 \\\RK
 금테가 안 내려간다 & USB-C와 구멍이 어긋났거나 보드가 덜 내려갔다. 보드 밑에 선이 끼었는지 본다 \\\RR
-손잡이가 안 움직인다 & ON/OFF 판을 빼고 손잡이를 뺀다. 구멍 속 레버를 왼쪽 끝으로 민 뒤 갈래를 레버에 다시 씌운다 \\\RR
-버튼이 눌린 채로 있다 & 판이 비뚤게 꽂혔다. 양 끝을 눌러서 바로잡는다. 판 둘레의 좁은 틈에 출력할 때 생긴 실이 남아 있으면 칼로 뗀다 \\\RR
-버튼을 눌러도 반응이 없다 & 딸깍 소리가 나면 버튼 판은 맞게 끼운 것이다. 전원 스위치와 펌웨어를 본다 \\\RR
-날개 하나가 안 켜진다 & 끝까지 다시 꽂는다. 그래도 안 되면 다른 자리에 꽂아 본다. 거기서 켜지면 소켓이 문제이다 \\\RR
-캡이 안 들어간다 & 높이가 다른 날개가 있다. 덜 꽂힌 날개를 끝까지 누른다 \\\RR
+손잡이가 안 움직인다 & ON/OFF 판과 손잡이를 뺀다. 구멍 속 레버를 왼쪽 끝으로 밀고 갈래를 다시 씌운다 \\\RR
+버튼이 눌린 채로 있다 & 판이 비뚤게 꽂혔으면 양 끝을 눌러 바로잡는다. 판 둘레 틈에 출력할 때 생긴 실이 있으면 칼로 뗀다 \\\RR
+버튼을 눌러도 반응이 없다 & 딸깍 소리가 나면 버튼 판은 맞게 끼워진 것이다. 전원 스위치와 펌웨어를 본다 \\\RR
+날개 하나가 안 켜진다 & 끝까지 다시 꽂는다. 그래도 안 되면 다른 자리에 꽂아 보고, 거기서 켜지면 소켓 문제이다 \\\RR
+캡이 안 들어간다 & 덜 꽂힌 날개가 있다. 끝까지 누른다 \\\RR
 \end{doctable}
 
 \end{document}

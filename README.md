@@ -19,9 +19,9 @@ LED 432개는 ESP32-C3 하나로 켠다. 휴대폰을 Wi-Fi로 연결해 조명 
 
 ## 문서
 
-- [설계 문서](01_Documents/ChristmaSMTree.pdf): 구조, 회로, 사용법
-- [조립 설명서](01_Documents/ChristmaSMTree_Assembly.pdf)
-- [제작 자료](01_Documents/ChristmaSMTree_Production.pdf): 비용, JLCPCB 주문, 부품, 3D 출력, 회로도
+- [설계 문서](01_Documents/01_ChristmaSMTree.pdf): 구조, 회로, 사용법
+- [제작 자료](01_Documents/02_ChristmaSMTree_Production.pdf): 비용, JLCPCB 주문, 부품, 3D 출력, 회로도
+- [조립 설명서](01_Documents/03_ChristmaSMTree_Assembly.pdf)
 
 ## 폴더
 
