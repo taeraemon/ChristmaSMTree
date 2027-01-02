@@ -17,10 +17,10 @@ OUT = {1: S.ROOT / "hw/Print/plates", 5: S.ROOT / "hw/Print/plates_5sets", 0: S.
 PLATES = {
     "1_red": (["빨강"], None, dict(pot=1, nose=1, gift1=2), {}, False),
     "2_white": (["흰색"], None, dict(plinth=1, snow=1, liner=1, lid=1, core=1, gift3=2), dict(core=1), False),
-    "3_gold": (["금색"], None, dict(rim=1, plug=6, knob=1, cap=1, gift2=2), dict(plug=1, knob=1, cap=1), False),          # 작은 것은 잃어버릴 것을 생각해 하나씩 더
+    "3_gold": (["금색"], None, dict(rim=1, plug=6, knob=1, cap=1, gift2=2, usb_cup=1), dict(plug=1, knob=1, cap=1), False),          # 작은 것은 잃어버릴 것을 생각해 하나씩 더
     "4_windows": (["흰색", "검정"], .52, dict(window1=1, window2=1, window3=1, window4=1, window5=1, window6=1, tag=1), {}, False),
-    "5_nameplates": (["빨강", "금색"], .84, dict(plate1=1, plate2=1, plate3=1, keys=1, power=1), {}, False),
-    "6_star": (["흰색"], None, dict(star=2), {}, True),
+    "5_nameplates": (["빨강", "금색"], .84, dict(plate1=1, plate2=1, plate3=1, keys=1, power=1, usb=1), {}, False),
+    "6_star": (["흰색"], None, dict(star=2, starpin=4), dict(starpin=2), True),
 }
 UPGRADE = {**PLATES, "1_red": (["빨강"], None, dict(gift1=2), {}, False), "2_white": (["흰색"], None, dict(snow=1, gift3=2), {}, False)}; del UPGRADE["4_windows"]          # 화분, 받침단, 창문, 반사통, 중심 기둥은 그대로 쓴다
 

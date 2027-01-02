@@ -4,7 +4,7 @@
 \documentclass[10pt,a4paper]{article}
 \usepackage{smtree}
 \usepackage{circuitikz}
-\DocName{설계 문서}\DocInfo{출력물 v2, 2027-01-01}
+\DocName{설계 문서}\DocInfo{출력물 v2, 2027-01-02}
 
 \begin{document}
 %@ nums
@@ -19,7 +19,7 @@
 \thispagestyle{first}
 
 {\Huge\bfseries Christma\textcolor{berry}{S}\textcolor{tree}{MT}ree\par}
-{\large 6면 SMT 크리스마스 트리 설계 문서\hfill\normalsize\color{smgray}Taeraemon, 2027-01-01, 출력물 v2\par}
+{\large 6면 SMT 크리스마스 트리 설계 문서\hfill\normalsize\color{smgray}Taeraemon, 2027-01-02, 출력물 v2\par}
 \vskip1mm{\color{tree}\hrule height 1bp}\vskip3mm
 
 LED가 붙은 날개 보드 여섯 장을 받침 보드에 꽂아서 세우는 크리스마스 트리이다. 화분의 여섯 면에는 그림이 하나씩 있고, 안쪽에서 LED를 켜면 그림자로 비친다. 휴대폰을 Wi-Fi로 연결하면 조명 효과와 캐럴을 고를 수 있다. 보드는 JLCPCB에서 부품까지 붙여서 받고 나머지는 3D 프린터로 뽑는다. 손으로 납땜하는 곳은 없다. 조립하는 순서는 \texttt{ChristmaSMTree\_Assembly.pdf}에 따로 정리했다.
@@ -701,13 +701,13 @@ P1S에서 0.4 노즐, PLA, 0.16 mm로 뽑는다. 베드는 Textured PEI이고 55
 \texttt{2\_white\_b} & 흰색 & 7시간 26분 & 183 g & 받침단, 눈언덕 3, 배터리 뚜껑 2, 중심 기둥 3 \\\RR
 \texttt{2\_white\_c} & 흰색 & 5시간 19분 & 130 g & 눈언덕 2, 반사통 2, 배터리 뚜껑, 중심 기둥, 선물(흰색) 8 \\\RR
 \texttt{2\_white\_d} & 흰색 & 1시간 47분 & 56 g & 반사통 3, 선물(흰색) 2 \\\RR
-\texttt{3\_gold\_a} & 금색 & 3시간 6분 & 84 g & 금테 3, 꼭대기 캡 6, 선물(금색) \\\RR
-\texttt{3\_gold\_b} & 금색 & 3시간 19분 & 74 g & 금테 2, 구슬 32, 스위치 손잡이 7, 꼭대기 캡, 선물(금색) 9 \\\RR
+\texttt{3\_gold\_a} & 금색 & 2시간 54분 & 80 g & 금테 3, C타입 속통 4 \\\RR
+\texttt{3\_gold\_b} & 금색 & 3시간 42분 & 78 g & 금테 2, 구슬 32, 스위치 손잡이 7, 꼭대기 캡 7, 선물(금색) 10, C타입 속통 \\\RR
 \texttt{4\_windows\_a} & 흰색 → 검정 & 1시간 48분 & 41 g & 그림 창 12, QR 꼬리표 5 \\\RR
 \texttt{4\_windows\_b} & 흰색 → 검정 & 1시간 23분 & 28 g & 그림 창 18 \\\RR
-\texttt{5\_nameplates} & 빨강 → 금색 & 1시간 17분 & 22 g & 이름판 15, MODE/EFFECT 판 5, ON/OFF 판 5 \\\RR
-\texttt{6\_star} & 흰색 & 2시간 57분 & 40 g & 별 덮개 반쪽 10 \\\RK\TR
-\textbf{합계} & 12판 & \textbf{43시간 31분} & \textbf{1034 g} &  \\\RR
+\texttt{5\_nameplates} & 빨강 → 금색 & 1시간 36분 & 28 g & 이름판 15, MODE/EFFECT 판 5, ON/OFF 판 5, C타입 앞판 5 \\\RR
+\texttt{6\_star} & 흰색 & 3시간 52분 & 47 g & 별 덮개 반쪽 10, 딸깍 핀 24 \\\RK\TR
+\textbf{합계} & 12판 & \textbf{44시간 57분} & \textbf{1046 g} &  \\\RR
 %@ end
 \end{doctable}
 
@@ -715,11 +715,11 @@ P1S에서 0.4 노즐, PLA, 0.16 mm로 뽑는다. 베드는 Textured PEI이고 55
 %@ plates 1
 \texttt{1\_red} & 빨강 & 1시간 45분 & 36 g & 화분 틀, 루돌프 코, 선물(빨강) 2 \\\RK
 \texttt{2\_white} & 흰색 & 4시간 27분 & 114 g & 받침단, 눈언덕, 반사통, 배터리 뚜껑, 중심 기둥 2, 선물(흰색) 2 \\\RR
-\texttt{3\_gold} & 금색 & 1시간 21분 & 33 g & 금테, 구슬 7, 스위치 손잡이 2, 꼭대기 캡 2, 선물(금색) 2 \\\RR
+\texttt{3\_gold} & 금색 & 1시간 23분 & 32 g & 금테, 구슬 7, 스위치 손잡이 2, 꼭대기 캡 2, 선물(금색) 2, C타입 속통 \\\RR
 \texttt{4\_windows} & 흰색 → 검정 & 40분 & 14 g & 그림 창 6, QR 꼬리표 \\\RR
-\texttt{5\_nameplates} & 빨강 → 금색 & 19분 & 5 g & 이름판 3, MODE/EFFECT 판, ON/OFF 판 \\\RR
-\texttt{6\_star} & 흰색 & 33분 & 8 g & 별 덮개 반쪽 2 \\\RK\TR
-\textbf{합계} & 6판 & \textbf{9시간 5분} & \textbf{211 g} &  \\\RR
+\texttt{5\_nameplates} & 빨강 → 금색 & 23분 & 6 g & 이름판 3, MODE/EFFECT 판, ON/OFF 판, C타입 앞판 \\\RR
+\texttt{6\_star} & 흰색 & 44분 & 9 g & 별 덮개 반쪽 2, 딸깍 핀 6 \\\RK\TR
+\textbf{합계} & 6판 & \textbf{9시간 21분} & \textbf{213 g} &  \\\RR
 %@ end
 \end{doctable}
 
@@ -729,9 +729,11 @@ P1S에서 0.4 노즐, PLA, 0.16 mm로 뽑는다. 베드는 Textured PEI이고 55
 
 v1으로 첫 세트를 조립해 보고 출력물을 여러 군데 고쳤다. 보드는 그대로이다.
 
-꼭대기는 고리 두 조각을 가지 사이에서 맞물리게 했었는데, 지금은 캡 하나를 위에서 눌러 끼운다. 눈언덕은 얇은 조각 여섯 개를 세워서 뽑았더니 휘었고, 얹어만 두는 것이라 고정되지도 않았다. 눕혀서 한 판으로 뽑고 금테의 볼트 네 개로 같이 조이게 바꿨다. 오너먼트마다 씌우던 동그란 덮개는 84개를 하나씩 끼워야 해서 없앴다. 별에만 덮개를 씌우고, 덮개의 턱이 별 보드의 다리에 걸린다.
+꼭대기는 고리 두 조각을 가지 사이에서 맞물리게 했었는데, 지금은 캡 하나를 위에서 눌러 끼운다. 눈언덕은 얇은 조각 여섯 개를 세워서 뽑았더니 휘었고, 얹어만 두는 것이라 고정되지도 않았다. 눕혀서 한 판으로 뽑고 금테의 볼트 네 개로 같이 조이게 바꿨다. 오너먼트마다 씌우던 동그란 덮개는 84개를 하나씩 끼워야 해서 없앴다. 별에만 덮개를 씌우고, 덮개의 턱이 별 보드의 다리에 걸린다. 덮개 두 쪽은 1.75 mm 필라멘트 토막으로 이었다가 잘 안 꽂혀서 딸깍 핀 네 개로 바꿨다.
 
 전원 스위치 손잡이는 레버보다 커서 들어가지 않았고, MODE와 EFFECT 조각은 버튼에 닿지 않았다. 둘 다 부품 치수를 다시 보고 새로 그렸다. 손잡이는 금테를 씌운 다음 밖에서 끼우고, 갈래가 레버를 1 mm 문다. 버튼은 판에 달린 얇은 팔이 휘면서 누르고, 팔과 버튼 사이는 0.33 mm이다. 이름판과 선물은 접착하지 않고 눌러서 끼운다.
+
+USB-C 자리는 네모로 뚫어 두었더니 안의 보드가 그대로 보였다. 빨간 앞판을 덧대고, 그 뒤에는 커넥터 입만 남기고 막은 속통을 넣는다. 속통을 앞판에 붙여 만들면 바닥이 허공에 찍혀서 따로 뽑는다.
 
 v2는 아직 뽑아 보지 않았다. \texttt{tools/assembly\_check.py}로 조립 순서대로 넣어 봤을 때는 부딪치는 곳이 없었다. 5세트를 뽑기 전에 \texttt{hw/Print/plates\_upgrade}만 뽑아서 첫 세트에 끼워 볼 생각이다. v1 파일은 깃 태그 \texttt{v1.0}에 있다.
 

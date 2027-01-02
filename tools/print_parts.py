@@ -116,23 +116,26 @@ def rim():
     for k in range(6):
         b -= corner(k, D["screw_r"]) * cyl(8.3, SEAT, RT + 1)
         for v in (-17.5, 17.5): b += side(k, 0, v) * Plane.XZ.offset(-1.5).location * extrude(poly([(EDGE + .12, 0), (EDGE + .12, -3.4), (43.6, -5.4), (43.6, 0)]), 3)          # 받침 보드의 변에 바로 닿아 자리를 잡는 갈비. 버튼과 스위치가 어긋나지 않게 한다
-    b -= side(USB_K, 46, 0, USB_Z) * Box(14, 17.4, 8.2)                        # USB 플러그 손잡이까지 들어간다. 옆으로 충전 표시등이 보인다
+    b -= side(USB_K, 46, 0, USB_Z) * Box(14, 20.0, 8.8)                        # USB 포트의 속통 자리. 겉은 앞판이 가린다
     b -= side(USB_K, 44.0, 0, RB - 1) * Box(2.0, 11.4, 11, align=MIN)           # 금테를 내릴 때 USB 커넥터 끝이 지나가는 홈
     b -= side(ESP_K, 42.0, 0, -.5) * Box(3.4, 19.8, 4.2, align=MIN)            # ESP32 모듈의 안테나 끝
-    for k in (*PLATE, BTN_K, SW_K):                                            # 판 자리. 양 끝의 작은 갈비가 판을 꽉 문다
-        b -= side(k, RO - PLATE_IN, 0, PLATE_Z - PLATE_H / 2 - .15) * Pos(0, -PLATE_W / 2 - .15, 0) * Box(3, PLATE_W + .3, PLATE_H + .3, align=(Align.MIN,) * 3)
-        for s in (-1, 1): b += side(k, RO - .55, s * (PLATE_W / 2 + .24), PLATE_Z - 3) * Cylinder(.3, 6, align=MIN)
+    for k in (*PLATE, BTN_K, SW_K, USB_K):                                     # 판 자리. 양 끝의 작은 갈비가 판을 꽉 문다
+        h, zc = (USB_H, USB_ZC) if k == USB_K else (PLATE_H, PLATE_Z)
+        b -= side(k, RO - PLATE_IN, 0, zc - h / 2 - .15) * Pos(0, -PLATE_W / 2 - .15, 0) * Box(3, PLATE_W + .3, h + .3, align=(Align.MIN,) * 3)
+        for s in (-1, 1): b += side(k, RO - .55, s * (PLATE_W / 2 + .24), zc - 3) * Cylinder(.3, 6, align=MIN)
     at = lambda k, u0, u1, v0, v1, z0, z1: side(k, (u0 + u1) / 2, (v0 + v1) / 2, z0) * Box(u1 - u0, v1 - v0, z1 - z0, align=MIN); OUTER = RO - PLATE_IN + .01
     b -= at(BTN_K, 40.3, 43.7, -7.3, 7.3, -.5, 2.7) + at(BTN_K, OUTER - .9, OUTER, -22.8, 22.8, PLATE_Z + KEY[0] - .4, PLATE_Z + KEY[1] + .4)                                        # 단추 몸통이 지나가는 자리와 버튼 혀가 눌려 들어가는 자리
     for v in (-3.6, 3.6): b -= at(BTN_K, 43.5, OUTER, v - 1.95, v + 1.95, 0, 2.95)                                                                                                # 누름 막대
     b -= at(SW_K, 40.9, 43.7, -4.7, 4.7, -.5, 2.9) + at(SW_K, 43.4, 46.4, -3.95, 3.95, -1.8, 2.8) + at(SW_K, 46.3, OUTER, -6.5, 6.5, -1.8, 2.8)                                   # 스위치 손잡이: 레버를 무는 갈래, 목, 날개판
-    for k in (BTN_K, SW_K):
-        for v in PIN_V: b -= side(k, OUTER - 4.6, v, PLATE_Z + PIN_Y) * Rot(0, 90, 0) * Cylinder(1.45, 4.7, align=MIN)
+    for k, vs in ((BTN_K, PIN_V), (SW_K, PIN_V), (USB_K, USB_PIN_V)):
+        for v in vs: b -= side(k, OUTER - 4.6, v, PLATE_Z + PIN_Y) * Rot(0, 90, 0) * Cylinder(1.45, 4.7, align=MIN)
     return b
 
 
 FILM = .2                                         # 아래를 보는 볼트 머리 자리의 구멍을 막는 얇은 막. 공중에 뜨는 첫 층이 곧게 걸쳐지게 하고, 볼트를 밀면 뚫린다
 PLATE, PLATE_W, PLATE_H, PLATE_IN, PLATE_Z = {1: "Merry Christmas", 2: None, 5: "ChristmaSMTree"}, 51.0, 10.6, 1.0, -.6          # None은 만든 사람의 사인
+USB_H, USB_ZC, USB_PIN_V, LAMP_Z = 12.4, .3, (-20.0, 20.0), .4          # C타입 앞판: 높이, 가운데 높이, 핀 자리, 충전 표시등의 높이. 플러그 구멍이 들어가게 다른 판보다 조금 높다(아래 끝은 같다)
+USB_BACK, USB_FLOOR, USB_WALL, USB_MOUTH = 42.97, 43.45, .84, (9.6, 3.9)   # 속통: 바닥 뒷면과 윗면의 반지름, 벽 두께(두 줄), 뚫린 자리. 커넥터 입(8.94 x 3.26)은 43.25, 다 꽂은 플러그 머리는 43.7, 보드 끝은 42.87
 def star(r, x, y, q=.45): return poly([(x + (r if i % 2 == 0 else r * q) * math.sin(i * math.pi / 5), y + (r if i % 2 == 0 else r * q) * math.cos(i * math.pi / 5)) for i in range(10)])
 def plate(k):
     """빨간 바탕 0.84에 금색 글자 0.8. 눕혀서 찍고 0.84 mm에서 필라멘트를 바꾼다."""
@@ -168,12 +171,13 @@ def word(s, x, w, h, y=0):
         size -= .1
 
 
-def face(words, holes):
+def face(words, holes, h=None, pins=None, pin_y=None):
     """빨간 앞판과 금색 뒤판. 글자는 빨강을 뚫어 뒤의 금색이 보인다."""
-    blank = lambda z, h: Pos(0, 0, z) * fillet(Box(PLATE_W, PLATE_H, h, align=MIN).edges().filter_by(Axis.Z), 1.6); red, gold = blank(.8, N1), blank(0, .8)
+    h = h or PLATE_H; pins = pins or PIN_V; pin_y = PIN_Y if pin_y is None else pin_y
+    blank = lambda z, t: Pos(0, 0, z) * fillet(Box(PLATE_W, h, t, align=MIN).edges().filter_by(Axis.Z), 1.6); red, gold = blank(.8, N1), blank(0, .8)
     for s in words: red -= s
     for s in holes: red -= s; gold -= s
-    for v in PIN_V: p = Pos(v, PIN_Y, .1) * Rot(180, 0, 0) * (Cylinder(1.4, 3.6, align=MIN) + Pos(0, 0, 3.6) * Cone(1.4, 1.0, .5, align=MIN)); gold += p
+    for v in pins: p = Pos(v, pin_y, .1) * Rot(180, 0, 0) * (Cylinder(1.4, 3.6, align=MIN) + Pos(0, 0, 3.6) * Cone(1.4, 1.0, .5, align=MIN)); gold += p
     return red, gold
 
 
@@ -191,6 +195,29 @@ TIP = 42.80 + .30                                 # 누름 막대의 끝. 단추
 def power():
     """ON / OFF. 가운데 창으로 손잡이가 나오고, 손잡이의 날개판을 뒤에서 가둔다."""
     return face(word("ON", -14.2, 12, 5.6, .9) + word("OFF", 14.2, 14, 5.6, .9), [Pos(0, 1.1, -1) * Box(6.8, 4.5, 4, align=MIN)])
+
+
+def pill(w, t, y, z, h):
+    """가로 w, 세로 t인 알약 모양. z에서 h만큼 세운다."""
+    return Pos(0, y, z) * (Box(w - t, t, h, align=MIN) + Pos(-(w - t) / 2, 0, 0) * Cylinder(t / 2, h, align=MIN) + Pos((w - t) / 2, 0, 0) * Cylinder(t / 2, h, align=MIN))
+
+
+def usb_plate():
+    """C타입 포트 앞판. 가운데는 플러그 머리(규격 최대 12.35 x 6.5)만 지나가는 알약 구멍, 빨강을 더 넓게 따서 금색 테가 보인다. 양옆의 작은 구멍으로 충전 표시등이 보인다."""
+    y = USB_Z - USB_ZC; lamps = [Pos(s * 8.4, LAMP_Z - USB_ZC, -1) * Cylinder(1.2, 4, align=MIN) for s in (-1, 1)]
+    red, gold = face(word("CHG", -16.6, 11, 5.6, .2) + word("FULL", 16.6, 11, 5.6, .2), [pill(12.8, 6.8, y, -1, 4), *lamps], h=USB_H, pins=USB_PIN_V, pin_y=PLATE_Z + PIN_Y - USB_ZC)
+    return red - pill(14.0, 8.0, y, .8, 4), gold
+
+
+def usb_cup():
+    """앞판 구멍 뒤에 넣는 속통. 커넥터 입만 남기고 바닥을 막아 보드가 안 보인다. 바닥을 베드에 대고 찍어 다리도 돌출도 없다.
+    x는 가로, y는 위(커넥터 가운데가 0), z는 바닥 뒷면에서 바깥쪽. 위쪽 두 귀가 좌우를, 위아래 갈비가 앞뒤 흔들림을 잡는다."""
+    L = RO - PLATE_IN - .1 - USB_BACK; w, t = 12.8 + 2 * USB_WALL, 6.8 + 2 * USB_WALL; (mw, mt) = USB_MOUTH
+    b = pill(w, t, 0, 0, L)
+    for s in (-1, 1): b += Pos(s * (w / 2 - .6 + 9.9) / 2, 2.3, 0) * Box(9.9 - w / 2 + .6, 3.0, 1.0, align=MIN)
+    for x in (-2.4, 2.4):
+        for y in (-1, 1): b += Pos(x, y * (t / 2 - .05), 0) * Cylinder(.3, L - .4, align=MIN)
+    return b - pill(12.8, 6.8, 0, USB_FLOOR - USB_BACK, L) - pill(mw, mt, 0, -1, 3)
 
 
 def knob():
@@ -323,14 +350,14 @@ if __name__ == "__main__":
     for k in range(6): w, b = panel(k); keep(f"window{k+1}_white", w, "white", 1); keep(f"window{k+1}_black", b, "black", 1)
     for i, k in enumerate(PLATE): w, b = plate(k); keep(f"plate{i+1}_red", w, "red", 1); keep(f"plate{i+1}_gold", b, "gold", 1)
     w, b = tag(); keep("tag_white", w, "white", 1); keep("tag_black", b, "black", 1)
-    w, b = buttons(); keep("keys_red", w, "red", 1); keep("keys_gold", b, "gold", 1); w, b = power(); keep("power_red", w, "red", 1); keep("power_gold", b, "gold", 1); top, cap_z = cap()
-    keep("nose", nose(), "red", 1); keep("knob", knob(), "gold", 1); keep("plug", plug(), "gold", 6); keep("cap", top, "gold", 1)
+    w, b = buttons(); keep("keys_red", w, "red", 1); keep("keys_gold", b, "gold", 1); w, b = power(); keep("power_red", w, "red", 1); keep("power_gold", b, "gold", 1); w, b = usb_plate(); keep("usb_red", w, "red", 1); keep("usb_gold", b, "gold", 1); top, cap_z = cap()
+    keep("usb_cup", usb_cup(), "gold", 1); keep("nose", nose(), "red", 1); keep("knob", knob(), "gold", 1); keep("plug", plug(), "gold", 6); keep("cap", top, "gold", 1)
     for i, s in enumerate(((10, 8, 10), (8.5, 10, 8.5), (11, 6.5, 8.5))): keep(f"gift{i+1}", gift(*s), "mixed", 2)
     for k in range(6): keep(f"window{k+1}", parts[f"window{k+1}_white"][0] + parts[f"window{k+1}_black"][0], "white/black", 1)
     for i in range(3): keep(f"plate{i+1}", parts[f"plate{i+1}_red"][0] + parts[f"plate{i+1}_gold"][0], "red/gold", 1)
-    for n in ("keys", "power"): keep(n, parts[f"{n}_red"][0] + parts[f"{n}_gold"][0], "red/gold", 1)
+    for n in ("keys", "power", "usb"): keep(n, parts[f"{n}_red"][0] + parts[f"{n}_gold"][0], "red/gold", 1)
     keep("tag", parts["tag_white"][0] + parts["tag_black"][0], "white/black", 1)
-    flip = Rot(180, 0, 0); bed = {"rim": flip, "knob": flip, "cap": flip, **{f"{n}{c}": flip for n in ("keys", "power") for c in ("", "_red", "_gold")}}                                    # 찍기 좋은 방향으로 돌려 낸다 (금테, 손잡이, 캡, 버튼판, 스위치판은 뒤집어서)
+    flip = Rot(180, 0, 0); bed = {"rim": flip, "knob": flip, "cap": flip, **{f"{n}{c}": flip for n in ("keys", "power", "usb") for c in ("", "_red", "_gold")}}                                    # 찍기 좋은 방향으로 돌려 낸다 (금테, 손잡이, 캡, 버튼판, 스위치판은 뒤집어서)
     for f in OUT.glob("*.stl"): f.unlink()
     for n, (s, *_ ) in parts.items(): export_stl(bed[n] * s if n in bed else s, str(OUT / f"{n}.stl"), tolerance=.02, angular_tolerance=.15)
 
@@ -341,11 +368,13 @@ if __name__ == "__main__":
     face_at = lambda k: side(k, RO - PLATE_IN, 0, PLATE_Z) * Plane((0, 0, 0), x_dir=(0, 1, 0), z_dir=(1, 0, 0)).location
     for n, k in (("keys", BTN_K), ("power", SW_K)): A[n + "r"] = face_at(k) * P[n + "_red"]; A[n + "g"] = face_at(k) * P[n + "_gold"]
     A["knob"] = side(SW_K, 0, LEVER, 0) * P["knob"]
+    at = side(USB_K, RO - PLATE_IN, 0, USB_ZC) * Plane((0, 0, 0), x_dir=(0, 1, 0), z_dir=(1, 0, 0)).location; A["usbr"] = at * P["usb_red"]; A["usbg"] = at * P["usb_gold"]
+    A["usbc"] = side(USB_K, USB_BACK, 0, USB_Z) * Plane((0, 0, 0), x_dir=(0, 1, 0), z_dir=(1, 0, 0)).location * P["usb_cup"]
     for i, k in enumerate(PLATE):
         at = side(k, RO - PLATE_IN, 0, PLATE_Z) * Plane((0, 0, 0), x_dir=(0, 1, 0), z_dir=(1, 0, 0)).location; A[f"plate{i+1}r"] = at * P[f"plate{i+1}_red"]; A[f"plate{i+1}g"] = at * P[f"plate{i+1}_gold"]
     hb = Pos(HX, 0, REST) * (Box(*HOLD, align=MIN) - Pos(0, 0, -1) * Box(HOLD[0] - 4, HOLD[1] - 2.4, HOLD[2] + .15, align=MIN) - Pos(0, 0, -1) * Box(HOLD[0] - 8, 60, 5.5, align=MIN)); A["battery0"] = hb; A["battery1"] = Pos(HX + 1.5 - 32.5, 0, CELL_Z) * Rot(0, 90, 0) * Cylinder(9.3, 65, align=MIN)          # 엎어 놓은 홀더와 배터리
     E = electronics(); box = {n: s.bounding_box() for n, s in {**A, **E}.items()}; ov = lambda a, b: all(getattr(box[a].min, c) < getattr(box[b].max, c) - .01 and getattr(box[b].min, c) < getattr(box[a].max, c) - .01 for c in "XYZ")
-    bad = 0; names = list(A) if "--brep" in sys.argv else []; press = lambda a, b: a == "rim" and b in ("keysg", "powerg", "plate1r", "plate2r", "plate3r") or a == "snow" and b.startswith(("plug", "gift")) or b == "snow" and a.startswith("gift")          # 가는 갈비가 눌리며 물리는 짝
+    bad = 0; names = list(A) if "--brep" in sys.argv else []; press = lambda a, b: a == "rim" and b in ("keysg", "powerg", "usbg", "usbc", "plate1r", "plate2r", "plate3r") or a == "snow" and b.startswith(("plug", "gift")) or b == "snow" and a.startswith("gift")          # 가는 갈비가 눌리며 물리는 짝
     for i, a in enumerate(names):
         for b in names[i + 1:] + list(E):
             if not ov(a, b): continue
@@ -360,7 +389,7 @@ if __name__ == "__main__":
     export_step(Compound(list(A.values())), str(OUT / "assembly.step")) if "--step" in sys.argv else None
     M = {n: s for n, s in {**A, **{k: v for k, v in E.items() if k[:2] in ("받침", "소켓", "헤더", "트리")}}.items()}
     if "--glb" in sys.argv:
-        col = {"plate1r": (.4, .02, .03), "plate2r": (.4, .02, .03), "plate3r": (.4, .02, .03), "plate": (.75, .5, .13), "battery0": (.05, .05, .06), "battery": (.05, .12, .30), "lid": (.8, .8, .82), "core": (.9, .92, .95), "pot": (.36, .03, .035), "liner": (.9, .9, .9), "rim": (.62, .42, .1), "plinth": (.8, .8, .82), "snow": (.9, .92, .95), "keysr": (.4, .02, .03), "powerr": (.4, .02, .03), "keys": (.75, .5, .13), "power": (.75, .5, .13), "knob": (.65, .45, .12), "cap": (.65, .45, .12), "window": (.5, .55, .7), "gift": (.45, .04, .05), "plug": (.65, .45, .12), "받침": (.03, .2, .08), "소켓": (.05, .05, .06), "헤더": (.05, .05, .06), "트리": (.03, .25, .1)}
+        col = {"usbr": (.4, .02, .03), "usbg": (.75, .5, .13), "usbc": (.75, .5, .13), "plate1r": (.4, .02, .03), "plate2r": (.4, .02, .03), "plate3r": (.4, .02, .03), "plate": (.75, .5, .13), "battery0": (.05, .05, .06), "battery": (.05, .12, .30), "lid": (.8, .8, .82), "core": (.9, .92, .95), "pot": (.36, .03, .035), "liner": (.9, .9, .9), "rim": (.62, .42, .1), "plinth": (.8, .8, .82), "snow": (.9, .92, .95), "keysr": (.4, .02, .03), "powerr": (.4, .02, .03), "keys": (.75, .5, .13), "power": (.75, .5, .13), "knob": (.65, .45, .12), "cap": (.65, .45, .12), "window": (.5, .55, .7), "gift": (.45, .04, .05), "plug": (.65, .45, .12), "받침": (.03, .2, .08), "소켓": (.05, .05, .06), "헤더": (.05, .05, .06), "트리": (.03, .25, .1)}
         import numpy as np; pack = []
         for n, s in M.items():
             v, t = s.tessellate(.05, .25); c = next(c for k, c in col.items() if n.startswith(k)); pack.append(dict(name=n, c=c, v=[round(q, 3) for p in v for q in (p.X, p.Y, p.Z)], t=[i for q in t for i in q]))

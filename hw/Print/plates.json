@@ -1,7 +1,7 @@
 {
  "0/1_red": {
   "color": "빨강",
-  "time": "7m 21s",
+  "time": "7m 20s",
   "gram": 1.76,
   "parts": {
    "gift1": 2
@@ -9,7 +9,7 @@
  },
  "0/2_white": {
   "color": "흰색",
-  "time": "1h 42m 7s",
+  "time": "1h 42m 8s",
   "gram": 41.37,
   "parts": {
    "snow": 1,
@@ -18,34 +18,37 @@
  },
  "0/3_gold": {
   "color": "금색",
-  "time": "1h 20m 57s",
-  "gram": 32.59,
+  "time": "1h 22m 36s",
+  "gram": 32.42,
   "parts": {
    "rim": 1,
    "plug": 7,
    "knob": 2,
    "cap": 2,
-   "gift2": 2
+   "gift2": 2,
+   "usb_cup": 1
   }
  },
  "0/5_nameplates": {
   "color": "빨강+금색",
-  "time": "18m 55s",
-  "gram": 5.27,
+  "time": "22m 42s",
+  "gram": 6.359999999999999,
   "parts": {
    "plate1": 1,
    "plate2": 1,
    "plate3": 1,
    "keys": 1,
-   "power": 1
+   "power": 1,
+   "usb": 1
   }
  },
  "0/6_star": {
   "color": "흰색",
-  "time": "33m 7s",
-  "gram": 7.64,
+  "time": "43m 51s",
+  "gram": 9.2,
   "parts": {
-   "star": 2
+   "star": 2,
+   "starpin": 6
   }
  },
  "1/1_red": {
@@ -73,19 +76,20 @@
  },
  "1/3_gold": {
   "color": "금색",
-  "time": "1h 20m 57s",
-  "gram": 32.59,
+  "time": "1h 22m 36s",
+  "gram": 32.42,
   "parts": {
    "rim": 1,
    "plug": 7,
    "knob": 2,
    "cap": 2,
-   "gift2": 2
+   "gift2": 2,
+   "usb_cup": 1
   }
  },
  "1/4_windows": {
   "color": "흰색+검정",
-  "time": "40m 5s",
+  "time": "40m 4s",
   "gram": 14.19,
   "parts": {
    "window1": 1,
@@ -99,22 +103,24 @@
  },
  "1/5_nameplates": {
   "color": "빨강+금색",
-  "time": "18m 55s",
-  "gram": 5.27,
+  "time": "22m 41s",
+  "gram": 6.359999999999999,
   "parts": {
    "plate1": 1,
    "plate2": 1,
    "plate3": 1,
    "keys": 1,
-   "power": 1
+   "power": 1,
+   "usb": 1
   }
  },
  "1/6_star": {
   "color": "흰색",
-  "time": "33m 7s",
-  "gram": 7.64,
+  "time": "43m 51s",
+  "gram": 9.2,
   "parts": {
-   "star": 2
+   "star": 2,
+   "starpin": 6
   }
  },
  "5/1_red_a": {
@@ -137,7 +143,7 @@
  },
  "5/2_white_a": {
   "color": "흰색",
-  "time": "6h 37m 49s",
+  "time": "6h 37m 50s",
   "gram": 192.15,
   "parts": {
    "plinth": 4,
@@ -179,24 +185,24 @@
  },
  "5/3_gold_a": {
   "color": "금색",
-  "time": "3h 6m 26s",
-  "gram": 84.34,
+  "time": "2h 54m 18s",
+  "gram": 79.73,
   "parts": {
    "rim": 3,
-   "cap": 6,
-   "gift2": 1
+   "usb_cup": 4
   }
  },
  "5/3_gold_b": {
   "color": "금색",
-  "time": "3h 19m 29s",
-  "gram": 74.4,
+  "time": "3h 42m 22s",
+  "gram": 78.43,
   "parts": {
    "rim": 2,
    "plug": 32,
    "knob": 7,
-   "cap": 1,
-   "gift2": 9
+   "cap": 7,
+   "gift2": 10,
+   "usb_cup": 1
   }
  },
  "5/4_windows_a": {
@@ -223,22 +229,24 @@
  },
  "5/5_nameplates": {
   "color": "빨강+금색",
-  "time": "1h 16m 58s",
-  "gram": 22.22,
+  "time": "1h 36m 10s",
+  "gram": 27.68,
   "parts": {
    "plate1": 5,
    "plate2": 5,
    "plate3": 5,
    "keys": 5,
-   "power": 5
+   "power": 5,
+   "usb": 5
   }
  },
  "5/6_star": {
   "color": "흰색",
-  "time": "2h 56m 55s",
-  "gram": 39.52,
+  "time": "3h 52m 18s",
+  "gram": 47.33,
   "parts": {
-   "star": 10
+   "star": 10,
+   "starpin": 24
   }
  }
 }

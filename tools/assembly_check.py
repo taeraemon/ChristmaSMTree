@@ -26,6 +26,9 @@ for i in range(6):                                                    # 날개 �
         a, h = (1.1, .9) if k == "S" else (2.5, 1.7)
         led += box(2 * a, g.T + 2 * h, 2 * a, (r - a, -g.T / 2 - h, z - a))
     wing[i] = s + led.rotate((0, 0, 60 * i))
+# J1은 자리 넓이로 잡은 상자다. C타입 속통이 감싸는 입(보드 끝 밖으로 나온 부분)은 실물 크기로 본다: 8.94 x 3.26, 끝은 반지름 43.25
+_a = math.degrees(math.atan2(*face(4)[1::-1])); _mouth = (box(.5, 5.68, 3.26, (42.8, -2.84, 0)) + Manifold.cylinder(.5, 1.63, circular_segments=48).rotate((0, 90, 0)).translate((42.8, -2.84, 1.63)) + Manifold.cylinder(.5, 1.63, circular_segments=48).rotate((0, 90, 0)).translate((42.8, 2.84, 1.63))).rotate((0, 0, _a))
+P["J1"] = P["J1"] - box(5, 20, 8, (42.85, -10, -2)).rotate((0, 0, _a)) + _mouth
 SW, BTN = 3, 0; names = [n for n in P if not n.startswith(("트리", "헤더"))]; pick = lambda *a: [n for n in names if n.startswith(a)]
 BOARD = pick("받침", "소켓", "SW", "레버", "단추", "플러그", "기둥", "J", "U", "BZ", "D", "R", "C", "Q", "L"); INSIDE = pick("pot", "liner", "window", "plinth")
 
@@ -55,8 +58,8 @@ def expect(what, v, lo, hi):
 
 
 print("다 끼운 상태의 겹침"); R = [*names, *[n for n in P if n.startswith(("트리", "헤더"))]]; B = {n: P[n].bounding_box() for n in R}; part = [n for n in names if n not in BOARD or n in ("plug",)]
-MADE = [n for n in names if n.startswith(("pot", "liner", "rim", "plinth", "lid", "core", "snow", "cap", "window", "gift", "plug", "keys", "power", "knob", "plate", "battery", "star"))]; n_ov = 0
-press = lambda a, b: (a == "rim" and b in ("keysg", "powerg", "plate1r", "plate2r", "plate3r")) or (a == "snow" and b.startswith(("plug", "gift")))          # 가는 갈비가 눌리며 물리는 짝
+MADE = [n for n in names if n.startswith(("pot", "liner", "rim", "plinth", "lid", "core", "snow", "cap", "window", "gift", "plug", "keys", "power", "usb", "knob", "plate", "battery", "star"))]; n_ov = 0
+press = lambda a, b: (a == "rim" and b in ("keysg", "powerg", "usbg", "usbc", "plate1r", "plate2r", "plate3r")) or (a == "snow" and b.startswith(("plug", "gift")))          # 가는 갈비가 눌리며 물리는 짝
 for i, a in enumerate(MADE):
     for b in MADE[i + 1:] + [n for n in R if n not in MADE]:
         if any(B[a][c] >= B[b][c + 3] - .01 or B[b][c] >= B[a][c + 3] - .01 for c in range(3)): continue
@@ -77,6 +80,8 @@ slide("선물 세 가지", ["gift0", "gift1", "gift2"], ["snow"], up, 8, .9)
 lever = lambda v: P["레버"].translate(along(SW) * (v + .8)); knob = lambda v: P["knob"].translate(along(SW) * (v + .8))
 for v, n in ((-.8, "켬"), (.8, "끔")): slide(f"스위치 손잡이를 밖에서 ({n})", knob(v), ["rim", "snow", "받침 보드", "SW1", ("레버", lever(v))], face(SW), 10); slide(f"ON/OFF 판을 밖에서 ({n})", ["powerr", "powerg"], ["rim", "snow", "받침 보드", "SW1", ("손잡이", knob(v))], face(SW), 10, .3)
 slide("MODE/EFFECT 판을 밖에서", ["keysr", "keysg"], ["rim", "snow", "받침 보드", "SW2", "SW3", "단추 SW2", "단추 SW3"], face(BTN), 10, .3)
+slide("C타입 속통을 밖에서", ["usbc"], ["rim", "받침 보드", "J1"], face(4), 10, .6)
+slide("C타입 앞판을 밖에서", ["usbr", "usbg"], ["rim", "받침 보드", "usbc"], face(4), 10, .3)
 for i, k in enumerate((1, 2, 5)): slide(f"이름판 {i + 1}을 밖에서", [f"plate{i + 1}r", f"plate{i + 1}g"], ["rim"], face(k), 6, .3)
 rest = [*pick("core", "snow", "rim", "gift", "plug", "knob", "keys", "power"), "받침 보드"]
 for i in range(6): slide(f"날개 {i + 1}을 위에서", wing[i], rest + ([(f"날개 {j + 1}", wing[j]) for j in range(i)]), up, 75, fine=12)

@@ -22,7 +22,7 @@
  "rim": {
   "color": "gold",
   "count": 1,
-  "cm3": 28.67,
+  "cm3": 27.89,
   "size": [
    113.6,
    98.4,
@@ -309,6 +309,36 @@
    4.8
   ]
  },
+ "usb_red": {
+  "color": "red",
+  "count": 1,
+  "cm3": 0.41,
+  "size": [
+   51.0,
+   12.4,
+   0.8
+  ]
+ },
+ "usb_gold": {
+  "color": "gold",
+  "count": 1,
+  "cm3": 0.48,
+  "size": [
+   51.0,
+   12.4,
+   4.8
+  ]
+ },
+ "usb_cup": {
+  "color": "gold",
+  "count": 1,
+  "cm3": 0.2,
+  "size": [
+   19.8,
+   9.0,
+   5.1
+  ]
+ },
  "nose": {
   "color": "red",
   "count": 1,
@@ -489,6 +519,16 @@
    5.6
   ]
  },
+ "usb": {
+  "color": "red/gold",
+  "count": 1,
+  "cm3": 0.89,
+  "size": [
+   51.0,
+   12.4,
+   5.6
+  ]
+ },
  "tag": {
   "color": "white/black",
   "count": 1,
@@ -502,11 +542,21 @@
  "star": {
   "color": "star",
   "count": 2,
-  "cm3": 2.73,
+  "cm3": 3.28,
   "size": [
    41.1,
    40.0,
    15.2
+  ]
+ },
+ "starpin": {
+  "color": "star",
+  "count": 4,
+  "cm3": 0.05,
+  "size": [
+   11.2,
+   3.8,
+   2.2
   ]
  }
 }

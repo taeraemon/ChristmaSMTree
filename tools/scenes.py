@@ -14,7 +14,7 @@ PACK = {p["name"]: p for p in json.loads((TMP / "christmasmtree_asm.json").read_
 COL = dict(red=((.50, .016, .022), .45, 0), white=((.60, .61, .64), .6, 0), liner=((.70, .70, .70), .6, 0), rim=((.80, .50, .13), .33, .7), core=((.68, .69, .72), .55, 0), battery=((.02, .12, .48), .35, 0), steel=((.62, .63, .65), .3, .9), black=((.025, .025, .03), .45, 0), blue=((.03, .16, .55), .45, 0), ball=((.95, .95, .93), .25, 0),
            snow=((.70, .75, .81), .75, 0), star=((.90, .87, .76), .5, 0), rubber=((.05, .05, .055), .8, 0), tape=((.95, .62, .08), .45, 0), glue=((.70, .86, 1), .08, 0), window=((.80, .84, .90), .6, 0), table=((.92, .92, .93), .7, 0), arrow=((.90, .10, .05), .5, 0), grey=((.34, .36, .39), .5, 0), gift0=((.42, .015, .02), .5, 0), gift1=((.80, .50, .13), .33, .7), gift2=((.72, .74, .78), .6, 0),
            wr=((.75, .03, .03), .5, 0), wk=((.03, .03, .03), .5, 0), wb=((.03, .15, .65), .5, 0), wp=((.85, .35, .45), .5, 0), wy=((.90, .65, .05), .5, 0), wo=((.90, .28, .03), .5, 0), film=((.88, .80, .60), .5, 0), plastic=((.88, .86, .80), .5, 0), fr4=((.45, .47, .28), .7, 0))
-SHOP = {"plinth": "white", "lid": "white", "battery0": "black", "core": "core", "pot": "red", "liner": "liner", "rim": "rim", "snow": "snow", "plug": "rim", "cap": "rim", "knob": "rim", "keysr": "red", "keysg": "rim", "powerr": "red", "powerg": "rim", "star": "star", "battery": "battery", "window": "window", "plate1r": "red", "plate2r": "red", "plate3r": "red", "plate": "rim"}
+SHOP = {"plinth": "white", "lid": "white", "battery0": "black", "core": "core", "pot": "red", "liner": "liner", "rim": "rim", "snow": "snow", "plug": "rim", "cap": "rim", "knob": "rim", "keysr": "red", "keysg": "rim", "powerr": "red", "powerg": "rim", "usbr": "red", "usbg": "rim", "usbc": "rim", "star": "star", "battery": "battery", "window": "window", "plate1r": "red", "plate2r": "red", "plate3r": "red", "plate": "rim"}
 LABELS = {}
 
 
@@ -249,14 +249,14 @@ def exploded():
     pack("plinth", (0, 0, -40)); holder((0, 0, -8)); cell((0, 0, -66)); pack("lid", (0, 0, -84)); bolt((0, 18.6, -160), True); pack("pot", (0, 0, 14)); windows(14, 26); pack("liner", (0, 0, 56)); base(82); pack("core", (0, 0, 104)); pack("rim", (0, 0, 128)); pack("snow", (0, 0, 152))
     for j in range(6): wing(j, 208, 22)
     for k in range(6): pack(f"gift{k}", (0, 0, 166)); pack(f"plug{k}", (0, 0, 184))
-    for n, k in (("keysr", 0), ("keysg", 0), ("plate1r", 1), ("plate1g", 1), ("plate2r", 2), ("plate2g", 2), ("powerr", 3), ("powerg", 3), ("plate3r", 5), ("plate3g", 5)): pack(n, sec(k, 20, 0, 128))
+    for n, k in (("keysr", 0), ("keysg", 0), ("plate1r", 1), ("plate1g", 1), ("plate2r", 2), ("plate2g", 2), ("powerr", 3), ("powerg", 3), ("usbc", 4), ("usbr", 4), ("usbg", 4), ("plate3r", 5), ("plate3g", 5)): pack(n, sec(k, 20, 0, 128))
     pack("knob", sec(3, 9, 0, 128)); [bolt(post(k, 176)) for k in RIM]; [bolt(post(k, -112), True) for k in FOOT]; bolt((0, 0, 68), True); pack("cap", (0, 0, 226)); pack("star0", (0, 34, 232)); pack("star1", (0, -34, 232))
     shoot("exploded", (330, 1180, 420), (0, 0, 122), 72, (1400, 2400), bg=(1, 1, 1), labels=dict(plinth=(46, 5, -90), holder=(33, 0, -50), cell=(20, 0, -114), lid=(30, 8, -145), pot=(46, 10, -5), window=sec(0, 71, 0, -5), liner=(26, 10, 46), base=(48, 0, 81), core=(3.5, 0, 168), wing=wp(0, 55, 270), snow=sec(0, 38, 0, 168), rim=sec(0, 46, 20, 133), plate=sec(1, 69, 0, 128), keys=sec(0, 69, 0, 128), bolt=(43.8, 0, 177), plug=(43.8, 0, 197), gift=sec(1, 28, 0, 190), bolt2=(43.8, 0, -113), cap=(4, 0, 382), star=(12, 40, 382)))
 
 
 def cutaway(name="cutaway", lit=False):
     """옆에서 반을 잘라 본 모습. 앞(산타)이 왼쪽."""
-    o = [pack(n) for n in ("plinth", "pot", "liner", "rim", "lid", "snow", "cap", "star0", "star1")] + [pack("battery0"), cylinder("battery", 9.3, (-31.3, 0, -48.7), (32.6, 0, -48.7))]; cut(o); pack("core"); bolt((0, 0, -1.6), True)
+    o = [pack(n) for n in ("plinth", "pot", "liner", "rim", "lid", "snow", "cap", "star0", "star1", "usbc", "usbr", "usbg")] + [pack("battery0"), cylinder("battery", 9.3, (-31.3, 0, -48.7), (32.6, 0, -48.7))]; cut(o); pack("core"); bolt((0, 0, -1.6), True)
     for j in (2, 3, 4): wing(j)
     for k in (1, 2, 3, 4): windows(only=[k], lit=lit)
     slice_pcb(pcb("Base", Matrix()), .5)
@@ -306,7 +306,7 @@ def build(n):
     if n >= 7: pack("snow"); [bolt(post(k, 3.8)) for k in RIM]
     if n >= 8: [pack(f"{q}{k}") for k in range(6) for q in ("plug", "gift")]
     if n >= 9: [pack(q) for q in ("knob", *KEYS)]
-KEYS = ("powerr", "powerg", "keysr", "keysg", "plate1r", "plate1g", "plate2r", "plate2g", "plate3r", "plate3g"); FLOOR = -61.7
+KEYS = ("powerr", "powerg", "keysr", "keysg", "usbc", "usbr", "usbg", "plate1r", "plate1g", "plate2r", "plate2g", "plate3r", "plate3g"); FLOOR = -61.7
 
 
 def usb(off=0):
@@ -421,7 +421,15 @@ def step_keys(): build(8); [pack(n) for n in ("knob", "powerr", "powerg")]; [pac
 
 
 @step
-def step_plates(): build(8); [pack(n) for n in ("knob", "powerr", "powerg", "keysr", "keysg")]; [pack(f"plate{i + 1}{c}", sec(k, 26)) for i, k in enumerate((1, 2, 5)) for c in "rg"]; [into(k, 54, v, -.6, 16, 1.0) for k in (1, 2, 5) for v in (-22, 22)]; view("step_plates", 92, 58, 500, (0, 0, 0), size=(1500, 1250), floor=FLOOR, labels=dict(p1=sec(1, 75, 0, 0), p2=sec(2, 75, 0, 0), p3=sec(5, 75, 0, 0), santa=sec(1, 45, 0, -14)))
+def step_usbcup(): build(8); [pack(n) for n in ("knob", "powerr", "powerg", "keysr", "keysg")]; pack("usbc", sec(4, 18)); into(4, 50, 14, 1.65, 12, .9); into(4, 50, -14, 1.65, 12, .9); view("step_usbcup", 290, 26, 200, sec(4, 54, 0, 0), 70, (1500, 1000), labels=dict(cup=sec(4, 61.2, -3, -2), ear=sec(4, 61.5, 9, 4.5), hole=sec(4, 49.2, -6.5, 4.6)))
+
+
+@step
+def step_usbplate(): build(8); [pack(n) for n in ("knob", "powerr", "powerg", "keysr", "keysg", "usbc")]; [pack(n, sec(4, 20)) for n in ("usbr", "usbg")]; into(4, 52, 24, 1, 16, .9); into(4, 52, -24, 1, 16, .9); view("step_usbplate", 290, 24, 210, sec(4, 54, 0, 0), 70, (1500, 1000), labels=dict(chg=sec(4, 70, -15, 1), full=sec(4, 70, 15, 1), pin=sec(4, 65.5, -20, -4.3)))
+
+
+@step
+def step_plates(): build(8); [pack(n) for n in ("knob", "powerr", "powerg", "keysr", "keysg", "usbc", "usbr", "usbg")]; [pack(f"plate{i + 1}{c}", sec(k, 26)) for i, k in enumerate((1, 2, 5)) for c in "rg"]; [into(k, 54, v, -.6, 16, 1.0) for k in (1, 2, 5) for v in (-22, 22)]; view("step_plates", 92, 58, 500, (0, 0, 0), size=(1500, 1250), floor=FLOOR, labels=dict(p1=sec(1, 75, 0, 0), p2=sec(2, 75, 0, 0), p3=sec(5, 75, 0, 0), santa=sec(1, 45, 0, -14)))
 
 
 @step
@@ -445,14 +453,15 @@ def step_light(): tree(); usb(26); into(4, 52, 13, 1.65, 16, 1.2); view("step_li
 def step_cap(): tree(); pack("cap", (0, 0, 15)); down(9.5, 0, 158, 13, .9); view("step_cap", 300, 24, 170, (0, 0, 152), 70, (1300, 1050), labels=dict(cap=(4, -4, 171), tip=(1, -1, 155.5), star=wp(5, 9, 150.5)))
 
 
-@step
-def step_starback():
-    """별 덮개의 뒤쪽 반과 필라멘트 토막 세 개."""
-    tree(); pack("cap"); pack("star1", (0, -30, 0)); [cylinder("wy", .875, (x, -30 + 1.6, 147 + y), (x, -30 + 9.6, 147 + y)) for x, y in ((0, 15.7), (-11, -15.9), (11, -15.9))]; arrow((22, -44, 147), 18, 1.1, (0, 1, 0)); view("step_starback", 18, 20, 260, (0, -8, 145), 66, (1400, 1100), labels=dict(half=(8, -42, 156), pin=(11, -23, 131.1), collar=(3, -32, 135.6), neck=wp(0, 4.6, 135.5)))
+def pins(off=(0, 0, 0)): [pack(f"starpin{i}", off) for i in range(4) if f"starpin{i}" in PACK]
 
 
 @step
-def step_starfront(): tree(); pack("cap"); pack("star1"); [cylinder("wy", .875, (x, -4, 147 + y), (x, 4, 147 + y)) for x, y in ((0, 15.7), (-11, -15.9), (11, -15.9))]; pack("star0", (0, 30, 0)); arrow((24, 44, 147), 18, 1.1, (0, -1, 0)); view("step_starfront", 28, 16, 280, (0, 10, 145), 66, (1400, 1100), labels=dict(half=(12, 40, 156), pin=(0, 3.6, 162.7), back=(17, -3, 152)))
+def step_starback(): tree(); pack("cap"); pack("star1", (0, -30, 0)); pins((0, -27, 0)); arrow((22, -44, 147), 18, 1.1, (0, 1, 0)); view("step_starback", 18, 20, 260, (0, -8, 145), 66, (1400, 1100), labels=dict(half=(8, -42, 156), pin=(10, -23, 143.5), collar=(3, -32, 135.6), neck=wp(0, 4.6, 135.5)))
+
+
+@step
+def step_starfront(): tree(); pack("cap"); pack("star1"); pins(); pack("star0", (0, 30, 0)); arrow((24, 44, 147), 18, 1.1, (0, -1, 0)); view("step_starfront", 28, 16, 280, (0, 10, 145), 66, (1400, 1100), labels=dict(half=(12, 40, 156), pin=(9.5, 4.5, 154), back=(17, -3, 152)))
 
 
 def under(n=None):
@@ -498,7 +507,8 @@ def icon(n):
     elif n == "cell": cell(); az, el = 290, 22
     elif n == "bolt": bolt((0, 0, 0)); az, el = 300, 18
     elif n == "nose": cylinder("wr", 1.95, (0, 0, 0), (0, 0, .3)); cylinder("wr", 1.25, (0, 0, .3), (0, 0, 1.6)); az, el = 300, 30
-    elif n == "pin": cylinder("wy", .875, (-4, 0, 0), (4, 0, 0)); az, el = 290, 24
+    elif n == "pin": pack("starpin0"); az, el = 20, 62
+    elif n in ("usb", "usbcup"): [pack(q, M=Matrix.Rotation(math.radians(-180), 4, "Z")) for q in (("usbr", "usbg") if n == "usb" else ("usbc",))]; az, el = (66, 20) if n == "usb" else (68, 26)
     elif n == "key": hexkey((0, 0, 0), 0, 1, 50); az, el = 285, 20
     elif n == "knob": pack("knob"); az, el = 62, -28                                    # 레버를 무는 갈래가 보이게 안쪽 밑에서
     elif n == "foot": cylinder("rubber", 4.9, (0, 0, 0), (0, 0, 2.2)); az, el = 300, 30
@@ -508,7 +518,7 @@ def icon(n):
     elif n == "lid": pack("lid"); az, el = 285, 40
     else: pack(n)
     bpy.context.view_layer.update(); B = [o.matrix_world @ Vector(c) / S for o in sc.objects if o.type in ("MESH", "CURVE") for c in o.bound_box]; lo, hi = [Vector([f(q[i] for q in B) for i in range(3)]) for f in (min, max)]; A = (lo + hi) / 2; r = (hi - lo).length; view(f"icon_{n}", az, el, 3.2 * r, tuple(A), 85, (700, 700), power=1.05)
-ICONS = ("plinth", "holder", "pot", "bolt", "liner", "nose", "windows", "core", "snow", "base", "rim", "plug", "gifts", "knob", "power", "keys", "plates", "wing", "cap", "star", "pin", "cell", "lid", "key", "foot")
+ICONS = ("plinth", "holder", "pot", "bolt", "liner", "nose", "windows", "core", "snow", "base", "rim", "plug", "gifts", "knob", "power", "keys", "usbcup", "usb", "plates", "wing", "cap", "star", "pin", "cell", "lid", "key", "foot")
 
 
 def hero(name, az, el=9, dist=640, aim=(0, 0, 45), lens=72, size=(1100, 1500), bokeh=True, fstop=.9):

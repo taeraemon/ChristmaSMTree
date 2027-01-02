@@ -49,8 +49,8 @@ def pic(arg):
 
 # ---------- 조립 설명서: 쓰는 부품 상자와 단계 그림, 부품표
 ICON = dict(plinth=("받침단", "1", "흰색"), pot=("화분 틀", "1", "빨강"), liner=("반사통", "1", "흰색"), core=("중심 기둥", "1", "흰색. 여분이 하나 더 나온다"), snow=("눈언덕", "1", "흰색"), rim=("금테", "1", "금색"), windows=("그림 창", "6", "흰색 바탕에 검은 그림"), nose=("루돌프 코", "1", "빨강"),
-            power=("ON/OFF 판", "1", "빨강에 금색 글자"), keys=("MODE/EFFECT 판", "1", "빨강에 금색 글자"), knob=("스위치 손잡이", "1", "금색. 갈래가 있는 쪽이 안"), plates=("이름판", "3", "빨강에 금색 글자"), plug=("금색 구슬", "6", "금색"), gifts=("선물 상자", "6", "빨강 2, 금색 2, 흰색 2"), cap=("꼭대기 캡", "1", "금색"), star=("별 덮개 반쪽", "2", "흰색. 둘이 같은 모양"), lid=("배터리 뚜껑", "1", "흰색"),
-            wing=("날개 보드", "6", "부품이 붙어서 온다"), base=("받침 보드", "1", "부품이 붙어서 온다"), holder=("18650 홀더", "1", "빨강과 검정 선에 핀이 달린 것"), cell=("18650 셀", "1", "보호 회로 없는 65 mm"), bolt=("M3 × 10 렌치볼트", "9", "머리 지름 5.5 mm"), pin=("필라멘트 토막", "3", "1.75 mm를 8 mm로 자른 것"), foot=("고무발", "6", "지름 8 mm. 없어도 된다"), key=("육각렌치 2.5 mm", "1", ""))
+            power=("ON/OFF 판", "1", "빨강에 금색 글자"), keys=("MODE/EFFECT 판", "1", "빨강에 금색 글자"), usbcup=("C타입 속통", "1", "금색. 막힌 쪽이 안"), usb=("C타입 앞판", "1", "빨강에 금색 글자"), knob=("스위치 손잡이", "1", "금색. 갈래가 있는 쪽이 안"), plates=("이름판", "3", "빨강에 금색 글자"), plug=("금색 구슬", "6", "금색"), gifts=("선물 상자", "6", "빨강 2, 금색 2, 흰색 2"), cap=("꼭대기 캡", "1", "금색"), star=("별 덮개 반쪽", "2", "흰색. 둘이 같은 모양"), lid=("배터리 뚜껑", "1", "흰색"),
+            wing=("날개 보드", "6", "부품이 붙어서 온다"), base=("받침 보드", "1", "부품이 붙어서 온다"), holder=("18650 홀더", "1", "빨강과 검정 선에 핀이 달린 것"), cell=("18650 셀", "1", "보호 회로 없는 65 mm"), bolt=("M3 × 10 렌치볼트", "9", "머리 지름 5.5 mm"), pin=("딸깍 핀", "4", "흰색. 여분이 더 나온다"), foot=("고무발", "6", "지름 8 mm. 없어도 된다"), key=("육각렌치 2.5 mm", "1", ""))
 size = lambda k, w, h: (lambda s: (s[0] * min(w / s[0], h / s[1]), s[1] * min(w / s[0], h / s[1])))(load("sim/labels.json")[k]["size"])
 def image(k, x, y, w, h): a, b = size(k, w, h); return f"\\node[inner sep=0] at ({n(x)},{n(y)}) {{\\includegraphics[width={n(a)}mm,height={n(b)}mm]{{../sim/{k}.jpg}}}};"
 
@@ -127,7 +127,7 @@ def chain(_):
 
 
 # ---------- 출력판과 비용 표
-KO = dict(pot="화분 틀", nose="루돌프 코", gift1="선물(빨강)", gift2="선물(금색)", gift3="선물(흰색)", plinth="받침단", lid="배터리 뚜껑", liner="반사통", snow="눈언덕", core="중심 기둥", rim="금테", plug="구슬", knob="스위치 손잡이", cap="꼭대기 캡", keys="MODE/EFFECT 판", power="ON/OFF 판", star="별 덮개 반쪽", tag="QR 꼬리표", **{f"plate{i}": "이름판" for i in (1, 2, 3)}, **{f"window{i}": "그림 창" for i in range(1, 7)})
+KO = dict(pot="화분 틀", nose="루돌프 코", gift1="선물(빨강)", gift2="선물(금색)", gift3="선물(흰색)", plinth="받침단", lid="배터리 뚜껑", liner="반사통", snow="눈언덕", core="중심 기둥", rim="금테", plug="구슬", knob="스위치 손잡이", cap="꼭대기 캡", keys="MODE/EFFECT 판", usb="C타입 앞판", usb_cup="C타입 속통", starpin="딸깍 핀", power="ON/OFF 판", star="별 덮개 반쪽", tag="QR 꼬리표", **{f"plate{i}": "이름판" for i in (1, 2, 3)}, **{f"window{i}": "그림 창" for i in range(1, 7)})
 mins = lambda s: sum(int(v) * k for v, k in zip((re.search(rf"(\d+){u}", s) or [0, 0] for u in "hms"), (60, 1, 1 / 60)) for v in [v[1]])
 hm = lambda m: f"{int(m // 60)}시간 {round(m % 60):d}분" if m >= 60 else f"{round(m)}분"
 EOL, MID = r" \\\RR", r"\TR"; keep = lambda R: [r.replace("\\RR", "\\RK", 1) if i in (0, len(R) - 2) else r for i, r in enumerate(R)]; esc = lambda s: s.replace(" x ", " × "); f1 = lambda v: f"{v:.1f}"; row = lambda *a: " & ".join(a) + EOL

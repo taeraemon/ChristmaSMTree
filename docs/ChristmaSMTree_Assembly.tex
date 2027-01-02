@@ -3,7 +3,7 @@
 % '%@ fig 그림|쓰는 부품(이름*개수, ...)|열쇠>오른쪽 글|열쇠<왼쪽 글|...' 이고, 그림은 tools/scenes.py의 step_* 장면이다.
 \documentclass[10pt,a4paper]{article}
 \usepackage{smtree}
-\DocName{조립 설명서}\DocInfo{출력물 v2, 2027-01-01}
+\DocName{조립 설명서}\DocInfo{출력물 v2, 2027-01-02}
 
 % 한 쪽에 세 단계. 왼쪽은 쓰는 부품과 글, 오른쪽은 그림이다. 묶음의 첫 단계는 위의 줄이 초록색이다
 \newlength\RowH\setlength\RowH{86.8mm}
@@ -27,7 +27,7 @@
 \thispagestyle{first}
 
 {\Huge\bfseries Christma\textcolor{berry}{S}\textcolor{tree}{MT}ree\par}
-{\large 조립 설명서\hfill\normalsize\color{smgray}Taeraemon, 2027-01-01, 출력물 v2\par}
+{\large 조립 설명서\hfill\normalsize\color{smgray}Taeraemon, 2027-01-02, 출력물 v2\par}
 \vskip1mm{\color{tree}\hrule height 1bp}\vskip3mm
 
 회로와 쓰는 법은 \texttt{ChristmaSMTree.pdf}에 있다. v2 출력물은 아직 뽑아서 끼워 보지 않았다.
@@ -77,7 +77,7 @@ M3 × 10 렌치볼트 9개, 2.5 mm ㄱ자 육각렌치, 니퍼, 멀티미터, B-
 
 이름 밑에 적은 색은 필라멘트 색이다. 그림끼리 크기 비율은 맞지 않는다.
 
-%@ icons plinth|pot|liner|core|snow|rim|windows|nose|power|keys|knob|plates|plug|gifts|cap|star|lid|wing|base|holder|cell|bolt|pin|foot
+%@ icons plinth|pot|liner|core|snow|rim|windows|nose|power|keys|knob|usbcup|usb|plates|plug|gifts|cap|star|lid|wing|base|holder|cell|bolt|pin|foot
 \begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
 \draw[partline,line width=.5pt,rounded corners=1mm] (0,0) rectangle (28.53,-37.4);
 \node[inner sep=0] at (14.67,-11.5) {\includegraphics[width=22.33mm,height=17.19mm]{../sim/icon_plinth.jpg}};
@@ -113,44 +113,50 @@ M3 × 10 렌치볼트 9개, 2.5 mm ㄱ자 육각렌치, 니퍼, 멀티미터, B-
 \node[inner sep=0] at (132,-50.5) {\includegraphics[width=22.33mm,height=18.76mm]{../sim/icon_knob.jpg}};
 \node[anchor=north,inner sep=0,align=center,text width=26.33mm] at (132,-61.8) {{\small\bfseries 스위치 손잡이 × 1}\\[.3mm]\color{smgray}금색. 갈래가 있는 쪽이 안};
 \draw[partline,line width=.5pt,rounded corners=1mm] (147.47,-39) rectangle (176,-76.4);
-\node[inner sep=0] at (161.33,-50.5) {\includegraphics[width=22.33mm,height=16.15mm]{../sim/icon_plates.jpg}};
-\node[anchor=north,inner sep=0,align=center,text width=26.33mm] at (161.33,-61.8) {{\small\bfseries 이름판 × 3}\\[.3mm]\color{smgray}빨강에 금색 글자};
+\node[inner sep=0] at (161.33,-50.5) {\includegraphics[width=22.33mm,height=13.84mm]{../sim/icon_usbcup.jpg}};
+\node[anchor=north,inner sep=0,align=center,text width=26.33mm] at (161.33,-61.8) {{\small\bfseries C타입 속통 × 1}\\[.3mm]\color{smgray}금색. 막힌 쪽이 안};
 \draw[partline,line width=.5pt,rounded corners=1mm] (0,-78) rectangle (28.53,-115.4);
-\node[inner sep=0] at (14.67,-89.5) {\includegraphics[width=16.61mm,height=19mm]{../sim/icon_plug.jpg}};
-\node[anchor=north,inner sep=0,align=center,text width=26.33mm] at (14.67,-100.8) {{\small\bfseries 금색 구슬 × 6}\\[.3mm]\color{smgray}금색};
+\node[inner sep=0] at (14.67,-89.5) {\includegraphics[width=22.33mm,height=9.44mm]{../sim/icon_usb.jpg}};
+\node[anchor=north,inner sep=0,align=center,text width=26.33mm] at (14.67,-100.8) {{\small\bfseries C타입 앞판 × 1}\\[.3mm]\color{smgray}빨강에 금색 글자};
 \draw[partline,line width=.5pt,rounded corners=1mm] (30.13,-78) rectangle (57.87,-115.4);
-\node[inner sep=0] at (44,-89.5) {\includegraphics[width=22.33mm,height=9.15mm]{../sim/icon_gifts.jpg}};
-\node[anchor=north,inner sep=0,align=center,text width=26.33mm] at (44,-100.8) {{\small\bfseries 선물 상자 × 6}\\[.3mm]\color{smgray}빨강 2, 금색 2, 흰색 2};
+\node[inner sep=0] at (44,-89.5) {\includegraphics[width=22.33mm,height=16.15mm]{../sim/icon_plates.jpg}};
+\node[anchor=north,inner sep=0,align=center,text width=26.33mm] at (44,-100.8) {{\small\bfseries 이름판 × 3}\\[.3mm]\color{smgray}빨강에 금색 글자};
 \draw[partline,line width=.5pt,rounded corners=1mm] (59.47,-78) rectangle (87.2,-115.4);
-\node[inner sep=0] at (73.33,-89.5) {\includegraphics[width=22.33mm,height=18.73mm]{../sim/icon_cap.jpg}};
-\node[anchor=north,inner sep=0,align=center,text width=26.33mm] at (73.33,-100.8) {{\small\bfseries 꼭대기 캡 × 1}\\[.3mm]\color{smgray}금색};
+\node[inner sep=0] at (73.33,-89.5) {\includegraphics[width=16.61mm,height=19mm]{../sim/icon_plug.jpg}};
+\node[anchor=north,inner sep=0,align=center,text width=26.33mm] at (73.33,-100.8) {{\small\bfseries 금색 구슬 × 6}\\[.3mm]\color{smgray}금색};
 \draw[partline,line width=.5pt,rounded corners=1mm] (88.8,-78) rectangle (116.53,-115.4);
-\node[inner sep=0] at (102.67,-89.5) {\includegraphics[width=16.04mm,height=19mm]{../sim/icon_star.jpg}};
-\node[anchor=north,inner sep=0,align=center,text width=26.33mm] at (102.67,-100.8) {{\small\bfseries 별 덮개 반쪽 × 2}\\[.3mm]\color{smgray}흰색. 둘이 같은 모양};
+\node[inner sep=0] at (102.67,-89.5) {\includegraphics[width=22.33mm,height=9.15mm]{../sim/icon_gifts.jpg}};
+\node[anchor=north,inner sep=0,align=center,text width=26.33mm] at (102.67,-100.8) {{\small\bfseries 선물 상자 × 6}\\[.3mm]\color{smgray}빨강 2, 금색 2, 흰색 2};
 \draw[partline,line width=.5pt,rounded corners=1mm] (118.13,-78) rectangle (145.87,-115.4);
-\node[inner sep=0] at (132,-89.5) {\includegraphics[width=22.33mm,height=10.05mm]{../sim/icon_lid.jpg}};
-\node[anchor=north,inner sep=0,align=center,text width=26.33mm] at (132,-100.8) {{\small\bfseries 배터리 뚜껑 × 1}\\[.3mm]\color{smgray}흰색};
+\node[inner sep=0] at (132,-89.5) {\includegraphics[width=22.33mm,height=18.73mm]{../sim/icon_cap.jpg}};
+\node[anchor=north,inner sep=0,align=center,text width=26.33mm] at (132,-100.8) {{\small\bfseries 꼭대기 캡 × 1}\\[.3mm]\color{smgray}금색};
 \draw[partline,line width=.5pt,rounded corners=1mm] (147.47,-78) rectangle (176,-115.4);
-\node[inner sep=0] at (161.33,-89.5) {\includegraphics[width=6.02mm,height=19mm]{../sim/icon_wing.jpg}};
-\node[anchor=north,inner sep=0,align=center,text width=26.33mm] at (161.33,-100.8) {{\small\bfseries 날개 보드 × 6}\\[.3mm]\color{smgray}부품이 붙어서 온다};
+\node[inner sep=0] at (161.33,-89.5) {\includegraphics[width=16.04mm,height=19mm]{../sim/icon_star.jpg}};
+\node[anchor=north,inner sep=0,align=center,text width=26.33mm] at (161.33,-100.8) {{\small\bfseries 별 덮개 반쪽 × 2}\\[.3mm]\color{smgray}흰색. 둘이 같은 모양};
 \draw[partline,line width=.5pt,rounded corners=1mm] (0,-117) rectangle (28.53,-154.4);
-\node[inner sep=0] at (14.67,-128.5) {\includegraphics[width=22.33mm,height=15.76mm]{../sim/icon_base.jpg}};
-\node[anchor=north,inner sep=0,align=center,text width=26.33mm] at (14.67,-139.8) {{\small\bfseries 받침 보드 × 1}\\[.3mm]\color{smgray}부품이 붙어서 온다};
+\node[inner sep=0] at (14.67,-128.5) {\includegraphics[width=22.33mm,height=10.05mm]{../sim/icon_lid.jpg}};
+\node[anchor=north,inner sep=0,align=center,text width=26.33mm] at (14.67,-139.8) {{\small\bfseries 배터리 뚜껑 × 1}\\[.3mm]\color{smgray}흰색};
 \draw[partline,line width=.5pt,rounded corners=1mm] (30.13,-117) rectangle (57.87,-154.4);
-\node[inner sep=0] at (44,-128.5) {\includegraphics[width=22.33mm,height=17.35mm]{../sim/icon_holder.jpg}};
-\node[anchor=north,inner sep=0,align=center,text width=26.33mm] at (44,-139.8) {{\small\bfseries 18650 홀더 × 1}\\[.3mm]\color{smgray}빨강과 검정 선에 핀이 달린 것};
+\node[inner sep=0] at (44,-128.5) {\includegraphics[width=6.02mm,height=19mm]{../sim/icon_wing.jpg}};
+\node[anchor=north,inner sep=0,align=center,text width=26.33mm] at (44,-139.8) {{\small\bfseries 날개 보드 × 6}\\[.3mm]\color{smgray}부품이 붙어서 온다};
 \draw[partline,line width=.5pt,rounded corners=1mm] (59.47,-117) rectangle (87.2,-154.4);
-\node[inner sep=0] at (73.33,-128.5) {\includegraphics[width=22.33mm,height=9.48mm]{../sim/icon_cell.jpg}};
-\node[anchor=north,inner sep=0,align=center,text width=26.33mm] at (73.33,-139.8) {{\small\bfseries 18650 셀 × 1}\\[.3mm]\color{smgray}보호 회로 없는 65 mm};
+\node[inner sep=0] at (73.33,-128.5) {\includegraphics[width=22.33mm,height=15.76mm]{../sim/icon_base.jpg}};
+\node[anchor=north,inner sep=0,align=center,text width=26.33mm] at (73.33,-139.8) {{\small\bfseries 받침 보드 × 1}\\[.3mm]\color{smgray}부품이 붙어서 온다};
 \draw[partline,line width=.5pt,rounded corners=1mm] (88.8,-117) rectangle (116.53,-154.4);
-\node[inner sep=0] at (102.67,-128.5) {\includegraphics[width=8.51mm,height=19mm]{../sim/icon_bolt.jpg}};
-\node[anchor=north,inner sep=0,align=center,text width=26.33mm] at (102.67,-139.8) {{\small\bfseries M3 × 10 렌치볼트 × 9}\\[.3mm]\color{smgray}머리 지름 5.5 mm};
+\node[inner sep=0] at (102.67,-128.5) {\includegraphics[width=22.33mm,height=17.35mm]{../sim/icon_holder.jpg}};
+\node[anchor=north,inner sep=0,align=center,text width=26.33mm] at (102.67,-139.8) {{\small\bfseries 18650 홀더 × 1}\\[.3mm]\color{smgray}빨강과 검정 선에 핀이 달린 것};
 \draw[partline,line width=.5pt,rounded corners=1mm] (118.13,-117) rectangle (145.87,-154.4);
-\node[inner sep=0] at (132,-128.5) {\includegraphics[width=22.33mm,height=8.43mm]{../sim/icon_pin.jpg}};
-\node[anchor=north,inner sep=0,align=center,text width=26.33mm] at (132,-139.8) {{\small\bfseries 필라멘트 토막 × 3}\\[.3mm]\color{smgray}1.75 mm를 8 mm로 자른 것};
+\node[inner sep=0] at (132,-128.5) {\includegraphics[width=22.33mm,height=9.48mm]{../sim/icon_cell.jpg}};
+\node[anchor=north,inner sep=0,align=center,text width=26.33mm] at (132,-139.8) {{\small\bfseries 18650 셀 × 1}\\[.3mm]\color{smgray}보호 회로 없는 65 mm};
 \draw[partline,line width=.5pt,rounded corners=1mm] (147.47,-117) rectangle (176,-154.4);
-\node[inner sep=0] at (161.33,-128.5) {\includegraphics[width=22.33mm,height=15.7mm]{../sim/icon_foot.jpg}};
-\node[anchor=north,inner sep=0,align=center,text width=26.33mm] at (161.33,-139.8) {{\small\bfseries 고무발 × 6}\\[.3mm]\color{smgray}지름 8 mm. 없어도 된다};
+\node[inner sep=0] at (161.33,-128.5) {\includegraphics[width=8.51mm,height=19mm]{../sim/icon_bolt.jpg}};
+\node[anchor=north,inner sep=0,align=center,text width=26.33mm] at (161.33,-139.8) {{\small\bfseries M3 × 10 렌치볼트 × 9}\\[.3mm]\color{smgray}머리 지름 5.5 mm};
+\draw[partline,line width=.5pt,rounded corners=1mm] (0,-156) rectangle (28.53,-193.4);
+\node[inner sep=0] at (14.67,-167.5) {\includegraphics[width=22.33mm,height=13.8mm]{../sim/icon_pin.jpg}};
+\node[anchor=north,inner sep=0,align=center,text width=26.33mm] at (14.67,-178.8) {{\small\bfseries 딸깍 핀 × 4}\\[.3mm]\color{smgray}흰색. 여분이 더 나온다};
+\draw[partline,line width=.5pt,rounded corners=1mm] (30.13,-156) rectangle (57.87,-193.4);
+\node[inner sep=0] at (44,-167.5) {\includegraphics[width=22.33mm,height=15.7mm]{../sim/icon_foot.jpg}};
+\node[anchor=north,inner sep=0,align=center,text width=26.33mm] at (44,-178.8) {{\small\bfseries 고무발 × 6}\\[.3mm]\color{smgray}지름 8 mm. 없어도 된다};
 \end{tikzpicture}
 %@ end
 \vskip3mm
@@ -556,6 +562,41 @@ M3 × 10 렌치볼트 9개, 2.5 mm ㄱ자 육각렌치, 니퍼, 멀티미터, B-
 \Do{사슴과 달 창 위에 끼운다. 핀 세 개를 맞추고 판의 양 끝을 누른다. 글자가 있는 가운데는 버튼이라서 누르면 안 된다.}
 \Check{MODE와 EFFECT를 누르면 딸깍하고 다시 올라온다.}
 \end{step}
+\begin{step}{C타입 속통 넣기}
+%@ fig step_usbcup|usbcup|cup<막힌 바닥이 안쪽|ear>귀 두 개가 위|hole<마을 창 위의 구멍
+\begin{tikzpicture}[x=1mm,y=1mm]
+\draw[partline,line width=.6pt,rounded corners=1mm] (0,0) rectangle (21.91,10);
+\node[inner sep=0] at (7.95,5) {\includegraphics[width=12.91mm,height=8mm]{../sim/icon_usbcup.jpg}};
+\node[anchor=west,inner sep=0,font=\bfseries] at (15.41,5) {×1};
+\end{tikzpicture}\par
+\StepPic{\begin{tikzpicture}[x=1mm,y=1mm,font=\small]
+\path[use as bounding box] (0,0) rectangle (118,-81);
+\node[inner sep=0] at (59,-40.5) {\includegraphics[width=74mm,height=63.19mm]{../sim/step_usbcup.jpg}};
+\draw[white,line width=1.3pt] (25,-34.1)--(44.57,-34.1);\draw[berry,line width=.5pt] (25,-34.1)--(44.57,-34.1);\filldraw[fill=berry,draw=white,line width=.4pt] (44.57,-34.1) circle (.85);\node[anchor=east,inner sep=.7mm,text width=24mm,align=right,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (25,-34.1) {마을 창 위의 구멍};
+\draw[white,line width=1.3pt] (25,-44.56)--(43.63,-44.56);\draw[berry,line width=.5pt] (25,-44.56)--(43.63,-44.56);\filldraw[fill=berry,draw=white,line width=.4pt] (43.63,-44.56) circle (.85);\node[anchor=east,inner sep=.7mm,text width=24mm,align=right,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (25,-44.56) {막힌 바닥이 안쪽};
+\draw[white,line width=1.3pt] (93,-40.89)--(54.35,-40.89);\draw[berry,line width=.5pt] (93,-40.89)--(54.35,-40.89);\filldraw[fill=berry,draw=white,line width=.4pt] (54.35,-40.89) circle (.85);\node[anchor=west,inner sep=.7mm,text width=24mm,align=left,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (93,-40.89) {귀 두 개가 위};
+\end{tikzpicture}}
+%@ end
+\Do{마을 창 위의 구멍에 속통을 민다. 막힌 바닥이 먼저 들어가고, 옆의 귀 두 개가 위로 간다.}
+\Check{속통 바닥의 구멍으로 USB-C 입이 보인다.}
+\end{step}
+\begin{step}{C타입 앞판 끼우기}
+%@ fig step_usbplate|usb|chg<CHG가 왼쪽|full>FULL|pin<뒤의 핀 두 개
+\begin{tikzpicture}[x=1mm,y=1mm]
+\draw[partline,line width=.6pt,rounded corners=1mm] (0,0) rectangle (22,10);
+\node[inner sep=0] at (8,5) {\includegraphics[width=13mm,height=5.5mm]{../sim/icon_usb.jpg}};
+\node[anchor=west,inner sep=0,font=\bfseries] at (15.5,5) {×1};
+\end{tikzpicture}\par
+\StepPic{\begin{tikzpicture}[x=1mm,y=1mm,font=\small]
+\path[use as bounding box] (0,0) rectangle (118,-81);
+\node[inner sep=0] at (59,-40.5) {\includegraphics[width=74mm,height=61.87mm]{../sim/step_usbplate.jpg}};
+\draw[white,line width=1.3pt] (25,-41.37)--(31.99,-43.3);\draw[berry,line width=.5pt] (25,-41.37)--(31.99,-43.3);\filldraw[fill=berry,draw=white,line width=.4pt] (31.99,-43.3) circle (.85);\node[anchor=east,inner sep=.7mm,text width=24mm,align=right,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (25,-41.37) {CHG가 왼쪽};
+\draw[white,line width=1.3pt] (25,-47.24)--(29.89,-45.31);\draw[berry,line width=.5pt] (25,-47.24)--(29.89,-45.31);\filldraw[fill=berry,draw=white,line width=.4pt] (29.89,-45.31) circle (.85);\node[anchor=east,inner sep=.7mm,text width=24mm,align=right,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (25,-47.24) {뒤의 핀 두 개};
+\draw[white,line width=1.3pt] (93,-47.38)--(57.73,-47.38);\draw[berry,line width=.5pt] (93,-47.38)--(57.73,-47.38);\filldraw[fill=berry,draw=white,line width=.4pt] (57.73,-47.38) circle (.85);\node[anchor=west,inner sep=.7mm,text width=24mm,align=left,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (93,-47.38) {FULL};
+\end{tikzpicture}}
+%@ end
+\Do{핀 두 개를 구멍에 맞추고 판의 양 끝을 누른다.}
+\end{step}
 \begin{step}{이름판 세 개 끼우기}\label{e:4}
 %@ fig step_plates|plates*3|p1>\textit{Merry Christmas}: 산타 위|p2<\textit{Taeraemon}: 순록 위|p3>\textit{ChristmaSMTree}: 눈사람 위
 \begin{tikzpicture}[x=1mm,y=1mm]
@@ -617,9 +658,9 @@ M3 × 10 렌치볼트 9개, 2.5 mm ㄱ자 육각렌치, 니퍼, 멀티미터, B-
 \end{tikzpicture}\par
 \StepPic{\begin{tikzpicture}[x=1mm,y=1mm,font=\small]
 \path[use as bounding box] (0,0) rectangle (118,-81);
-\node[inner sep=0] at (59,-40.5) {\includegraphics[width=34.87mm,height=81mm]{../sim/step_wings.jpg}};
-\draw[white,line width=1.3pt] (25,-20.63)--(59.59,-20.63);\draw[berry,line width=.5pt] (25,-20.63)--(59.59,-20.63);\filldraw[fill=berry,draw=white,line width=.4pt] (59.59,-20.63) circle (.85);\node[anchor=east,inner sep=.7mm,text width=24mm,align=right,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (25,-20.63) {별의 높이가 모두 같다};
-\draw[white,line width=1.3pt] (93,-32.68)--(62.14,-32.68);\draw[berry,line width=.5pt] (93,-32.68)--(62.14,-32.68);\filldraw[fill=berry,draw=white,line width=.4pt] (62.14,-32.68) circle (.85);\node[anchor=west,inner sep=.7mm,text width=24mm,align=left,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (93,-32.68) {같은 방법으로 하나씩};
+\node[inner sep=0] at (59,-40.5) {\includegraphics[width=34.85mm,height=81mm]{../sim/step_wings.jpg}};
+\draw[white,line width=1.3pt] (25,-20.61)--(59.59,-20.61);\draw[berry,line width=.5pt] (25,-20.61)--(59.59,-20.61);\filldraw[fill=berry,draw=white,line width=.4pt] (59.59,-20.61) circle (.85);\node[anchor=east,inner sep=.7mm,text width=24mm,align=right,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (25,-20.61) {별의 높이가 모두 같다};
+\draw[white,line width=1.3pt] (93,-32.65)--(62.13,-32.65);\draw[berry,line width=.5pt] (93,-32.65)--(62.13,-32.65);\filldraw[fill=berry,draw=white,line width=.4pt] (62.13,-32.65) circle (.85);\node[anchor=west,inner sep=.7mm,text width=24mm,align=left,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (93,-32.65) {같은 방법으로 하나씩};
 \end{tikzpicture}}
 %@ end
 \Do{나머지도 똑같이 꽂는다.}
@@ -659,28 +700,28 @@ M3 × 10 렌치볼트 9개, 2.5 mm ㄱ자 육각렌치, 니퍼, 멀티미터, B-
 \Check{날개 사이가 고르고 흔들리지 않는다.}
 \end{step}
 \begin{step}{별 덮개의 뒤쪽 반}
-%@ fig step_starback|star,pin*3|half<별 덮개 반쪽|pin<1.75~mm 필라멘트 8~mm~토막|collar<턱이 별의 다리 밑으로|neck>나무의 목
+%@ fig step_starback|star,pin*4|half<별 덮개 반쪽|pin<딸깍 핀 네 개|collar<턱이 별의 다리 밑으로|neck>나무의 목
 \begin{tikzpicture}[x=1mm,y=1mm]
-\draw[partline,line width=.6pt,rounded corners=1mm] (0,0) rectangle (36.25,10);
+\draw[partline,line width=.6pt,rounded corners=1mm] (0,0) rectangle (36.2,10);
 \node[inner sep=0] at (4.88,5) {\includegraphics[width=6.75mm,height=8mm]{../sim/icon_star.jpg}};
 \node[anchor=west,inner sep=0,font=\bfseries] at (9.25,5) {×1};
-\node[inner sep=0] at (22.25,5) {\includegraphics[width=13mm,height=4.91mm]{../sim/icon_pin.jpg}};
-\node[anchor=west,inner sep=0,font=\bfseries] at (29.75,5) {×3};
+\node[inner sep=0] at (22.22,5) {\includegraphics[width=12.94mm,height=8mm]{../sim/icon_pin.jpg}};
+\node[anchor=west,inner sep=0,font=\bfseries] at (29.7,5) {×4};
 \end{tikzpicture}\par
 \StepPic{\begin{tikzpicture}[x=1mm,y=1mm,font=\small]
 \path[use as bounding box] (0,0) rectangle (118,-81);
 \node[inner sep=0] at (59,-36.86) {\includegraphics[width=74mm,height=73.73mm]{../sim/step_starback.jpg}};
 \draw[white,line width=1.3pt] (25,-13.51)--(31.37,-13.51);\draw[berry,line width=.5pt] (25,-13.51)--(31.37,-13.51);\filldraw[fill=berry,draw=white,line width=.4pt] (31.37,-13.51) circle (.85);\node[anchor=east,inner sep=.7mm,text width=24mm,align=right,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (25,-13.51) {별 덮개 반쪽};
-\draw[white,line width=1.3pt] (25,-27.69)--(42.01,-30.07);\draw[berry,line width=.5pt] (25,-27.69)--(42.01,-30.07);\filldraw[fill=berry,draw=white,line width=.4pt] (42.01,-30.07) circle (.85);\node[anchor=east,inner sep=.7mm,text width=24mm,align=right,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (25,-27.69) {턱이 별의 다리 밑으로};
-\draw[white,line width=1.3pt] (25,-39.66)--(46.83,-37.28);\draw[berry,line width=.5pt] (25,-39.66)--(46.83,-37.28);\filldraw[fill=berry,draw=white,line width=.4pt] (46.83,-37.28) circle (.85);\node[anchor=east,inner sep=.7mm,text width=24mm,align=right,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (25,-39.66) {1.75~mm 필라멘트 8~mm~토막};
+\draw[white,line width=1.3pt] (25,-24.35)--(46.91,-26.53);\draw[berry,line width=.5pt] (25,-24.35)--(46.91,-26.53);\filldraw[fill=berry,draw=white,line width=.4pt] (46.91,-26.53) circle (.85);\node[anchor=east,inner sep=.7mm,text width=24mm,align=right,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (25,-24.35) {딸깍 핀 네 개};
+\draw[white,line width=1.3pt] (25,-32.25)--(42.01,-30.07);\draw[berry,line width=.5pt] (25,-32.25)--(42.01,-30.07);\filldraw[fill=berry,draw=white,line width=.4pt] (42.01,-30.07) circle (.85);\node[anchor=east,inner sep=.7mm,text width=24mm,align=right,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (25,-32.25) {턱이 별의 다리 밑으로};
 \draw[white,line width=1.3pt] (93,-33.97)--(68.35,-33.97);\draw[berry,line width=.5pt] (93,-33.97)--(68.35,-33.97);\filldraw[fill=berry,draw=white,line width=.4pt] (68.35,-33.97) circle (.85);\node[anchor=west,inner sep=.7mm,text width=24mm,align=left,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (93,-33.97) {나무의 목};
 \end{tikzpicture}}
 %@ end
-\Do{필라멘트를 8 mm로 세 토막 잘라서 구멍에 꽂는다. USB 쪽에서 밀어서, 아래쪽 턱을 별 보드의 다리 밑으로 넣는다.}
+\Do{딸깍 핀 네 개를 납작하게 눕혀서 구멍에 걸릴 때까지 꽂는다. USB 쪽에서 밀어서, 아래쪽 턱을 별 보드의 다리 밑으로 넣는다.}
 \Check{반쪽이 걸려서 아래로 떨어지지 않는다. 손으로 잡은 채 다음 단계로 간다.}
 \end{step}
 \begin{step}{별 덮개의 앞쪽 반}\label{e:6}
-%@ fig step_starfront|star|half>나머지 반쪽|pin<필라멘트 토막 세 개|back<뒤쪽 반
+%@ fig step_starfront|star|half>나머지 반쪽|pin<딸깍 핀|back<뒤쪽 반
 \begin{tikzpicture}[x=1mm,y=1mm]
 \draw[partline,line width=.6pt,rounded corners=1mm] (0,0) rectangle (15.75,10);
 \node[inner sep=0] at (4.88,5) {\includegraphics[width=6.75mm,height=8mm]{../sim/icon_star.jpg}};
@@ -689,12 +730,12 @@ M3 × 10 렌치볼트 9개, 2.5 mm ㄱ자 육각렌치, 니퍼, 멀티미터, B-
 \StepPic{\begin{tikzpicture}[x=1mm,y=1mm,font=\small]
 \path[use as bounding box] (0,0) rectangle (118,-81);
 \node[inner sep=0] at (59,-40.5) {\includegraphics[width=71.66mm,height=81mm]{../sim/step_starfront.jpg}};
-\draw[white,line width=1.3pt] (25,-7.62)--(55.18,-7.62);\draw[berry,line width=.5pt] (25,-7.62)--(55.18,-7.62);\filldraw[fill=berry,draw=white,line width=.4pt] (55.18,-7.62) circle (.85);\node[anchor=east,inner sep=.7mm,text width=24mm,align=right,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (25,-7.62) {필라멘트 토막 세 개};
-\draw[white,line width=1.3pt] (25,-20.36)--(41.51,-20.36);\draw[berry,line width=.5pt] (25,-20.36)--(41.51,-20.36);\filldraw[fill=berry,draw=white,line width=.4pt] (41.51,-20.36) circle (.85);\node[anchor=east,inner sep=.7mm,text width=24mm,align=right,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (25,-20.36) {뒤쪽 반};
+\draw[white,line width=1.3pt] (25,-16.1)--(51.51,-17.71);\draw[berry,line width=.5pt] (25,-16.1)--(51.51,-17.71);\filldraw[fill=berry,draw=white,line width=.4pt] (51.51,-17.71) circle (.85);\node[anchor=east,inner sep=.7mm,text width=24mm,align=right,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (25,-16.1) {딸깍 핀};
+\draw[white,line width=1.3pt] (25,-21.96)--(41.51,-20.36);\draw[berry,line width=.5pt] (25,-21.96)--(41.51,-20.36);\filldraw[fill=berry,draw=white,line width=.4pt] (41.51,-20.36) circle (.85);\node[anchor=east,inner sep=.7mm,text width=24mm,align=right,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (25,-21.96) {뒤쪽 반};
 \draw[white,line width=1.3pt] (93,-20.61)--(82.25,-20.61);\draw[berry,line width=.5pt] (93,-20.61)--(82.25,-20.61);\filldraw[fill=berry,draw=white,line width=.4pt] (82.25,-20.61) circle (.85);\node[anchor=west,inner sep=.7mm,text width=24mm,align=left,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (93,-20.61) {나머지 반쪽};
 \end{tikzpicture}}
 %@ end
-\Do{앞쪽 반을 토막 세 개에 맞추고 꼭대기와 두 다리를 오므리듯 누른다. 접착제는 쓰지 않는다.}
+\Do{앞쪽 반을 핀 네 개에 맞추고 두 쪽이 딱 붙을 때까지 누른다. 접착제는 쓰지 않는다.}
 \Check{틈이 없고, 별을 살짝 들어도 빠지지 않는다.}
 \end{step}
 
