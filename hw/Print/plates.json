@@ -1,7 +1,7 @@
 {
  "0/1_red": {
   "color": "빨강",
-  "time": "7m 20s",
+  "time": "7m 21s",
   "gram": 1.76,
   "parts": {
    "gift1": 2
@@ -18,8 +18,8 @@
  },
  "0/3_gold": {
   "color": "금색",
-  "time": "1h 22m 36s",
-  "gram": 32.42,
+  "time": "1h 22m 41s",
+  "gram": 32.34,
   "parts": {
    "rim": 1,
    "plug": 7,
@@ -44,7 +44,7 @@
  },
  "0/6_star": {
   "color": "흰색",
-  "time": "43m 51s",
+  "time": "43m 16s",
   "gram": 9.2,
   "parts": {
    "star": 2,
@@ -76,8 +76,8 @@
  },
  "1/3_gold": {
   "color": "금색",
-  "time": "1h 22m 36s",
-  "gram": 32.42,
+  "time": "1h 22m 41s",
+  "gram": 32.34,
   "parts": {
    "rim": 1,
    "plug": 7,
@@ -116,7 +116,7 @@
  },
  "1/6_star": {
   "color": "흰색",
-  "time": "43m 51s",
+  "time": "43m 16s",
   "gram": 9.2,
   "parts": {
    "star": 2,
@@ -185,20 +185,21 @@
  },
  "5/3_gold_a": {
   "color": "금색",
-  "time": "2h 54m 18s",
-  "gram": 79.73,
+  "time": "2h 56m 48s",
+  "gram": 79.93,
   "parts": {
    "rim": 3,
+   "plug": 1,
    "usb_cup": 4
   }
  },
  "5/3_gold_b": {
   "color": "금색",
-  "time": "3h 42m 22s",
-  "gram": 78.43,
+  "time": "3h 41m 25s",
+  "gram": 78.0,
   "parts": {
    "rim": 2,
-   "plug": 32,
+   "plug": 31,
    "knob": 7,
    "cap": 7,
    "gift2": 10,
@@ -242,8 +243,8 @@
  },
  "5/6_star": {
   "color": "흰색",
-  "time": "3h 52m 18s",
-  "gram": 47.33,
+  "time": "3h 51m 40s",
+  "gram": 47.45,
   "parts": {
    "star": 10,
    "starpin": 24

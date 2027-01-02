@@ -116,7 +116,7 @@ def rim():
     for k in range(6):
         b -= corner(k, D["screw_r"]) * cyl(8.3, SEAT, RT + 1)
         for v in (-17.5, 17.5): b += side(k, 0, v) * Plane.XZ.offset(-1.5).location * extrude(poly([(EDGE + .12, 0), (EDGE + .12, -3.4), (43.6, -5.4), (43.6, 0)]), 3)          # 받침 보드의 변에 바로 닿아 자리를 잡는 갈비. 버튼과 스위치가 어긋나지 않게 한다
-    b -= side(USB_K, 46, 0, USB_Z) * Box(14, 20.0, 8.8)                        # USB 포트의 속통 자리. 겉은 앞판이 가린다
+    b -= side(USB_K, 46, 0, USB_Z) * Box(14, 20.0, 9.2)                        # USB 포트의 속통 자리. 겉은 앞판이 가린다
     b -= side(USB_K, 44.0, 0, RB - 1) * Box(2.0, 11.4, 11, align=MIN)           # 금테를 내릴 때 USB 커넥터 끝이 지나가는 홈
     b -= side(ESP_K, 42.0, 0, -.5) * Box(3.4, 19.8, 4.2, align=MIN)            # ESP32 모듈의 안테나 끝
     for k in (*PLATE, BTN_K, SW_K, USB_K):                                     # 판 자리. 양 끝의 작은 갈비가 판을 꽉 문다
@@ -135,7 +135,7 @@ def rim():
 FILM = .2                                         # 아래를 보는 볼트 머리 자리의 구멍을 막는 얇은 막. 공중에 뜨는 첫 층이 곧게 걸쳐지게 하고, 볼트를 밀면 뚫린다
 PLATE, PLATE_W, PLATE_H, PLATE_IN, PLATE_Z = {1: "Merry Christmas", 2: None, 5: "ChristmaSMTree"}, 51.0, 10.6, 1.0, -.6          # None은 만든 사람의 사인
 USB_H, USB_ZC, USB_PIN_V, LAMP_Z = 12.4, .3, (-20.0, 20.0), .4          # C타입 앞판: 높이, 가운데 높이, 핀 자리, 충전 표시등의 높이. 플러그 구멍이 들어가게 다른 판보다 조금 높다(아래 끝은 같다)
-USB_BACK, USB_FLOOR, USB_WALL, USB_MOUTH = 42.97, 43.45, .84, (9.6, 3.9)   # 속통: 바닥 뒷면과 윗면의 반지름, 벽 두께(두 줄), 뚫린 자리. 커넥터 입(8.94 x 3.26)은 43.25, 다 꽂은 플러그 머리는 43.7, 보드 끝은 42.87
+USB_BACK, USB_FLOOR, USB_WALL, USB_MOUTH = 43.1, 43.46, .84, (9.8, 4.1)    # 속통: 바닥 뒷면과 윗면의 반지름, 벽 두께(두 줄), 뚫린 자리. 커넥터 입(8.94 x 3.26)은 43.25, 다 꽂은 플러그 머리는 43.7, 보드 끝은 42.87
 def star(r, x, y, q=.45): return poly([(x + (r if i % 2 == 0 else r * q) * math.sin(i * math.pi / 5), y + (r if i % 2 == 0 else r * q) * math.cos(i * math.pi / 5)) for i in range(10)])
 def plate(k):
     """빨간 바탕 0.84에 금색 글자 0.8. 눕혀서 찍고 0.84 mm에서 필라멘트를 바꾼다."""
@@ -212,11 +212,11 @@ def usb_plate():
 def usb_cup():
     """앞판 구멍 뒤에 넣는 속통. 커넥터 입만 남기고 바닥을 막아 보드가 안 보인다. 바닥을 베드에 대고 찍어 다리도 돌출도 없다.
     x는 가로, y는 위(커넥터 가운데가 0), z는 바닥 뒷면에서 바깥쪽. 위쪽 두 귀가 좌우를, 위아래 갈비가 앞뒤 흔들림을 잡는다."""
-    L = RO - PLATE_IN - .1 - USB_BACK; w, t = 12.8 + 2 * USB_WALL, 6.8 + 2 * USB_WALL; (mw, mt) = USB_MOUTH
-    b = pill(w, t, 0, 0, L)
-    for s in (-1, 1): b += Pos(s * (w / 2 - .6 + 9.9) / 2, 2.3, 0) * Box(9.9 - w / 2 + .6, 3.0, 1.0, align=MIN)
-    for x in (-2.4, 2.4):
-        for y in (-1, 1): b += Pos(x, y * (t / 2 - .05), 0) * Cylinder(.3, L - .4, align=MIN)
+    L = RO - PLATE_IN - .2 - USB_BACK; w, t = 12.8 + 2 * USB_WALL, 6.8 + 2 * USB_WALL; (mw, mt) = USB_MOUTH
+    b = pill(w, t, 0, 0, L)                                             # 앞판, 보드, 금테와 0.2 mm 넘게 띄운다. 금테 자리의 천장이 조금 처져도 들어간다
+    for s in (-1, 1): b += Pos(s * (w / 2 - .6 + 9.8) / 2, 2.3, 0) * Box(9.8 - w / 2 + .6, 3.0, 1.0, align=MIN)
+    for x in (-2.4, 2.4):                                               # 갈비만 눌리며 문다. 아래 끝은 45도라 걸리지 않고 들어간다
+        for y in (-1, 1): b += Pos(x, y * (t / 2 - .05), .8) * (Cone(.05, .45, .4, align=MIN) + Pos(0, 0, .4) * Cylinder(.45, L - 1.6, align=MIN))
     return b - pill(12.8, 6.8, 0, USB_FLOOR - USB_BACK, L) - pill(mw, mt, 0, -1, 3)
 
 
