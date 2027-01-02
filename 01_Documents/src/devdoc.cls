@@ -5,7 +5,7 @@
 % 본문 내용은 ChristmaSMTree.tex 에 두고, 글꼴, 여백, 제목, 표, 머리말 등
 % 양식은 모두 이 파일에서 관리한다. 모든 치수는 bp (1/72 inch) 단위다.
 %
-% 글꼴 (01_Documents/fonts/, 저장소에 올리지 않음. LumaSwarm/01_Documents/fonts 와 같은 파일)
+% 글꼴 (fonts/, 저장소에 올리지 않음)
 %   Aptos            본문 영문      Microsoft Aptos Fonts
 %   NanumSquareOTF   본문 한글      네이버 나눔스퀘어 (R, B, EB)
 %   Jost Medium      제목 영문      Futura Md BT 대체 (OFL)

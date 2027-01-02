@@ -1,15 +1,15 @@
-"""문서에 넣는 그림을 모두 만든다: 01_Documents/figures/*.jpg와 01_Documents/figures/labels.json. print_parts.py --glb를 먼저 돌린다.
+"""문서에 넣는 그림을 모두 만든다: 01_Documents/src/figures/*.jpg와 01_Documents/src/figures/labels.json. print_parts.py --glb를 먼저 돌린다.
 
 보드를 KiCad에서 3D 모형으로 내보내고, Blender로 scenes.py를 돌린 뒤, 흰 배경에 붙이고 여백을 잘라 낸다.
-python 01_Documents/scripts/pictures.py [그림 이름 ...]
+python 01_Documents/src/scripts/pictures.py [그림 이름 ...]
 """
-import pathlib, sys; sys.path.append(str(pathlib.Path(__file__).resolve().parents[2] / "03_Software/tools")); import paths  # 다른 폴더의 모듈
+import pathlib, sys; sys.path.append(str(pathlib.Path(__file__).resolve().parents[3] / "03_Software/tools")); import paths  # 다른 폴더의 모듈
 import json, os, pathlib, shutil, subprocess, sys, tempfile
 import numpy as np
 from PIL import Image
 from kisch import KICAD, PROJECT
 
-BLENDER = os.environ.get("BLENDER", "C:/Program Files/Blender Foundation/Blender 5.2/blender.exe"); TMP = pathlib.Path(tempfile.gettempdir()) / "christmasmtree_pictures"; SIM = PROJECT / "01_Documents/figures"
+BLENDER = os.environ.get("BLENDER", "C:/Program Files/Blender Foundation/Blender 5.2/blender.exe"); TMP = pathlib.Path(tempfile.gettempdir()) / "christmasmtree_pictures"; SIM = PROJECT / "01_Documents/src/figures"
 ORIGIN = dict(Tree="100x170mm", Base="100x100mm", Tree_panel="131.2x117.0mm")
 
 

@@ -1,0 +1,58 @@
+% ChristmaSMTree 문서가 devdoc.cls 위에 더 쓰는 것: 쪽을 아끼는 배치, 그림의 색, 오른쪽 맞춤 열, 합계 줄, 나란히 놓는 그림.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{csmt}[2027/01/02 ChristmaSMTree documents]
+
+% ---------------------------------------------------------------- 쪽을 아끼는 배치
+% 표지, 목차, 개정 이력 없이 1쪽 위에 제목만 놓는다.
+\newcommand\titleblock{%
+  \thispagestyle{fancy}%
+  {\bfseries\doc@fs{10bp}{12bp}\doc@id\par}\nointerlineskip\vskip8bp
+  \doc@line{20bp}{\doc@headfont\doc@fs{22bp}{26bp}\doc@title}\nointerlineskip\vskip9bp
+  \hbox to\linewidth{\vrule height 10bp depth 0pt width 0pt{\doc@headfont\doc@fs{11bp}{13bp}\doc@subtitle}\hfil\doc@date}%
+  \nointerlineskip\vskip6bp{\color{doc@rulehead}\hrule height.6bp}\prevdepth\z@\vskip6bp}
+% 장은 새 쪽에서 시작하지 않고 이어 붙인다.
+\renewcommand\chapter[1]{%
+  \par\doc@needspace{120bp}\doc@setpd\vskip\dimexpr30bp-\doc@pd\relax
+  \refstepcounter{chapter}\addcontentsline{toc}{chapter}{\protect\numberline{\thechapter}#1}%
+  \nointerlineskip\doc@line{14bp}{\doc@headfont\doc@fs{16bp}{19bp}\hbox to27bp{\thechapter\hss}#1}%
+  \nobreak\prevdepth\z@\vskip3bp\@afterheading}
+\renewcommand\section[1]{%
+  \par\ifdim\lastskip=\doc@listsep\removelastskip\fi
+  \doc@needspace{90bp}\doc@setpd\vskip\dimexpr26bp-\doc@pd\relax
+  \refstepcounter{section}\nointerlineskip
+  \doc@line{11bp}{\doc@headfont\doc@fs{11bp}{13bp}\hbox to27bp{\thesection\hss}#1}%
+  \addcontentsline{toc}{section}{\protect\numberline{\thesection}#1}%
+  \nobreak\prevdepth\z@\vskip0.8bp\@afterheading}
+% 번호 없는 작은 제목
+\newcommand\plainhead[1]{\par\doc@needspace{60bp}\vskip6bp{\doc@headfont\doc@fs{11bp}{13bp}#1\par}\nobreak}
+\setlength\parskip{7bp}
+\renewcommand\doc@rs{\rule{0pt}{12.2bp}}
+\renewcommand\doc@rd{\rule[-3.8bp]{0pt}{0pt}}
+
+\definecolor{tree}{HTML}{1F7A43}
+\definecolor{star}{HTML}{D9A520}
+\definecolor{berry}{HTML}{B3262E}
+\definecolor{base}{HTML}{8A5A2B}
+\definecolor{sig}{HTML}{2B5FAB}
+\definecolor{sky}{HTML}{2B4C86}
+\definecolor{moon}{HTML}{FFF0BE}
+\definecolor{dim}{HTML}{1B2238}
+\definecolor{gg}{HTML}{2FBF5B}
+\definecolor{ga}{HTML}{FFB020}
+\definecolor{gr}{HTML}{E8302A}
+\definecolor{partbg}{HTML}{E4EEF6}
+\definecolor{partline}{HTML}{9DB9CF}
+
+% 표: R{폭} 오른쪽 맞춤. \RK는 쪽을 넘기지 않는 줄, \TR은 합계 위의 줄
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash\doc@rs}p{#1}<{\doc@rd}}
+\newcommand\RK{\noalign{{\color{doc@rulerow}\hrule height0.35bp}\nobreak}}
+\newcommand\TR{\noalign{\nobreak\kern-.35bp{\color{doc@rulehead}\hrule height.5bp}\nobreak}}
+
+% 그림: \begin{csfig}{제목}{라벨} ... \end{csfig}. 안에는 \panel[정렬]{폭}{내용}{작은 제목}을 나란히 놓는다.
+% 글 옆에 둔 minipage 안의 그림 제목은 \figcap{제목}{라벨}
+\newenvironment{csfig}[2]
+  {\begin{docfigure}{#1\label{#2}}\begin{minipage}[b]{\linewidth}\centering\parskip\z@}
+  {\par\end{minipage}\end{docfigure}}
+\newcommand\panel[4][b]{\begin{minipage}[#1]{#2}\centering #3\par\vskip1mm{\footnotesize\color{doc@caption}#4\par}\end{minipage}}
+\newcommand\figcap[2]{\par\nobreak\vskip4bp\refstepcounter{figure}\label{#2}{\raggedright\color{doc@caption}Figure~\thefigure\ #1\par}}
+\endinput

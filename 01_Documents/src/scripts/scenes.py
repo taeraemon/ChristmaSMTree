@@ -1,4 +1,4 @@
-"""문서에 넣는 그림을 Blender로 그린다: 배경이 투명한 png와 이름표 자리 labels.json. pictures.py가 불러 01_Documents/figures/*.jpg로 다듬는다.
+"""문서에 넣는 그림을 Blender로 그린다: 배경이 투명한 png와 이름표 자리 labels.json. pictures.py가 불러 01_Documents/src/figures/*.jpg로 다듬는다.
 
 보드는 KiCad에서 내보낸 실제 모형(부품, 구리, 글자 포함)이고, 3D 출력물은 print_parts.py --glb가 조립해 놓은 모형이다.
 좌표는 mm, z = 0은 받침 보드 윗면. 앞(산타 창문)이 +y이다.

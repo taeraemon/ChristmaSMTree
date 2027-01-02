@@ -1,5 +1,5 @@
-"""geometry.py와 lantern.py의 모양을 넣어 01_Documents/tree_preview.html을 만든다. 브라우저에서 바로 열린다(인터넷 필요 없음)."""
-import pathlib, sys; sys.path.append(str(pathlib.Path(__file__).resolve().parents[2] / "03_Software/tools")); import paths  # 다른 폴더의 모듈
+"""geometry.py와 lantern.py의 모양을 넣어 01_Documents/src/tree_preview.html을 만든다. 브라우저에서 바로 열린다(인터넷 필요 없음)."""
+import pathlib, sys; sys.path.append(str(pathlib.Path(__file__).resolve().parents[3] / "03_Software/tools")); import paths  # 다른 폴더의 모듈
 import json, pathlib
 import shapely
 from shapely.geometry import Point, Polygon
@@ -26,4 +26,4 @@ def block(n, c, u0, u1, w, z0, z1):                                    # USB 구
 
 data["mesh"] += [block("usb", (.55, .56, .58), 36, 43.2, 8.9, .05, 3.25), block("usbhole", (.01, .01, .012), 43.1, 43.3, 7.4, .55, 2.75), block("inside", (.015, .05, .025), 35, 36, 30, -3, 8)]
 html = (root / "preview_template.html").read_text(encoding="utf8").replace("/*GEOMETRY*/null", json.dumps(data, separators=(",", ":")))
-out = paths.ROOT / "01_Documents" / "tree_preview.html"; out.parent.mkdir(exist_ok=True); out.write_text(html, encoding="utf8", newline="\n"); print("wrote", out, len(html) // 1024, "KB")
+out = paths.ROOT / "01_Documents/src/tree_preview.html"; out.parent.mkdir(exist_ok=True); out.write_text(html, encoding="utf8", newline="\n"); print("wrote", out, len(html) // 1024, "KB")

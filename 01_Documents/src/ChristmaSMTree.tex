@@ -1,8 +1,7 @@
 % =====================================================================
 % CSM-PL-001  ChristmaSMTree 설계 문서
 % 글은 이 파일에서 고치고, 양식은 devdoc.cls와 csmt.sty에서 고친다.
-% 조립 순서는 ChristmaSMTree_Assembly.tex에 따로 있다.
-% 빌드: python 01_Documents/scripts/doc.py  (표, 비용, 그림 이름표를 지금 파일에 맞게 채우고 PDF를 만든다)
+% 빌드: python 01_Documents/src/scripts/doc.py  (표, 비용, 그림 이름표를 지금 파일에 맞게 채우고 01_Documents에 PDF를 만든다)
 % '%@ 종류' 줄과 '%@ end' 줄 사이는 doc.py가 다시 쓴다.
 % =====================================================================
 \documentclass{devdoc}
@@ -27,22 +26,11 @@
 \def\PartsAll{946}
 %@ end
 
-\makecover
-\tableofcontents
-
-\begin{revisionhistory}
-A & 2026-12-06 & JLCPCB에 주문한 보드와 출력물, 펌웨어. & taeraemon \\\RR
-B & 2026-12-25 & 조명 효과, Wi-Fi 조종, 뮤직박스. & mooooonoe \\\RR
-C & 2027-01-01 & 첫 세트를 조립해 보고 출력물을 v2로 고쳤다. 조립 설명서, 휴대폰 페이지의 알람, 캐럴 10곡, 집 공유기 연결. & taeraemon \\\RR
-D & 2027-01-02 & 별 덮개를 딸깍 핀으로 바꾸고 USB 앞판과 속통을 넣었다. 끼우는 틈을 넓혔다. & taeraemon \\\RR
-E & 2027-01-02 & 저장소를 번호 폴더로 나누고 문서를 devdoc 양식으로 옮겼다. & taeraemon \\
-\end{revisionhistory}
+\titleblock
 
 % =====================================================================
 \chapter{개요}
-
-\section{이 트리}
-ChristmaSMTree는 LED가 붙은 날개 보드 여섯 장을 받침 보드에 꽂아 세우는 크리스마스 트리이다. 화분의 여섯 면에는 그림 창이 하나씩 있어서 안에서 LED를 켜면 그림자가 비친다. 휴대폰을 Wi-Fi로 연결해 조명 효과와 캐럴을 고른다. 보드는 JLCPCB에서 부품까지 붙여서 받고 나머지는 3D 프린터로 뽑는다. 손으로 납땜하는 곳은 없다. 조립 순서는 조립 설명서(\code{ChristmaSMTree\_Assembly.pdf})에 있다.
+LED가 붙은 날개 보드 여섯 장을 받침 보드에 꽂아 세우는 크리스마스 트리이다. 화분의 여섯 면에는 그림 창이 있고, 휴대폰을 Wi-Fi로 연결해 조명 효과와 캐럴을 고른다. 보드는 JLCPCB에서 부품까지 붙여 받고 나머지는 3D 프린터로 뽑아서 손납땜이 없다. 조립 순서는 조립 설명서, 비용과 주문, 부품, 출력, 회로도는 제작 자료에 있다.
 
 \begin{doctable}{사양}{L{60bp}Y}
 \hd{항목} & \hd{값} \\\HR
@@ -53,7 +41,6 @@ LED & 꼬마전구 336개, 오너먼트 84개, 랜턴 12개, 합계 432개 \\\RR
 비용 & 5세트에 \WonAll{}, 세트당 \WonOne{} \\
 \end{doctable}
 
-\section{생김새}
 \begin{csfig}{앞면과 뒷면}{f:front}
 \panel{90mm}{%
 %@ pic view_front|33|24|star<별 덮개. 안에 별 모양 보드와 LED|snow<눈언덕|gift>선물 상자|plate<이름판 \textit{Merry Christmas}|sign>이름판 \textit{Taeraemon}(사인)|santa<그림자 랜턴|flake>배터리 받침단에 새긴 눈송이
@@ -84,10 +71,8 @@ LED & 꼬마전구 336개, 오너먼트 84개, 랜턴 12개, 합계 432개 \\\RR
 \end{csfig}
 
 % =====================================================================
-\chapter{기구 설계}
-
-\section{단면과 분해}
-맨 아래에 18650 셀이 눕고 그 위로 랜턴, 받침 보드, 나무가 올라간다. 배터리 전선은 화분 가운데를 지나 받침 보드로 올라온다.
+\chapter{기구}
+맨 아래에 18650 셀이 눕고 그 위로 랜턴, 받침 보드, 나무가 올라간다. 배터리 전선은 화분 가운데를 지나 올라온다.
 
 \begin{csfig}{단면과 분해도}{f:cut}
 \panel{102.5mm}{%
@@ -143,7 +128,7 @@ LED & 꼬마전구 336개, 오너먼트 84개, 랜턴 12개, 합계 432개 \\\RR
 \end{csfig}
 
 \section{그림자 랜턴}
-받침 보드 가장자리에 LED 12개를 뒤집어 달고 그 자리에 구멍을 뚫어 빛을 아래로 보냈다. 창 하나를 LED 두 개가 뒤에서 비춘다. 창은 흰 판에 검은 그림을 얹어 뽑아서, 불을 켜면 흰 부분만 밝아지고 그림은 그림자로 남는다. LED를 차례로 켜면 산타 썰매가 화분을 도는 것처럼 보인다.
+받침 보드 가장자리에 LED 12개를 뒤집어 달고 구멍을 뚫어 아래로 비춘다. 창은 흰 판에 검은 그림을 얹어 뽑아서 불을 켜면 그림이 그림자로 남는다. LED를 차례로 켜면 산타 썰매가 화분을 도는 것처럼 보인다.
 
 \begin{csfig}{랜턴의 단면과 창의 그림. 왼쪽부터 산타, 순록, 루돌프, 마을, 눈사람, 사슴과 달. 루돌프의 코는 빨간색으로 따로 뽑아 끼운다}{f:lantern}
 %@ pic lantern|76|40|lamp>랜턴 LED|window>그림 창. 흰 판 0.5 mm 위에 검은 그림 1.1 mm|lamp2<반대쪽 LED|window4<뒤쪽 그림 창(마을)|liner>흰 반사통|0.515,0.5<받침 보드를 밑에서 받치는 기둥
@@ -180,18 +165,6 @@ LED & 꼬마전구 336개, 오너먼트 84개, 랜턴 12개, 합계 432개 \\\RR
 %@ end
 \end{csfig}
 
-\section{사인}
-사인은 여섯 군데에 넣었고 글꼴은 모두 Brush Script이다. 받침 보드 아랫면의 것은 화분을 열어야 보인다.
-
-\begin{csfig}{사인 위치}{f:sign}
-\panel[t]{28mm}{\includegraphics[width=28mm,height=20mm,keepaspectratio]{figures/sign_front.jpg}}{날개 앞면. 폭 11 mm}\hfill
-\panel[t]{28mm}{\includegraphics[width=28mm,height=20mm,keepaspectratio]{figures/sign_back.jpg}}{날개 뒷면}\hfill
-\panel[t]{28mm}{\includegraphics[width=28mm,height=20mm,keepaspectratio]{figures/sign_base.jpg}}{받침 보드 아랫면. 폭 46 mm}\hfill
-\panel[t]{28mm}{\includegraphics[width=28mm,height=20mm,keepaspectratio]{figures/sign_plate.jpg}}{순록 창 위의 이름판}\hfill
-\panel[t]{28mm}{\includegraphics[width=28mm,height=20mm,keepaspectratio]{figures/sign_plinth.jpg}}{받침단 뒷벽. 깊이 0.7 mm}\hfill
-\panel[t]{28mm}{\includegraphics[width=28mm,height=20mm,keepaspectratio]{figures/sign_lid.jpg}}{배터리 뚜껑. \textit{Taeraemon 2026}, 깊이 0.5 mm}
-\end{csfig}
-
 \begin{csfig}{옆, 위, 아래에서 본 모습}{f:views}
 \panel{30mm}{\includegraphics[height=46mm]{figures/view_right.jpg}}{오른쪽: 버튼 2개(왼쪽 MODE, 오른쪽 EFFECT)}\hfill
 \panel{28mm}{\includegraphics[height=46mm]{figures/view_left.jpg}}{왼쪽: 사인 이름판과 순록}\hfill
@@ -202,9 +175,8 @@ LED & 꼬마전구 336개, 오너먼트 84개, 랜턴 12개, 합계 432개 \\\RR
 
 % =====================================================================
 \chapter{보드}
-
 \section{날개 보드}
-여섯 장이 모두 같은 보드이다. 한 장에 LED가 앞뒤로 35개씩 70개 있고, 앞면과 뒷면이 같은 신호를 받아 똑같이 켜진다. LED가 한 줄로 이어져 있어서 하나가 죽으면 그 면에서 그 위로는 다 꺼진다.
+여섯 장이 같은 보드이다. 앞뒤에 LED가 35개씩 있고 같은 신호를 받는다. LED는 한 줄로 이어져서 하나가 죽으면 그 면의 위쪽이 다 꺼진다.
 
 \begin{csfig}{날개 보드와 보드 결합}{f:wing}
 \panel{92.5mm}{%
@@ -240,7 +212,7 @@ LED & 꼬마전구 336개, 오너먼트 84개, 랜턴 12개, 합계 432개 \\\RR
 \end{csfig}
 
 \noindent\begin{minipage}[c]{186bp}
-날개 안쪽 가장자리를 기둥의 홈에 맞춰 내리면 핀 네 개가 소켓에 들어간다. 보드 두께 1.6 mm에 홈은 1.86 mm이다. 날개 무게는 기둥 아래쪽의 발이 받고, 위쪽은 꼭대기 캡이 여섯 장을 한꺼번에 잡는다. 소켓은 몸통이 8.5 mm인데 공개된 도면이 없어서, 같은 제품군 도면을 보고 다리까지 8.8 mm로 잡았다.
+날개 안쪽 가장자리를 기둥의 홈에 맞춰 내리면 핀 네 개가 소켓에 꽂힌다. 무게는 기둥 아래의 발이 받고 꼭대기 캡이 여섯 장의 끝을 잡는다.
 \end{minipage}\hfill
 \begin{minipage}[c]{306bp}
 %@ pic step_edge|50|24|head>핀헤더(날개 쪽)|pins<핀 4개|socket>소켓(받침 쪽)|core<중심 기둥과 홈|foot<기둥의 발
@@ -256,26 +228,8 @@ LED & 꼬마전구 336개, 오너먼트 84개, 랜턴 12개, 합계 432개 \\\RR
 \figcap{날개의 핀헤더와 받침의 소켓}{f:conn}
 \end{minipage}\par\prevdepth=0pt
 
-날개는 여섯 장이 한 판에 붙어서 온다. 틀과 이어진 다리 일곱 개를 니퍼로 끊는다. 자국이 0.2--0.3 mm 남지만 기둥의 홈에는 들어간다. 끊다가 데이터선에 금이 가지 않게 선은 다리에서 0.8 mm 넘게 떨어뜨렸다.
-
-전에 만든 보드에서 LED 하나가 거꾸로 붙어 온 적이 있다. 그래서 LED마다 방향을 알리는 흰 점을 찍고 주문할 때 메모도 남겼다. 큰 LED는 모서리가 잘린 쪽, 작은 LED는 초록 표시 쪽이 점을 향한다. 날개마다 D35와 D56은 점을 찍을 자리가 없었다.
-
-\begin{csfig}{납품 형태와 날개 확대}{f:panel}
-\panel{119mm}{%
-%@ pic panels|72|19|top>받침 보드, 윗면|bottom>같은 보드, 아랫면|tree<날개 판. 한 판이 트리 한 그루
-\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
-\node[anchor=north west,inner sep=0] at (0,0) {\includegraphics[width=72mm]{figures/panels.jpg}};
-\draw[berry!80,line width=.35pt] (-3,-14.39)--(25.13,-14.39);\fill[berry] (25.13,-14.39) circle (.65);\node[anchor=east,inner sep=.6mm,text width=19mm,align=right] at (-3,-14.39) {날개 판. 한 판이 트리 한 그루};
-\draw[berry!80,line width=.35pt] (75,-6.59)--(57.07,-6.59);\fill[berry] (57.07,-6.59) circle (.65);\node[anchor=west,inner sep=.6mm,text width=19mm,align=left] at (75,-6.59) {받침 보드, 윗면};
-\draw[berry!80,line width=.35pt] (75,-21.78)--(58.69,-21.78);\fill[berry] (58.69,-21.78) circle (.65);\node[anchor=west,inner sep=.6mm,text width=19mm,align=left] at (75,-21.78) {같은 보드, 아랫면};
-\end{tikzpicture}
-%@ end
-}{날개 판과 받침 보드}\hfill
-\panel{54mm}{\includegraphics[width=52mm]{figures/wing_close.jpg}}{날개 앞면의 LED, 흰 점, 핀헤더}
-\end{csfig}
-
 \section{받침 보드}
-부품은 모두 윗면에 있다. 한 면에만 있어야 JLCPCB의 싼 조립(Economic)으로 주문할 수 있다. ESP32 안테나 둘레를 권장하는 만큼 비우지 못해서 멀리서는 Wi-Fi가 약하다.
+JLCPCB의 싼 조립(Economic)으로 주문하려고 부품을 윗면에만 두었다. ESP32 안테나 둘레를 다 비우지 못해서 멀리서는 Wi-Fi가 약하다.
 
 \begin{csfig}{받침 보드}{f:base}
 \panel{142.5mm}{%
@@ -308,9 +262,8 @@ LED & 꼬마전구 336개, 오너먼트 84개, 랜턴 12개, 합계 432개 \\\RR
 
 % =====================================================================
 \chapter{회로}
-
 \section{전체 구성}
-USB를 꽂으면 LED는 USB 전원으로 켜지고 배터리는 따로 충전된다. 뽑으면 배터리로 넘어간다. ESP32는 배터리와 USB의 전압을 보다가 전력이 모자라면 밝기를 낮춘다. 받침 보드의 회로도는 부록 \ref{s:sch}에 있다.
+USB를 꽂으면 LED는 USB 전원으로 켜지고 배터리는 따로 충전된다. 뽑으면 배터리로 넘어간다. 전력이 모자라면 ESP32가 밝기를 낮춘다.
 
 \begin{csfig}{전체 구성}{f:block}
 \resizebox{.84\linewidth}{!}{%
@@ -357,7 +310,6 @@ USB를 꽂으면 LED는 USB 전원으로 켜지고 배터리는 따로 충전된
 }
 \end{csfig}
 
-\clearpage
 \section{전원}
 \begin{csfig}{전원 회로}{f:power}
 \resizebox{.95\linewidth}{!}{%
@@ -391,11 +343,9 @@ USB를 꽂으면 LED는 USB 전원으로 켜지고 배터리는 따로 충전된
 }
 \end{csfig}
 
-LED는 합쳐서 0.9 A를 넘지 않게 펌웨어에서 막았다. 배터리는 0.55 A로 충전하고 그동안에는 LED도 0.55 A까지만 써서, 회로까지 더하면 USB에서 약 1.4 A를 끌어온다. 전원 스위치를 꺼도 충전은 되고, 배터리 없이 USB만 꽂아도 켜진다.
+LED는 펌웨어에서 합계 0.9 A까지로 막았다. 충전(0.55 A) 중에는 LED도 0.55 A까지만 써서 USB에서 약 1.4 A를 끌어온다. 전원 스위치를 꺼도 충전되고, 배터리 없이 USB만으로도 켜진다. LED 칩은 꺼져 있어도 432개면 0.17 A를 써서, 불을 끌 때는 Q3으로 LED 전원을 끊는다.
 
-USB-C의 CC1과 CC2에는 5.1 k$\Omega$을 하나씩 달았다. 이 저항이 있어야 C--C 케이블이나 PD 충전기에서도 5 V가 나온다. 정전기 보호 칩 U5의 5번 핀은 일부러 비웠다. 보통은 VBUS에 잇는 핀인데, 이으면 CC 전압이 0.8 V 아래로 떨어져 3 A PD 충전기에서 전원이 안 나온다.
-
-LED는 꺼져 있어도 칩이 전류를 써서 432개면 0.17 A나 된다. 그래서 불을 끄면 ESP32가 Q3으로 LED 전원을 아예 끊는다.
+CC1과 CC2의 5.1 k$\Omega$은 C--C 케이블과 PD 충전기에서 5 V를 받는 데 필요하다. U5의 5번 핀은 일부러 비웠다. VBUS에 이으면 CC 전압이 0.8 V 아래로 떨어져 3 A PD 충전기에서 전원이 안 나온다.
 
 \section{배터리}\label{s:bat}
 \begin{csfig}{배터리 회로}{f:bat}
@@ -420,15 +370,11 @@ LED는 꺼져 있어도 칩이 전류를 써서 432개면 0.17 A나 된다. 그�
 }
 \end{csfig}
 
-보호 회로가 없는 18650 셀을 쓰고 보호는 받침 보드에서 한다. TP4056은 4.2 V에서 충전을 끝내고, 방전할 때는 펌웨어가 3.3 V쯤에서 불을 끈다. 그래도 셀이 2.5 V 아래로 내려가거나 4.3 V를 넘으면 DW01A가 Q7로 $-$쪽을 끊는다. 합선은 0.02초 안에 끊는다.
+보호 회로 없는 18650을 쓰고 보호는 받침 보드에서 한다. 충전은 4.2 V에서 끝나고 방전은 펌웨어가 3.3 V쯤에서 끊는다. 셀이 2.5 V 아래로 내려가거나 4.3 V를 넘으면 DW01A가 Q7로 $-$쪽을 끊고, 합선은 0.02초 안에 끊는다.
 
-셀을 거꾸로 끼우면 Q1과 Q8이 막아서 충전 중에도 0.03 mA만 흐른다. Q8은 R29와 R31로 반으로 나눈 셀 전압을 받아서 극성이 맞을 때만 Q1을 켠다. 셀이 2 V 아래(부품에 따라 1.1--2.7 V)로 방전됐으면 켜지지 않는데, 그만큼 방전된 셀은 다시 충전하면 위험해서 일부러 막았다. Q1이 단락으로 고장 나면 전류가 보호 칩을 돌아 Q8로 새기 때문에 R30을 넣었다.
+거꾸로 끼운 셀은 Q1과 Q8이 막는다(0.03 mA). 셀이 2 V 아래(부품에 따라 1.1--2.7 V)면 Q1이 켜지지 않아 충전되지 않는데, 그런 셀은 다시 충전하면 위험해서 일부러 막았다. R30은 Q1이 단락됐을 때 전류가 보호 칩을 돌아 Q8로 새는 것을 막는다. J2는 네 칸 중 가운데 두 칸만 써서 핀이 한쪽으로 밀려도 합선되지 않는다. 잔량은 전압으로 어림해서 중간쯤에서는 10\,\%까지 틀린다.
 
-J2는 네 칸짜리 소켓의 가운데 두 칸만 쓴다. 바깥 칸이 비어 있어서 핀을 한쪽으로 몰아 꽂아도 합선되지 않는다.
-
-보호 칩이 받침 보드에 있어서 홀더와 전선, J2에서 난 합선은 끊지 못한다. 전선이 달아올라 플라스틱에 불이 붙을 수 있으므로 핀은 꽂은 뒤에 접착한다. \textbf{받침 보드를 들거나 볼트를 풀 때는 먼저 USB를 뽑고, 스위치를 끄고, 셀을 뺀다.}
-
-잔량은 배터리 전압으로 어림한다. LED를 켰을 때와 충전할 때 전압이 달라지는 것은 펌웨어가 보정하지만 중간쯤에서는 10\,\%까지 틀린다.
+\textbf{보호 칩이 받침 보드에 있어서 홀더와 전선, J2에서 난 합선은 끊지 못한다.} 전선이 달아올라 플라스틱에 불이 붙을 수 있으니 핀은 접착하고, 받침 보드를 들거나 볼트를 풀 때는 먼저 USB를 뽑고 스위치를 끄고 셀을 뺀다.
 
 \section{날개 LED}
 \noindent\begin{minipage}[t]{80mm}\vskip0pt
@@ -550,11 +496,10 @@ J2는 네 칸짜리 소켓의 가운데 두 칸만 쓴다. 바깥 칸이 비어 
 }
 \figcap{LED가 이어지는 순서. 큰 점이 오너먼트, 작은 점이 꼬마전구}{f:chain}
 \end{minipage}\hfill
-\begin{minipage}[t]{92mm}\vskip0pt\parskip10bp
-앞면은 D1에서 D35, 뒷면은 D36에서 D70까지 아래에서 별로 올라간다. 여섯 장이 붙은 판에서는 날개마다 번호가 70씩 밀려 D420까지 간다. 구리면은 앞이 GND, 뒤가 VLED이고 헤더에서 별까지 한쪽 저항이 33 m$\Omega$이 안 된다.\par
-꼬마전구 LED는 전원 전압의 55\,\%만 넘으면 High로 읽어서 ESP32의 3.3 V를 바로 이었다. 랜턴 LED는 70\,\%가 필요해서 Q5로 올렸다.\par
-꼬마전구와 오너먼트는 만든 회사가 다르지만 신호 타이밍이 같아서 한 줄에 섞었다. 색 순서만 달라 오너먼트에는 빨강, 초록, 파랑 순서로 보낸다.\par
-받침의 소켓은 다리가 좌우로 번갈아 나오는데, 어느 쪽부터인지가 제품마다 달라서 양쪽에 다 패드를 만들었다.
+\begin{minipage}[t]{92mm}\vskip0pt\parskip7bp
+앞면은 D1--D35, 뒷면은 D36--D70이고 아래에서 별로 올라간다. 여섯 장이 붙은 판에서는 D420까지 간다. 구리면은 앞이 GND, 뒤가 VLED이다.\par
+꼬마전구 LED는 ESP32의 3.3 V 신호를 바로 받는다. 전원 전압의 70\,\%가 필요한 랜턴 LED는 Q5로 올렸다.\par
+꼬마전구와 오너먼트는 신호 타이밍이 같아서 한 줄에 섞었다. 색 순서만 달라서 오너먼트에는 빨강, 초록, 파랑 순서로 보낸다.
 \end{minipage}\par\prevdepth=0pt
 
 \section{ESP32와 사용 시간}
@@ -569,200 +514,25 @@ J2는 네 칸짜리 소켓의 가운데 두 칸만 쓴다. 바깥 칸이 비어 
 18, 19 & USB\_D−, USB\_D+ & USB-C로 펌웨어 쓰기 \\\RR
 \end{doctable}
 
-3000 mAh 셀이면 두 시간 조금 넘게 켜진다. LED가 0.9 A, LED 칩과 회로가 0.25 A를 쓸 때이고, LED를 0.5 A로 낮추면 세 시간을 넘긴다. 배터리가 줄면 LED 전압 3.6 V부터 조금씩 어두워지다가 3.3 V에서 꺼진다.
-
-불을 끄면 20초 뒤(휴대폰이 연결돼 있으면 10분 뒤)에 절전에 들어가고, 스위치까지 끄면 0.03 mA만 쓴다. 배터리로 켜 두고 10분 동안 휴대폰이 연결되지 않으면 Wi-Fi도 끈다. 집 공유기에 연결해 둔 트리는 끄지 않는다. 펌웨어가 멈추면 30초 안에 다시 시작한다.
-
-% =====================================================================
-\chapter{제작}
-
-\section{비용}\label{s:cost}
-처음 설계는 5세트에 93만 원이었고 그중 보드값이 569달러였다. 부품과 조립 방식을 바꿔 보드값을 \UsdBoards{}달러까지 내려서, 지금은 5세트에 \WonAll{}, 한 세트에 \WonOne{}이다. 표 \ref{t:save}에는 큰 것만 적었다.
-
-\begin{doctable}{어디서 얼마나 줄었나\label{t:save}}{L{68bp}L{153bp}YL{62bp}}
-\hd{항목} & \hd{처음 설계} & \hd{지금} & \hd{5세트 차이} \\\HR
-LED 2,160개 & Worldsemi V6, 개당 0.058달러 & 다른 회사의 호환품, 0.023–0.032달러 & 71달러 \\\RK
-받침 조립 & Standard. 세팅비 34달러, 부품 25종에 종당 1.5달러 & 부품을 윗면에 모아 Economic으로. \BaseTypes{}종 가운데 \BaseFree{}종은 수수료 없음 & 32달러 \\\RR
-날개 연결 & 카드 에지 슬롯 30개, 손납땜 1,080곳 & 4핀 헤더와 소켓 & 28달러 \\\RR
-표면 처리 & 카드 에지 때문에 금도금 & 무연 HASL & 19달러 \\\RR
-칩 & ESP32-S3, 고급 충전 칩, 앰프 & ESP32-C3, 흔한 충전 칩과 보호 칩 & 26달러 \\\RR
-배송 & DHL 42달러 & UPS 10달러 & 32달러 \\\RR
-회전 모터 & 모터, 드라이버 칩, 톱니, 구슬 & 뺐다 & 9달러, 1만 2천 원 \\\RK
-스피커 & 앰프 칩과 8 Ω 스피커 & 0.2달러짜리 버저 & 2만 원 \\\RR
-\end{doctable}
-
-금도금을 빼면서 보드의 금색 장식은 은색이 되었고, 스피커를 버저로 바꿔 소리는 한 음씩만 난다. 바꾼 LED는 3.5 V부터 제 밝기가 나와서 배터리가 다 되어 갈 때 처음 설계보다 일찍 어두워진다.
-
-표 \ref{t:boards}는 2026-12-05에 주문 파일을 올려 받은 견적이다. 1달러는 그날 환율에 카드 수수료를 더해 1,350원으로 계산했다. 날개를 양면으로 조립하는 세팅비와 스텐실 68달러가 제일 크고, 이 돈은 몇 세트를 만들어도 똑같이 든다.
-
-\begin{doctable}{보드값 (JLCPCB, 5세트)\label{t:boards}}{L{80bp}YR{46bp}}
-\hd{항목} & \hd{내용} & \hd{달러} \\\HR
-%@ cost_boards
-날개 PCB & 202 × 174 mm 5판, 무연 HASL, 제조 파일 확인 1.05 & 23.95 \\\RK
-날개 조립 & 양면 세팅 51.5 + 스텐실 16.5 + 납땜 12,720곳 21.8 + 부품 4종 수수료 6.2 + 배치 확인, 포장 1.0 & 97.05 \\\RR
-날개 부품 & 꼬마전구 1,680개 38.1, 오너먼트 LED 420개 13.2, 커패시터 2,100개 3.4, 핀헤더 30개 1.7, 나머지 0.3 & 56.74 \\\RR
-받침 PCB & 99 × 86 mm 5장, 무연 HASL, 제조 파일 확인 1.05 & 6.35 \\\RR
-받침 조립 & 세팅 8.2 + 스텐실 1.6 + 납땜 1,555곳 3.0 + 부품 수수료 30.9(33종 가운데 10종) + 배치 확인, 질소 납땜 1.4 & 45.08 \\\RR
-받침 부품 & ESP32 5개 15.2, 소켓 30개 4.3, 랜턴 LED 60개 3.8, 나머지 11.7 & 35.08 \\\RR\TR
-LED 굽기 & 심사가 끝난 뒤 따로 청구 & 7.94 \\\RR
-소계 & 견적 화면에는 날개 177.74, 받침 86.52 & 272.20 \\\RR
-배송 & UPS. 두 주문을 합쳐 2.9 kg. S.F는 20, FedEx는 28, DHL은 63달러 & 9.80 \\\RR
-부가세 10\% & 150달러를 넘어서 붙는다. 품목에 따라 관세 8\%가 더 붙을 수 있다 & 28.20 \\\RK\TR
-\textbf{합계} &  & \textbf{310} \\\RR
-%@ end
-\end{doctable}
-
-\begin{doctable}{따로 산 것 (5세트)}{L{108bp}R{28bp}YL{37bp}R{46bp}}
-\hd{품목} & \hd{수량} & \hd{내용} & \hd{근거} & \hd{원} \\\HR
-%@ cost_buy
-18650 한 칸 홀더 (점퍼핀) & 5 & 디바이스마트 VLT-BH066. 개당 990원, 배송 2,700원. 크기 75.6 × 21.1 × 18.4 mm, 전선 15 cm & 판매가 & 7,650 \\\RK
-18650 셀 & 5 & 보호 회로가 없는 65 mm짜리 & 있는 것 & 0 \\\RR
-M3 × 10 렌치볼트 & 45 & 한 세트에 9개(금테 4, 기둥 1, 받침단 3, 배터리 뚜껑 1). 머리 지름 5.5 mm, 육각렌치 2.5 mm & 있는 것 & 0 \\\RR
-투명 접착제 & 1 & B-7000 같은 것. 배터리 핀과 헐거운 출력물에 & 어림 & 4,000 \\\RR
-PLA & 1 & 약 1 kg & 어림 & 20,000 \\\RR\TR
-\textbf{합계} &  &  &  & \textbf{31,650} \\\RR\TR
-고무발 & 30 & 선택. 지름 10 mm 이하 & 어림 & (3,000) \\\RK
-USB-C 어댑터 & 5 & 선택. 5 V 2 A 이상. 휴대폰 충전기로도 된다 & 어림 & (35,000) \\\RR
-%@ end
-\end{doctable}
-
-배터리 홀더는 납땜을 안 해도 되게 점퍼핀이 달린 것을 샀다. 보드에 바로 붙이면 셀이 랜턴 빛을 가려서 받침단 아래로 내렸다.
-
-\section{JLCPCB 주문}
-\url{https://cart.jlcpcb.com/quote}에서 날개와 받침의 견적을 따로 내고 장바구니에 담아 한꺼번에 결제한다. 표 \ref{t:order}의 굵은 글씨가 기본값에서 바꾼 것이다. 주문 파일은 \code{02\_Hardware/Electrical}의 \code{Tree/fab}와 \code{Base/fab}에 있다.
-
-\begin{doctable}{주문 설정\label{t:order}}{L{112bp}YL{142bp}}
-\hd{항목} & \hd{날개} & \hd{받침} \\\HR\endhead
-Add gerber file & \texttt{Tree\_gerber.zip}(업로드 1–2분) & \texttt{Base\_gerber.zip} \\\RK
-PCB Qty, Different Design & 5, 1 & 5, 1 \\\RR
-Delivery Format & \textbf{Panel by Customer}. Panel Format은 \textbf{Column 6, Row 1} & Single PCB \\\RR
-Surface Finish & \textbf{LeadFree HASL}(기본값 OSP) & \textbf{LeadFree HASL} \\\RR
-Confirm Production file & \textbf{Yes}. 팝업에서 \textbf{Do not confirm automatically}에 체크 & 같음 \\\RR
-PCB Assembly & \textbf{켠다} & \textbf{켠다} \\\RR
-PCBA Type, Side, Qty & \textbf{Standard}, \textbf{Both Sides}, 5 & Economic, Top Side, 5 \\\RR
-틀과 작업 구멍 & Edge Rails/Fiducials: \textbf{Added by Customer} & Tooling holes: \textbf{Added by Customer} \\\RR
-Confirm Parts Placement & \textbf{Yes}. \textbf{Do not confirm automatically}에 체크 & 같음 \\\RR
-Advanced Options의 Bake Components & \textbf{Yes}. 창에 \texttt{Please bake the RGB LEDs: C41413181 and C51933368.} & 선택 불가 \\\RR
-Advanced Options의 Assembly remark & \textbf{Yes}. 표 \ref{t:remark}의 문구 & 같음 \\\RR
-NEXT 두 번, BOM과 CPL & \textbf{Complete File, just proceed with my own files}를 고르고 \texttt{Tree\_BOM.csv}, \texttt{Tree\_CPL.csv} & \texttt{Base\_BOM.csv}, \texttt{Base\_CPL.csv} \\\RR
-부품 화면 & 4종 모두 체크 & 33종 모두 체크 \\\RR
-Product Description & Reserch/Education/DIY 아래의 DIY Hobby Circuit Board & 같음 \\\RK\TR
-예상 견적 & 177.74달러, 2.16 kg & 86.52달러, 0.76 kg \\\RR
-\end{doctable}
-
-\begin{doctable}{Assembly remark에 넣는 문구\label{t:remark}}{L{34bp}Y}
-\hd{보드} & \hd{문구} \\\HR
-날개 & \ttfamily\footnotesize LED POLARITY: a white silkscreen dot marks the polarity side of each LED, on both sides. C41413181: the side with the green mark is next to the dot. C51933368: the cut corner (pin 3, GND) is next to the dot. No dot (no space), place by CPL: D35, D56, D105, D126, D175, D196, D245, D266, D315, D336, D385, D406. Please check the first panel against the dots. J1-J6: the header pins overhang the board edge by 6 mm on purpose. \\\RR
-받침 & \ttfamily\footnotesize LED POLARITY: D3-D14 (C5378731) are reverse-mount LEDs: the lens goes down into the board hole and shines to the bottom side. The cut-corner lead (pin 3, GND) is next to the white dot. J1, U4, SW1, SW2 and SW3 sit at the board edge on purpose. The opening of J2 faces the square hole. Please solder the four shell tabs of J1. \\\RR
-\end{doctable}
-
-주문할 때마다 파일을 새로 올린다. Projects의 Quotes에 저장한 견적을 열면 조립 종류가 초기화되고 작은 LED 줄의 체크가 풀려서, 그대로 주문하면 LED 1,680개가 빠진 채 온다.
-
-배송은 기본이 DHL이라 UPS로 바꾼다. 50달러 넘게 차이 난다. 금액이 150달러를 넘어서 개인통관고유부호도 넣어야 한다. 받기까지는 견적 화면 기준 12--17일이다.
-
-\href{https://jlcpcb.com/help/article/common-pcba-after-sales-issues-and-faq}{LED를 굽지(Bake Components) 않으면 습기로 죽어도 JLCPCB가 보상하지 않는다}. 지그값 16달러는 견적에 없다가 심사에서 붙을 수 있다. 날개를 낱장으로 떼어 주는 Depanel은 떼다가 깨질 수 있다고 해서 고르지 않았다.
-
-결제하고 나면 제작 파일과 부품 배치를 확인해 달라는 메일이 따로 온다. Order History에서 승인해야 제작이 시작된다. 제작 파일에서는 없던 구멍이나 틀이 생기지 않았는지 보고, 배치에서는 다음을 본다.
-
-\begin{itemize}
-\item 받침: ESP32의 안테나, USB-C 입구, 배터리 소켓(J2)의 금색 다리가 보드 바깥쪽에 있다. J2의 입구는 네모 구멍 쪽이다.
-\item 받침: U1, U2, U3, U5, Q7은 1번 핀의 점이 보드의 세모와 같은 쪽이고, D1, D15, D17은 줄무늬가 그림 \ref{f:base}와 같은 쪽이다.
-\item 받침: D3--D14가 구멍에 들어가서 흰 뒷면이 위로 보인다.
-\item 날개: 핀헤더의 핀이 보드 아래로 나와 있고, LED 방향이 흰 점과 맞고, 여섯 장이 똑같다.
-\end{itemize}
-
-JLCPCB 도면을 주문 좌표에 올려 보면 패드가 날개에서 0.07 mm, 받침에서 0.43 mm까지 어긋난다. 받침의 것은 충전 칩인데, 도면마다 패드 길이가 달라서 그렇다.
-
-\section{부품}
-표에 없는 저항과 커패시터는 \code{Base\_BOM.csv}에 있다. 2026-12-05에 소켓 재고가 738개밖에 없었다. 품절이면 C48641754로 바꾼다.
-
-\begin{doctable}{부품 목록}{L{42bp}L{130bp}L{104bp}R{36bp}Y}
-\hd{보드} & \hd{부품} & \hd{LCSC} & \hd{1세트} & \hd{쓰는 곳} \\\HR\endhead
-날개 & XL-0807RGBC-2812B-S & C41413181 & 336 & 꼬마전구. 한 색에 5 mA \\\RK
-날개 & GL5050RGB01H-W & C51933368 & 84 & 오너먼트. 한 색에 11.5 mA \\\RR
-날개 & KH-2.54PH-1X4P-L13.5-WT & C20610213 & 6 & J1 핀헤더 \\\RR
-날개, 받침 & 100 nF 0402 & C1525 & 420 + 16 & LED마다 하나씩 \\\RR
-받침 & PM2.54-1x4PLT-H8.5-R & C55218895 & 6 & J3–J8 소켓 \\\RR
-받침 & SK6812MINI-EA & C5378731 & 12 & 랜턴. 한 색에 12 mA \\\RR
-받침 & ESP32-C3-WROOM-02-N4 & C2934560 & 1 & U4 MCU \\\RR
-받침 & TP4056-42-ESOP8 & C16581 & 1 & U1 충전기 \\\RR
-받침 & DW01A / HJ8205 & C351410 / C20069150 & 1, 1 & U2 배터리 보호 칩, Q7 스위치 \\\RR
-받침 & AP2112K-3.3 & C51118 & 1 & U3 3.3 V \\\RR
-받침 & SRV05-4A / SMF6.0A & C20615829 / C19077499 & 1, 1 & U5 USB 정전기 보호, D17 서지 보호 \\\RR
-받침 & AO3401A & C15127 & 3 & Q1 역삽입 보호, Q2 배터리 전원 전환, Q3 LED 전원 \\\RR
-받침 & AO3400A / BSS138 & C20917 / C7420339 & 3, 1 & Q4 LED 전원, Q6 버저, Q8 역삽입 검출, Q5 랜턴 신호 \\\RR
-받침 & SS34 / 1N4148W & C8678 / C81598 & 1, 1 & D1 USB, D15 버저 \\\RR
-받침 & MLT-8530 & C94599 & 1 & BZ1 버저 \\\RR
-받침 & TYPE-C-31-M-12 & C165948 & 1 & J1 USB-C \\\RR
-받침 & HX PM2.54-1x4P WT & C46061768 & 1 & J2 배터리 소켓. 옆으로 꽂는다 \\\RR
-받침 & MSK12C02-HB / TSA002A3512A02 & C431541 / C2888932 & 1, 2 & SW1 전원, SW2·SW3 버튼 \\\RR
-받침 & 10 µF 0805 & C15850 & 9 & 전원별 \\\RK
-받침 & LED 빨강 / 초록 & C2286 / C2297 & 1, 1 & D2 충전 중, D16 충전 완료 \\\RR
-\end{doctable}
-
-\section{3D 출력}
-P1S 0.4 노즐, PLA, 0.16 mm로 뽑는다. 베드는 Textured PEI 55도이고 서포트는 별 덮개에만 들어간다. 그림 창과 이름판은 도중에 필라멘트를 바꿔 두 색으로 뽑는데, 바꾸는 높이(0.52 mm, 0.84 mm)는 3mf에 들어 있다. 3mf는 \code{plates.py}가 만들고 저장소에는 올리지 않는다. 3mf를 열면 필라멘트 색부터 AMS에 맞춘다. 낱개로 뽑을 때는 \code{02\_Hardware/Mechanical/print}의 STL을 쓰고, 눈언덕은 넓은 밑면을, 꼬리표는 QR이 있는 앞면을 바닥에 댄다.
-
-\begin{doctable}{5세트 출력판 (\texttt{print/plates\_5sets})}{L{78bp}L{58bp}R{52bp}R{36bp}Y}
-\hd{파일} & \hd{색} & \hd{시간} & \hd{무게} & \hd{들어 있는 것} \\\HR
-%@ plates 5
-\texttt{1\_red\_a} & 빨강 & 6시간 53분 & 147 g & 화분 틀 4, 루돌프 코 5, 선물(빨강) 10 \\\RK
-\texttt{1\_red\_b} & 빨강 & 1시간 38분 & 35 g & 화분 틀 \\\RR
-\texttt{2\_white\_a} & 흰색 & 6시간 38분 & 192 g & 받침단 4, 배터리 뚜껑 2, 중심 기둥 3 \\\RR
-\texttt{2\_white\_b} & 흰색 & 7시간 26분 & 183 g & 받침단, 눈언덕 3, 배터리 뚜껑 2, 중심 기둥 3 \\\RR
-\texttt{2\_white\_c} & 흰색 & 5시간 19분 & 130 g & 눈언덕 2, 반사통 2, 배터리 뚜껑, 중심 기둥, 선물(흰색) 8 \\\RR
-\texttt{2\_white\_d} & 흰색 & 1시간 47분 & 56 g & 반사통 3, 선물(흰색) 2 \\\RR
-\texttt{3\_gold\_a} & 금색 & 2시간 57분 & 80 g & 금테 3, 구슬, C타입 속통 4 \\\RR
-\texttt{3\_gold\_b} & 금색 & 3시간 41분 & 78 g & 금테 2, 구슬 31, 스위치 손잡이 7, 꼭대기 캡 7, 선물(금색) 10, C타입 속통 \\\RR
-\texttt{4\_windows\_a} & 흰색 → 검정 & 1시간 48분 & 41 g & 그림 창 12, QR 꼬리표 5 \\\RR
-\texttt{4\_windows\_b} & 흰색 → 검정 & 1시간 23분 & 28 g & 그림 창 18 \\\RR
-\texttt{5\_nameplates} & 빨강 → 금색 & 1시간 36분 & 28 g & 이름판 15, MODE/EFFECT 판 5, ON/OFF 판 5, C타입 앞판 5 \\\RR
-\texttt{6\_star} & 흰색 & 3시간 52분 & 47 g & 별 덮개 반쪽 10, 딸깍 핀 24 \\\RK\TR
-\textbf{합계} & 12판 & \textbf{44시간 58분} & \textbf{1046 g} &  \\\RR
-%@ end
-\end{doctable}
-
-\begin{doctable}{1세트 출력판 (\texttt{print/plates})}{L{78bp}L{58bp}R{52bp}R{36bp}Y}
-\hd{파일} & \hd{색} & \hd{시간} & \hd{무게} & \hd{들어 있는 것} \\\HR
-%@ plates 1
-\texttt{1\_red} & 빨강 & 1시간 45분 & 36 g & 화분 틀, 루돌프 코, 선물(빨강) 2 \\\RK
-\texttt{2\_white} & 흰색 & 4시간 27분 & 114 g & 받침단, 눈언덕, 반사통, 배터리 뚜껑, 중심 기둥 2, 선물(흰색) 2 \\\RR
-\texttt{3\_gold} & 금색 & 1시간 23분 & 32 g & 금테, 구슬 7, 스위치 손잡이 2, 꼭대기 캡 2, 선물(금색) 2, C타입 속통 \\\RR
-\texttt{4\_windows} & 흰색 → 검정 & 40분 & 14 g & 그림 창 6, QR 꼬리표 \\\RR
-\texttt{5\_nameplates} & 빨강 → 금색 & 23분 & 6 g & 이름판 3, MODE/EFFECT 판, ON/OFF 판, C타입 앞판 \\\RR
-\texttt{6\_star} & 흰색 & 43분 & 9 g & 별 덮개 반쪽 2, 딸깍 핀 6 \\\RK\TR
-\textbf{합계} & 6판 & \textbf{9시간 20분} & \textbf{213 g} &  \\\RR
-%@ end
-\end{doctable}
-
-\section{첫 세트를 만들고 바꾼 것}
-v1으로 첫 세트를 조립해 보고 출력물을 고쳤다. 보드는 그대로이고 v1 파일은 깃 태그 \code{v1.0}에 있다.
-
-꼭대기는 고리 두 조각을 가지 사이에서 맞물리게 했었는데 지금은 캡 하나를 위에서 눌러 끼운다. 눈언덕은 얇은 조각 여섯 개를 세워 뽑았더니 휘었고, 얹어만 두는 것이라 고정되지도 않았다. 눕혀서 한 판으로 뽑고 금테의 볼트 네 개로 같이 조이게 바꿨다. 오너먼트마다 씌우던 덮개는 84개를 하나씩 끼워야 해서 없앴다. 별에만 덮개를 씌우고, 덮개의 턱이 별 보드의 다리에 걸린다. 덮개 두 쪽은 1.75 mm 필라멘트 토막으로 이었다가 잘 안 꽂혀서 딸깍 핀 네 개로 바꿨다.
-
-전원 스위치 손잡이는 레버보다 커서 들어가지 않았고 MODE와 EFFECT 조각은 버튼에 닿지 않았다. 둘 다 부품 치수를 다시 보고 새로 그렸다. 손잡이는 금테를 씌운 다음 밖에서 끼우고 갈래가 레버를 1 mm 문다. 버튼은 판에 달린 얇은 팔이 휘면서 누르는데 팔과 버튼 사이는 0.33 mm이다. 이름판과 선물은 접착하지 않고 눌러 끼운다.
-
-USB-C 자리는 네모로 뚫었더니 안의 보드가 그대로 보였다. 빨간 앞판을 덧대고 그 뒤에 커넥터 입만 남긴 속통을 넣는다. 속통을 앞판에 붙여 만들면 바닥이 허공에 찍혀서 따로 뽑는다.
-
-v2는 아직 뽑아 보지 않았다. \code{assembly\_check.py}로 조립 순서대로 넣어 봤을 때 부딪치는 곳은 없었다.
-
-\section{아직 못 한 것}
-조명의 전류 제한, 약한 충전기에 꽂았을 때, 배터리가 끝까지 방전될 때는 PC에서만 돌려 봤다. 충전기를 종류별로 꽂아 보는 것과 온도 재기는 아직 못 했다.
+3000 mAh 셀이면 두 시간 조금 넘게 켜지고(LED 0.9 A, 칩과 회로 0.25 A), LED를 0.5 A로 낮추면 세 시간을 넘긴다. 3.6 V부터 조금씩 어두워지다가 3.3 V에서 꺼진다. 불을 끄면 20초 뒤(휴대폰이 연결돼 있으면 10분 뒤)에 절전하고, 스위치까지 끄면 0.03 mA만 쓴다. 배터리로 켠 채 10분 동안 휴대폰이 없으면 Wi-Fi를 끄는데, 공유기에 연결한 트리는 끄지 않는다. 펌웨어가 멈추면 30초 안에 다시 시작한다.
 
 % =====================================================================
 \chapter{사용}
-
 \section{조작}
-꼬리표의 QR을 찍거나 Wi-Fi \code{ChristmaSMTree}(비밀번호 \code{merryxmas})에 연결하면 조종 페이지가 열린다. 안 열리면 \code{http://192.168.4.1}로 들어간다. 효과와 캐럴을 고르고 트리와 창문의 밝기를 따로 맞춘다. 매일 불을 켜고 끄거나 캐럴을 틀 시각도 정해 둘 수 있다. 다섯 세트의 Wi-Fi 이름이 같아서 여러 대는 한 대씩 켜서 연결한다.
+꼬리표의 QR을 찍거나 Wi-Fi \code{ChristmaSMTree}(비밀번호 \code{merryxmas})에 연결하면 조종 페이지가 열린다. 안 열리면 \code{http://192.168.4.1}로 들어간다. 효과와 캐럴, 트리와 창문의 밝기, 매일 켜고 끄는 시각을 여기서 정한다. 다섯 세트의 Wi-Fi 이름이 같아서 한 대씩 켜서 연결한다.
 
-Wi-Fi 탭에서 집 공유기를 고르고 비밀번호를 넣으면 트리가 공유기에 붙고 트리의 Wi-Fi는 꺼진다. 그다음부터는 집 Wi-Fi에 연결한 휴대폰에서 \code{http://tree.local}로 연다. Windows에서는 \code{http://tree}이다. 트리가 두 대면 나중 것은 \code{tree-2}가 된다.
+Wi-Fi 탭에서 집 공유기를 넣으면 트리의 Wi-Fi는 꺼지고, 그다음부터는 \code{http://tree.local}로 연다. Windows에서는 \code{http://tree}이고 두 번째 트리는 \code{tree-2}가 된다.
 
-전원 스위치는 밖에서 볼 때 왼쪽이 ON이다. MODE를 짧게 누르면 다음 효과로 넘어가고 길게 누르면 불을 끄거나 켠다. 꺼져 있을 때는 짧게 눌러도 켜진다. EFFECT를 짧게 누르면 밝기가 네 단계로 바뀌고 길게 누르면 캐럴이 한 곡 나온다.
+\begin{doctable}{버튼. 전원 스위치는 밖에서 볼 때 왼쪽이 ON이다}{L{60bp}YY}
+\hd{버튼} & \hd{짧게} & \hd{길게} \\\HR
+MODE & 다음 효과. 꺼져 있으면 켜기 & 켜고 끄기 \\\RR
+EFFECT & 밝기 네 단계 & 캐럴 한 곡 \\
+\end{doctable}
 
-효과는 열두 가지이다. ‘꼬마전구’는 작은 LED가 전구색으로 제멋대로 반짝이는 동안 오너먼트가 빨강, 금색, 초록으로 천천히 밝아졌다 어두워진다. ‘산타 썰매’는 썰매 행렬이 랜턴을 한 바퀴 돌고, 빨간 코가 나무를 감고 올라가서 별을 켠다. ‘캐럴’은 \Songs{}곡이 있고 가락에 맞춰 오너먼트가 켜진다. ‘따뜻한 점등식’은 아래부터 켜져서 별에서 끝난다. 나머지는 함박눈, 촛불, 반짝이는 우주, 빨간 나선, 내리는 눈, 하얀 숨결, 황금빛 물결, 반딧불이이다.
+효과는 꼬마전구, 산타 썰매, 캐럴, 따뜻한 점등식, 함박눈, 촛불, 반짝이는 우주, 빨간 나선, 내리는 눈, 하얀 숨결, 황금빛 물결, 반딧불이의 열두 가지이다.
 
 \section{잔량과 충전}
-잔량은 화분의 그림 창에 나온다. 창 하나가 두 칸이라 앞쪽 세 장이 왼쪽부터 여섯 칸이고 뒤쪽도 똑같이 켜진다. 절반이 넘으면 초록, 20\,\%까지는 노랑, 그 아래는 빨강이다.
+잔량은 그림 창 여섯 칸에 나온다. 창 하나가 두 칸이라 앞쪽 세 장이 왼쪽부터 여섯 칸이고 뒤쪽도 똑같이 켜진다. 절반이 넘으면 초록, 20\,\%까지는 노랑, 그 아래는 빨강이다.
 
 \begin{csfig}{그림 창에 나오는 잔량}{f:gauge}
 %@ gauge
@@ -811,33 +581,14 @@ Wi-Fi 탭에서 집 공유기를 고르고 비밀번호를 넣으면 트리가 �
 %@ end
 \end{csfig}
 
-불을 켤 때, USB를 꽂을 때, EFFECT를 짧게 누를 때 3초씩 보인다. 불이 꺼진 채로 USB를 꽂으면 화분만 10초 켜진다. 15\,\% 아래면 가운데 창이 4초마다 빨갛게 밝아지고, 다 쓰면 별만 가끔 빨갛게 깜빡인다. 휴대폰에는 퍼센트와 남은 시간이 나온다.
+불을 켤 때, USB를 꽂을 때, EFFECT를 짧게 누를 때 3초씩 보인다. 15\,\% 아래면 가운데 창이 4초마다 빨갛게 밝아지고, 다 쓰면 별만 가끔 깜빡인다.
 
-USB 포트 옆의 표시등이 빨강이면 충전 중, 초록이면 끝난 것이다. 3000 mAh면 여섯 시간쯤 걸리고 그동안 밝기는 60\,\%까지이다.
-
-휴대폰 충전기는 대부분 쓸 수 있다. PD, QC, AFC 고속 충전기에 꽂아도 5 V만 들어온다. 9 V나 12 V로 고정된 어댑터와 PD 트리거 케이블은 쓰면 안 된다. 1 A 이하 충전기나 컴퓨터 USB로 충전할 때는 트리를 끈다. 켜 두면 어둡거나 깜빡인다.
+USB 포트 옆 표시등은 빨강이 충전 중, 초록이 완료이다. 3000 mAh면 여섯 시간쯤 걸리고 그동안 밝기는 60\,\%까지이다. PD, QC, AFC 고속 충전기에 꽂아도 5 V만 들어온다. 9 V나 12 V로 고정된 어댑터와 PD 트리거 케이블은 쓰면 안 된다. 1 A 이하 충전기나 컴퓨터 USB로는 트리를 끄고 충전한다.
 
 \section{조심할 것}
-배터리 온도를 재는 부품이 없어서 영하이거나 뜨거운 곳에서는 충전하지 않는다. 첫 충전은 끝날 때까지 지켜본다. 가득 찬 셀을 빼 두었다가 일주일 뒤에 쟀을 때 4.10 V 아래이면 안에서 전기가 새는 셀이다. 2시간을 충전해도 2.9 V를 넘지 못하면 휴대폰 페이지에 “배터리가 상했어요”가 뜬다. 둘 다 빼서 버린다. 몇 달 둔 트리는 셀 전압부터 잰다.
+배터리 온도를 재는 부품이 없어서 영하이거나 뜨거운 곳에서는 충전하지 않고, 첫 충전은 끝날 때까지 지켜본다. 가득 채워 빼 둔 셀이 일주일 뒤에 4.10 V 아래이거나, 두 시간을 충전해도 2.9 V를 못 넘으면(휴대폰에 “배터리가 상했어요”) 버린다. 몇 달 둔 트리는 셀 전압부터 잰다.
 
-PLA는 55도쯤에서 물러진다. 금속 장식과 스프레이 눈은 보드를 합선시킬 수 있다. 구슬은 아이가 삼킬 수 있는 크기라서, 아이가 있는 집에 줄 세트는 접착한다. 택배로 보낼 때는 셀을 뺀다. 선물할 때는 그림 \ref{f:card}의 카드를 같이 넣는다.
-
-\begin{csfig}{선물할 때 같이 넣는 카드}{f:card}
-\begin{tikzpicture}
-\node[draw=tree,line width=1.2pt,rounded corners=2mm,inner sep=4mm,text width=150mm,align=left,font=\small] (c) {%
-{\Large\bfseries Christma\textcolor{berry}{S}\textcolor{tree}{MT}ree}\hfill{\color{gray}메리 크리스마스! Taeraemon}\\[2mm]
-\textbf{켜기} \; 금테의 스위치를 ON 쪽으로 밀어 주세요. MODE를 누르면 효과가, EFFECT를 누르면 밝기가 바뀌어요. EFFECT를 길게 누르면 캐럴이 나와요.\\[.8mm]
-\textbf{휴대폰} \; Wi-Fi \texttt{ChristmaSMTree}, 비밀번호 \texttt{merryxmas}\\[.8mm]
-\textbf{충전} \; 휴대폰 충전기(5 V 2 A)와 USB-C 케이블로 하면 돼요. 빨간불은 충전 중, 초록불은 다 된 거예요. 자는 동안에는 충전하지 말고, 이불 위 말고 딱딱한 바닥에 놓아 주세요. 아주 추운 곳이나 뜨거운 차 안에서도 하지 마세요. 12시간이 지나도 빨간불이거나 바닥이 뜨거우면 뽑고 저한테 알려 주세요.\\[.8mm]
-\textbf{조심} \; 작은 구슬이 있어서 아기나 강아지, 고양이가 닿지 않는 곳에 놓아 주세요. 촛불, 난로, 햇볕, 물을 피하고 금속 장식은 걸지 마세요.\\[.8mm]
-\textbf{떨어뜨리거나 젖었을 때} \; 충전기를 뽑고 스위치를 끈 다음, 2.5 mm 육각렌치로 바닥 뚜껑을 열어서 배터리를 빼 주세요. 쉭 소리나 냄새, 연기가 나면 만지지 말고 떨어져서 119에 전화하세요.\\[.8mm]
-\textbf{크리스마스가 지나면} \; 반쯤 충전해서 끄고, 배터리는 빼서 양 끝에 테이프를 붙여 두세요.};
-\draw[dashed,black!35] ([xshift=-2mm,yshift=2mm]c.north west) rectangle ([xshift=2mm,yshift=-2mm]c.south east);
-\end{tikzpicture}
-\end{csfig}
-
-\section{펌웨어 올리기}
-받침 보드를 USB-C로 컴퓨터에 꽂고 스위치를 켠 다음 \code{03\_Software/firmware}에서 \code{pio run -t upload}를 돌린다. 보드가 안 잡히면 EFFECT를 누른 채 스위치를 켜고 다시 돌린다.
+PLA는 55도쯤에서 물러진다. 금속 장식과 스프레이 눈은 보드를 합선시킬 수 있다. 구슬은 아이가 삼킬 수 있어서 아이가 있는 집에 줄 세트는 접착한다. 택배로 보낼 때는 셀을 뺀다.
 
 \section{안 될 때}
 \begin{doctable}{증상별로 볼 것}{L{130bp}Y}
@@ -850,44 +601,6 @@ USB를 꽂아도 충전이 안 됨 & 셀을 빼서 전압을 잰다. 2 V 아래�
 밝기가 저절로 낮아짐 & 충전기가 약하거나 배터리가 거의 비었다. 충전기는 5 V 2 A 이상을 쓴다 \\\RR
 \end{doctable}
 
-% =====================================================================
-\appendix
-\chapter{저장소와 참고 자료}
-
-\section{폴더}
-\begin{doctable}{저장소의 폴더}{L{150bp}Y}
-\hd{폴더} & \hd{내용} \\\HR
-\texttt{01\_Documents} & 이 문서와 조립 설명서, 그림, 브라우저로 여는 3D 미리보기(\texttt{tree\_preview.html}) \\\RR
-\texttt{02\_Hardware/Electrical} & 날개(\texttt{Tree})와 받침(\texttt{Base})의 KiCad 10 프로젝트, 주문 파일, 비용(\texttt{cost.json}) \\\RR
-\texttt{02\_Hardware/Mechanical} & 3D 출력물의 STL(\texttt{print}) \\\RR
-\texttt{03\_Software/firmware} & ESP32-C3 펌웨어 \\\RR
-\texttt{06\_References/sound} & 캐럴 세 곡의 원본 녹음과 받아 적은 음표 \\
-\end{doctable}
-
-\section{스크립트}
-나무 모양과 LED 위치, 랜턴 그림, 캐럴 악보, 사인은 표의 위 네 파일에 있고 보드와 출력물, 펌웨어 데이터는 여기서 만들어진다. 폴더가 다른 스크립트끼리는 \code{03\_Software/tools/paths.py}로 import한다.
-
-\begin{doctable}{스크립트}{L{210bp}Y}
-\hd{파일} & \hd{하는 일} \\\HR
-\texttt{02\_Hardware/Electrical/scripts/geometry.py} & 나무 모양과 LED 위치 \\\RR
-\texttt{02\_Hardware/Mechanical/scripts/lantern.py} & 랜턴 그림 \\\RR
-\texttt{03\_Software/tools/songs.py} & 캐럴 악보 \\\RR
-\texttt{02\_Hardware/Electrical/scripts/sign.py} & 사인 \\\RR
-\texttt{02\_Hardware/Electrical/scripts/cost.py} & 지금 가격으로 \texttt{cost.json}을 다시 계산한다 \\\RR
-\texttt{01\_Documents/scripts/doc.py} & 두 문서의 표와 그림 이름표를 채우고 PDF를 만든다 \\\RR
-\texttt{03\_Software/tools/build\_all.py} & 회로도부터 주문 파일, 비용까지 다시 만들고 검사한다(약 15분). KiCad에서 손으로 고친 것은 지워진다. \texttt{-{}-plates}는 출력판, \texttt{-{}-pictures}는 그림까지 만든다 \\
-\end{doctable}
-
-\section{참고 자료}
-\begin{itemize}
-\item 부품: \href{https://jlcpcb.com/partdetail/C41413181}{XL-0807RGBC-2812B-S}, \href{https://jlcpcb.com/partdetail/C51933368}{GL5050RGB01H-W}, \href{https://jlcpcb.com/partdetail/C5378731}{SK6812MINI-EA}, \href{https://jlcpcb.com/partdetail/C2934560}{ESP32-C3-WROOM-02}, \href{https://jlcpcb.com/partdetail/C16581}{TP4056}, \href{https://jlcpcb.com/partdetail/C20610213}{핀헤더}, \href{https://jlcpcb.com/partdetail/C55218895}{날개 소켓}, \href{https://jlcpcb.com/partdetail/C46061768}{배터리 소켓}. 데이터시트는 각 페이지에 있다
-\item 배터리 홀더: \href{https://www.devicemart.co.kr/goods/view?no=15959748}{디바이스마트, Voltly VLT-BH066} (2026-12-05 판매가 990원, 배송 2,700원)
-\item JLCPCB: \href{https://jlcpcb.com/capabilities/pcb-assembly-capabilities}{조립 사양(Economic과 Standard의 차이)}, \href{https://jlcpcb.com/help/article/pcb-assembly-price}{조립 요금}
-\end{itemize}
-
-\chapter{회로도}\label{s:sch}
-\section{받침 보드}
-\begin{center}
-\includegraphics[trim=10mm 74mm 184mm 10mm,clip,angle=90,width=\linewidth,height=.8\textheight,keepaspectratio]{figures/schematic_base.pdf}
-\end{center}
+\section{아직 못 한 것}
+조명의 전류 제한, 약한 충전기, 완전 방전 때의 동작은 PC에서만 돌려 봤다. 충전기 종류별 시험과 온도 재기, 출력물 v2를 뽑아 끼워 보는 것은 아직 못 했다.
 \end{document}

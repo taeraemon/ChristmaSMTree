@@ -1,0 +1,810 @@
+% =====================================================================
+% CSM-AS-001  ChristmaSMTree 조립 설명서
+% 글은 이 파일에서 고치고, 양식은 devdoc.cls와 csmt.sty에서 고친다. 설계와 쓰는 법은 ChristmaSMTree.tex에 있다.
+% 빌드: python 01_Documents/src/scripts/doc.py
+% '%@ 종류 ...' 줄과 '%@ end' 줄 사이는 doc.py가 다시 쓴다.
+% '%@ fig 그림|쓰는 부품(이름*개수, ...)|열쇠>오른쪽 글|열쇠<왼쪽 글|...' 이고, 그림은 scripts/scenes.py의 step_* 장면이다.
+% =====================================================================
+\documentclass{devdoc}
+\usepackage{csmt}
+
+\DocId{CSM-AS-001}
+\DocTitle{ChristmaSMTree 조립 설명서}
+\DocSubtitle{출력물 v2}
+\DocOrg{ChristmaSMTree}
+\DocClass{Public}
+\DocDate{Jan 02, 2027}
+
+% 한 쪽에 네 단계. 왼쪽은 글, 오른쪽은 그림이다. 묶음의 첫 단계는 위의 줄이 초록색이다
+\makeatletter
+\newlength\RowH\setlength\RowH{62mm}
+\newcounter{stepno}\newif\iffirst\newsavebox\StepText\newsavebox\StepImg
+\newcommand\StepFont{\doc@fs{10bp}{12.5bp}\bfseries}
+\newcommand\Part[2]{\gdef\PartName{#1\ \ #2}\global\firsttrue}
+\newcommand\Row[1]{\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<\RowH\newpage\fi{\parskip0pt\noindent\vbox to\RowH{\RowRule\vskip1.5mm#1\vss}\par}\nointerlineskip}
+\newcommand\RowRule{\iffirst{\color{tree}\hrule height .9bp}\global\firstfalse\else{\color{doc@rulerow}\hrule height .5bp}\fi}
+\newenvironment{step}[1]{\refstepcounter{stepno}\setbox\StepText\vtop\bgroup\hsize54mm\raggedright\parskip2bp\hrule height0pt
+  {\footnotesize\iffirst\bfseries\color{tree}\else\color{doc@gray}\fi\PartName\par}\vskip.5mm
+  \noindent\hangindent9mm\hangafter1\hbox to9mm{\tikz[baseline=(n.base)]\node[fill=berry,text=white,rounded corners=.8mm,inner xsep=0pt,inner ysep=.8mm,minimum width=7mm,font=\StepFont](n){\thestepno};\hss}{\StepFont #1\par}}
+  {\egroup\Row{\hbox to\textwidth{\box\StepText\hfil\vtop{\hrule height0pt\box\StepImg}}}}
+\newcommand\StepPic[1]{\global\setbox\StepImg\hbox{#1}}
+\newcommand\Do[1]{\par #1\par}
+\newcommand\StepCheck[1]{\par\textcolor{tree}{\textbf{확인}}\ \ #1\par}
+\newcommand\Warn[1]{\par\textcolor{berry}{\textbf{주의}}\ \ #1\par}
+\newenvironment{wide}[1]{\setbox\StepText\vbox\bgroup\hsize\textwidth\parskip4bp{\footnotesize\color{doc@gray}\PartName\par}\vskip1.5mm{\StepFont\color{berry}#1\par}}
+  {\egroup\Row{\box\StepText}}
+\makeatother
+
+\begin{document}
+
+\titleblock
+
+\noindent\begin{minipage}[t]{108mm}\vskip0pt\parskip5bp
+\textbf{\textcolor{berry}{배터리 셀은 \ref{s:cell}단계 전에는 넣지 않는다.}} 들어 있으면 조립하다가 핀끼리 닿았을 때 합선된다. USB는 펌웨어를 넣을 때와 \ref{e:5}단계에서만 꽂는다.\par
+준비물은 M3 $\times$ 10 렌치볼트 9개, 2.5 mm ㄱ자 육각렌치, 니퍼, 멀티미터, B-7000 접착제, 비닐 테이프이다.\par
+펌웨어는 조립하기 전에 넣는다. 받침 보드만 USB로 꽂고 스위치를 켠 다음 \code{03\_Software/firmware}에서 \code{pio run -t upload}를 돌린다. 랜턴 LED가 켜지면 USB를 뽑는다. 보드가 안 잡히면 EFFECT를 누른 채 스위치를 켜고 다시 돌린다. 날개는 여섯 장이 한 판에 붙어 오니 다리를 니퍼로 끊는다.\par
+볼트는 플라스틱에 나사산을 내면서 들어가고, 머리가 닿은 뒤에 더 조이면 헛돈다. 얇은 막으로 막힌 구멍은 볼트를 밀면 뚫린다. 안 들어가는 부품은 힘을 더 주지 말고 방향과 구멍 속 찌꺼기를 본다. 헐거운 것은 B-7000을 조금 찍는다. 순간접착제를 쓰면 다시 뗄 수 없다.\par
+산타가 있는 쪽이 앞, USB가 있는 쪽이 뒤이다. 그림마다 보는 방향이 달라서 창문 그림으로 맞춘다. 출력물 v2는 아직 뽑아서 끼워 보지 않았다.
+\end{minipage}\hfill
+\begin{minipage}[t]{70mm}\vskip0pt\centering
+\begin{tikzpicture}[x=.42mm,y=.42mm,font=\footnotesize]
+\fill[partbg] (0:42)--(60:42)--(120:42)--(180:42)--(240:42)--(300:42)--cycle; \draw[star!80!black,line width=1.2mm] (0:42)--(60:42)--(120:42)--(180:42)--(240:42)--(300:42)--cycle;
+\foreach \a in {0,60,...,300} \draw[tree,line width=.8mm] (\a:3)--(\a:32);
+\node[align=center] at (90:53) {\textbf{앞}: 산타\\\textit{Merry Christmas}}; \node[align=center] at (270:53) {\textbf{뒤}: 마을, 받침단의 사인\\USB-C};
+\node[align=left,anchor=west] at (30:42) {사슴과 달\\\textbf{MODE / EFFECT}}; \node[align=left,anchor=west] at (330:42) {눈사람\\\textit{ChristmaSMTree}};
+\node[align=right,anchor=east] at (150:42) {순록\\\textit{Taeraemon}}; \node[align=right,anchor=east] at (210:42) {루돌프\\\textbf{ON / OFF}};
+\foreach \a in {0,180,240,300} {\fill[black!70] (\a:36.5) circle (1.9); } \foreach \a in {60,120} \draw[black!60,line width=.5pt] (\a:36.5) circle (1.9);
+\end{tikzpicture}
+\par\vskip3bp{\raggedright\footnotesize\color{doc@caption}위에서 본 방향. 초록 줄이 날개 여섯 장이다. 볼트는 검은 점 네 곳에만 넣고 흰 점 두 곳은 비운다. 앞쪽에 Wi-Fi 안테나가 있어서 금속이 가까우면 신호가 약해진다.\par}
+\end{minipage}\par\prevdepth=0pt
+
+\plainhead{부품}
+흰색, 빨강, 금색, 검정은 필라멘트 색이다.
+
+%@ icons plinth|pot|liner|core|snow|rim|windows|nose|power|keys|knob|usbcup|usb|plates|plug|gifts|cap|star|lid|wing|base|holder|cell|bolt|pin|foot
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\draw[partline,line width=.5pt,rounded corners=1mm] (0,0) rectangle (19.64,-38.4);
+\node[inner sep=0] at (10.22,-9) {\includegraphics[width=15.44mm,height=11.89mm]{figures/icon_plinth.jpg}};
+\node[anchor=north,inner sep=0,align=center,text width=19.04mm] at (10.22,-17) {{\bfseries \mbox{받침단} × 1}\\[.3mm]\color{doc@gray}\mbox{흰색}};
+\draw[partline,line width=.5pt,rounded corners=1mm] (21.24,0) rectangle (40.09,-38.4);
+\node[inner sep=0] at (30.67,-9) {\includegraphics[width=15.44mm,height=13.03mm]{figures/icon_pot.jpg}};
+\node[anchor=north,inner sep=0,align=center,text width=19.04mm] at (30.67,-17) {{\bfseries \mbox{화분} \mbox{틀} × 1}\\[.3mm]\color{doc@gray}\mbox{빨강}};
+\draw[partline,line width=.5pt,rounded corners=1mm] (41.69,0) rectangle (60.53,-38.4);
+\node[inner sep=0] at (51.11,-9) {\includegraphics[width=15.44mm,height=13.32mm]{figures/icon_liner.jpg}};
+\node[anchor=north,inner sep=0,align=center,text width=19.04mm] at (51.11,-17) {{\bfseries \mbox{반사통} × 1}\\[.3mm]\color{doc@gray}\mbox{흰색}};
+\draw[partline,line width=.5pt,rounded corners=1mm] (62.13,0) rectangle (80.98,-38.4);
+\node[inner sep=0] at (71.56,-9) {\includegraphics[width=3.77mm,height=14mm]{figures/icon_core.jpg}};
+\node[anchor=north,inner sep=0,align=center,text width=19.04mm] at (71.56,-17) {{\bfseries \mbox{중심} \mbox{기둥} × 1}\\[.3mm]\color{doc@gray}\mbox{흰색.} \mbox{여분이} \mbox{하나} \mbox{더} \mbox{나온다}};
+\draw[partline,line width=.5pt,rounded corners=1mm] (82.58,0) rectangle (101.42,-38.4);
+\node[inner sep=0] at (92,-9) {\includegraphics[width=15.44mm,height=9.79mm]{figures/icon_snow.jpg}};
+\node[anchor=north,inner sep=0,align=center,text width=19.04mm] at (92,-17) {{\bfseries \mbox{눈언덕} × 1}\\[.3mm]\color{doc@gray}\mbox{흰색}};
+\draw[partline,line width=.5pt,rounded corners=1mm] (103.02,0) rectangle (121.87,-38.4);
+\node[inner sep=0] at (112.44,-9) {\includegraphics[width=15.44mm,height=11.02mm]{figures/icon_rim.jpg}};
+\node[anchor=north,inner sep=0,align=center,text width=19.04mm] at (112.44,-17) {{\bfseries \mbox{금테} × 1}\\[.3mm]\color{doc@gray}\mbox{금색}};
+\draw[partline,line width=.5pt,rounded corners=1mm] (123.47,0) rectangle (142.31,-38.4);
+\node[inner sep=0] at (132.89,-9) {\includegraphics[width=15.44mm,height=6.78mm]{figures/icon_windows.jpg}};
+\node[anchor=north,inner sep=0,align=center,text width=19.04mm] at (132.89,-17) {{\bfseries \mbox{그림} \mbox{창} × 6}\\[.3mm]\color{doc@gray}\mbox{흰색} \mbox{바탕에} \mbox{검은} \mbox{그림}};
+\draw[partline,line width=.5pt,rounded corners=1mm] (143.91,0) rectangle (162.76,-38.4);
+\node[inner sep=0] at (153.33,-9) {\includegraphics[width=15.44mm,height=12.46mm]{figures/icon_nose.jpg}};
+\node[anchor=north,inner sep=0,align=center,text width=19.04mm] at (153.33,-17) {{\bfseries \mbox{루돌프} \mbox{코} × 1}\\[.3mm]\color{doc@gray}\mbox{빨강}};
+\draw[partline,line width=.5pt,rounded corners=1mm] (164.36,0) rectangle (184,-38.4);
+\node[inner sep=0] at (173.78,-9) {\includegraphics[width=15.44mm,height=6.13mm]{figures/icon_power.jpg}};
+\node[anchor=north,inner sep=0,align=center,text width=19.04mm] at (173.78,-17) {{\bfseries \mbox{ON/OFF} \mbox{판} × 1}\\[.3mm]\color{doc@gray}\mbox{빨강에} \mbox{금색} \mbox{글자}};
+\draw[partline,line width=.5pt,rounded corners=1mm] (0,-40) rectangle (19.64,-78.4);
+\node[inner sep=0] at (10.22,-49) {\includegraphics[width=15.44mm,height=6.13mm]{figures/icon_keys.jpg}};
+\node[anchor=north,inner sep=0,align=center,text width=19.04mm] at (10.22,-57) {{\bfseries \mbox{MODE/EFFECT} \mbox{판} × 1}\\[.3mm]\color{doc@gray}\mbox{빨강에} \mbox{금색} \mbox{글자}};
+\draw[partline,line width=.5pt,rounded corners=1mm] (21.24,-40) rectangle (40.09,-78.4);
+\node[inner sep=0] at (30.67,-49) {\includegraphics[width=15.44mm,height=12.97mm]{figures/icon_knob.jpg}};
+\node[anchor=north,inner sep=0,align=center,text width=19.04mm] at (30.67,-57) {{\bfseries \mbox{스위치} \mbox{손잡이} × 1}\\[.3mm]\color{doc@gray}\mbox{금색.} \mbox{갈래가} \mbox{있는} \mbox{쪽이} \mbox{안}};
+\draw[partline,line width=.5pt,rounded corners=1mm] (41.69,-40) rectangle (60.53,-78.4);
+\node[inner sep=0] at (51.11,-49) {\includegraphics[width=15.44mm,height=9.58mm]{figures/icon_usbcup.jpg}};
+\node[anchor=north,inner sep=0,align=center,text width=19.04mm] at (51.11,-57) {{\bfseries \mbox{C타입} \mbox{속통} × 1}\\[.3mm]\color{doc@gray}\mbox{금색.} \mbox{바닥} \mbox{있는} \mbox{쪽이} \mbox{안}};
+\draw[partline,line width=.5pt,rounded corners=1mm] (62.13,-40) rectangle (80.98,-78.4);
+\node[inner sep=0] at (71.56,-49) {\includegraphics[width=15.44mm,height=6.53mm]{figures/icon_usb.jpg}};
+\node[anchor=north,inner sep=0,align=center,text width=19.04mm] at (71.56,-57) {{\bfseries \mbox{C타입} \mbox{앞판} × 1}\\[.3mm]\color{doc@gray}\mbox{빨강에} \mbox{금색} \mbox{글자}};
+\draw[partline,line width=.5pt,rounded corners=1mm] (82.58,-40) rectangle (101.42,-78.4);
+\node[inner sep=0] at (92,-49) {\includegraphics[width=15.44mm,height=11.17mm]{figures/icon_plates.jpg}};
+\node[anchor=north,inner sep=0,align=center,text width=19.04mm] at (92,-57) {{\bfseries \mbox{이름판} × 3}\\[.3mm]\color{doc@gray}\mbox{빨강에} \mbox{금색} \mbox{글자}};
+\draw[partline,line width=.5pt,rounded corners=1mm] (103.02,-40) rectangle (121.87,-78.4);
+\node[inner sep=0] at (112.44,-49) {\includegraphics[width=12.24mm,height=14mm]{figures/icon_plug.jpg}};
+\node[anchor=north,inner sep=0,align=center,text width=19.04mm] at (112.44,-57) {{\bfseries \mbox{금색} \mbox{구슬} × 6}\\[.3mm]\color{doc@gray}\mbox{금색}};
+\draw[partline,line width=.5pt,rounded corners=1mm] (123.47,-40) rectangle (142.31,-78.4);
+\node[inner sep=0] at (132.89,-49) {\includegraphics[width=15.44mm,height=6.33mm]{figures/icon_gifts.jpg}};
+\node[anchor=north,inner sep=0,align=center,text width=19.04mm] at (132.89,-57) {{\bfseries \mbox{선물} \mbox{상자} × 6}\\[.3mm]\color{doc@gray}\mbox{빨강} \mbox{2,} \mbox{금색} \mbox{2,} \mbox{흰색} \mbox{2}};
+\draw[partline,line width=.5pt,rounded corners=1mm] (143.91,-40) rectangle (162.76,-78.4);
+\node[inner sep=0] at (153.33,-49) {\includegraphics[width=15.44mm,height=12.95mm]{figures/icon_cap.jpg}};
+\node[anchor=north,inner sep=0,align=center,text width=19.04mm] at (153.33,-57) {{\bfseries \mbox{꼭대기} \mbox{캡} × 1}\\[.3mm]\color{doc@gray}\mbox{금색}};
+\draw[partline,line width=.5pt,rounded corners=1mm] (164.36,-40) rectangle (184,-78.4);
+\node[inner sep=0] at (173.78,-49) {\includegraphics[width=11.82mm,height=14mm]{figures/icon_star.jpg}};
+\node[anchor=north,inner sep=0,align=center,text width=19.04mm] at (173.78,-57) {{\bfseries \mbox{별} \mbox{덮개} \mbox{반쪽} × 2}\\[.3mm]\color{doc@gray}\mbox{흰색.} \mbox{둘이} \mbox{같은} \mbox{모양}};
+\draw[partline,line width=.5pt,rounded corners=1mm] (0,-80) rectangle (19.64,-118.4);
+\node[inner sep=0] at (10.22,-89) {\includegraphics[width=15.44mm,height=6.95mm]{figures/icon_lid.jpg}};
+\node[anchor=north,inner sep=0,align=center,text width=19.04mm] at (10.22,-97) {{\bfseries \mbox{배터리} \mbox{뚜껑} × 1}\\[.3mm]\color{doc@gray}\mbox{흰색}};
+\draw[partline,line width=.5pt,rounded corners=1mm] (21.24,-80) rectangle (40.09,-118.4);
+\node[inner sep=0] at (30.67,-89) {\includegraphics[width=4.44mm,height=14mm]{figures/icon_wing.jpg}};
+\node[anchor=north,inner sep=0,align=center,text width=19.04mm] at (30.67,-97) {{\bfseries \mbox{날개} \mbox{보드} × 6}\\[.3mm]\color{doc@gray}\mbox{부품이} \mbox{붙어서} \mbox{온다}};
+\draw[partline,line width=.5pt,rounded corners=1mm] (41.69,-80) rectangle (60.53,-118.4);
+\node[inner sep=0] at (51.11,-89) {\includegraphics[width=15.44mm,height=10.9mm]{figures/icon_base.jpg}};
+\node[anchor=north,inner sep=0,align=center,text width=19.04mm] at (51.11,-97) {{\bfseries \mbox{받침} \mbox{보드} × 1}\\[.3mm]\color{doc@gray}\mbox{부품이} \mbox{붙어서} \mbox{온다}};
+\draw[partline,line width=.5pt,rounded corners=1mm] (62.13,-80) rectangle (80.98,-118.4);
+\node[inner sep=0] at (71.56,-89) {\includegraphics[width=15.44mm,height=12mm]{figures/icon_holder.jpg}};
+\node[anchor=north,inner sep=0,align=center,text width=19.04mm] at (71.56,-97) {{\bfseries \mbox{18650} \mbox{홀더} × 1}\\[.3mm]\color{doc@gray}\mbox{선} \mbox{끝에} \mbox{핀이} \mbox{달린} \mbox{것}};
+\draw[partline,line width=.5pt,rounded corners=1mm] (82.58,-80) rectangle (101.42,-118.4);
+\node[inner sep=0] at (92,-89) {\includegraphics[width=15.44mm,height=6.56mm]{figures/icon_cell.jpg}};
+\node[anchor=north,inner sep=0,align=center,text width=19.04mm] at (92,-97) {{\bfseries \mbox{18650} \mbox{셀} × 1}\\[.3mm]\color{doc@gray}\mbox{보호} \mbox{회로} \mbox{없는} \mbox{65} \mbox{mm}};
+\draw[partline,line width=.5pt,rounded corners=1mm] (103.02,-80) rectangle (121.87,-118.4);
+\node[inner sep=0] at (112.44,-89) {\includegraphics[width=6.27mm,height=14mm]{figures/icon_bolt.jpg}};
+\node[anchor=north,inner sep=0,align=center,text width=19.04mm] at (112.44,-97) {{\bfseries \mbox{M3} \mbox{×} \mbox{10} \mbox{렌치볼트} × 9}\\[.3mm]\color{doc@gray}\mbox{머리} \mbox{지름} \mbox{5.5} \mbox{mm}};
+\draw[partline,line width=.5pt,rounded corners=1mm] (123.47,-80) rectangle (142.31,-118.4);
+\node[inner sep=0] at (132.89,-89) {\includegraphics[width=15.44mm,height=9.33mm]{figures/icon_pin.jpg}};
+\node[anchor=north,inner sep=0,align=center,text width=19.04mm] at (132.89,-97) {{\bfseries \mbox{딸깍} \mbox{핀} × 4}\\[.3mm]\color{doc@gray}\mbox{흰색.} \mbox{여분이} \mbox{더} \mbox{나온다}};
+\draw[partline,line width=.5pt,rounded corners=1mm] (143.91,-80) rectangle (162.76,-118.4);
+\node[inner sep=0] at (153.33,-89) {\includegraphics[width=15.44mm,height=10.86mm]{figures/icon_foot.jpg}};
+\node[anchor=north,inner sep=0,align=center,text width=19.04mm] at (153.33,-97) {{\bfseries \mbox{고무발} × 6}\\[.3mm]\color{doc@gray}\mbox{지름} \mbox{8} \mbox{mm.} \mbox{없어도} \mbox{된다}};
+\end{tikzpicture}
+%@ end
+
+\clearpage
+% =====================================================================
+% ------------------------------------------------------------------ 1
+\Part{1}{받침단과 화분}
+\begin{step}{배터리 홀더를 엎어 넣기}\label{p:1}
+%@ fig step_holder|plinth,holder|wires>두 선을 위로 뺀다|mouth<입구가 아래를 본다|corner>선이 나온 쪽|sign<사인이 새겨진 뒷벽
+\begin{tikzpicture}[x=1mm,y=1mm]
+\draw[partline,line width=.6pt,rounded corners=1mm] (0,0) rectangle (32.02,8);
+\node[inner sep=0] at (5.4,4) {\includegraphics[width=7.8mm,height=6mm]{figures/icon_plinth.jpg}};
+\node[anchor=west,inner sep=0,font=\bfseries] at (10.3,4) {×1};
+\node[inner sep=0] at (20.66,4) {\includegraphics[width=7.72mm,height=6mm]{figures/icon_holder.jpg}};
+\node[anchor=west,inner sep=0,font=\bfseries] at (25.52,4) {×1};
+\end{tikzpicture}\par
+\StepPic{\begin{tikzpicture}[x=1mm,y=1mm,font=\small]
+\path[use as bounding box] (0,0) rectangle (128,-58);
+\node[inner sep=0] at (64,-29) {\includegraphics[width=38.99mm,height=58mm]{figures/step_holder.jpg}};
+\draw[white,line width=1.3pt] (27,-29.66)--(63.44,-29.66);\draw[berry,line width=.5pt] (27,-29.66)--(63.44,-29.66);\filldraw[fill=berry,draw=white,line width=.4pt] (63.44,-29.66) circle (.85);\node[anchor=east,inner sep=.7mm,text width=26mm,align=right,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (27,-29.66) {입구가 아래를 본다};
+\draw[white,line width=1.3pt] (27,-48.59)--(70.83,-48.59);\draw[berry,line width=.5pt] (27,-48.59)--(70.83,-48.59);\filldraw[fill=berry,draw=white,line width=.4pt] (70.83,-48.59) circle (.85);\node[anchor=east,inner sep=.7mm,text width=26mm,align=right,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (27,-48.59) {사인이 새겨진 뒷벽};
+\draw[white,line width=1.3pt] (101,-5.6)--(67.62,-5.6);\draw[berry,line width=.5pt] (101,-5.6)--(67.62,-5.6);\filldraw[fill=berry,draw=white,line width=.4pt] (67.62,-5.6) circle (.85);\node[anchor=west,inner sep=.7mm,text width=26mm,align=left,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (101,-5.6) {두 선을 위로 뺀다};
+\draw[white,line width=1.3pt] (101,-22.34)--(78.48,-22.34);\draw[berry,line width=.5pt] (101,-22.34)--(78.48,-22.34);\filldraw[fill=berry,draw=white,line width=.4pt] (78.48,-22.34) circle (.85);\node[anchor=west,inner sep=.7mm,text width=26mm,align=left,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (101,-22.34) {선이 나온 쪽};
+\end{tikzpicture}}
+%@ end
+\Do{홀더를 엎어서 칸막이 사이에 놓는다. 선이 나온 쪽을 사인이 새겨진 뒷벽으로 돌린다.}
+\end{step}
+\begin{step}{화분 틀 얹기}
+%@ fig step_pot|pot|wires>두 선을 먼저 구멍으로|hole<화분 바닥의 둥근 구멍|post<볼트 기둥
+\begin{tikzpicture}[x=1mm,y=1mm]
+\draw[partline,line width=.6pt,rounded corners=1mm] (0,0) rectangle (16.11,8);
+\node[inner sep=0] at (5.06,4) {\includegraphics[width=7.11mm,height=6mm]{figures/icon_pot.jpg}};
+\node[anchor=west,inner sep=0,font=\bfseries] at (9.61,4) {×1};
+\end{tikzpicture}\par
+\StepPic{\begin{tikzpicture}[x=1mm,y=1mm,font=\small]
+\path[use as bounding box] (0,0) rectangle (128,-58);
+\node[inner sep=0] at (64,-29) {\includegraphics[width=44.48mm,height=58mm]{figures/step_pot.jpg}};
+\draw[white,line width=1.3pt] (27,-19.05)--(70,-19.05);\draw[berry,line width=.5pt] (27,-19.05)--(70,-19.05);\filldraw[fill=berry,draw=white,line width=.4pt] (70,-19.05) circle (.85);\node[anchor=east,inner sep=.7mm,text width=26mm,align=right,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (27,-19.05) {화분 바닥의 둥근 구멍};
+\draw[white,line width=1.3pt] (27,-44.78)--(62.81,-44.78);\draw[berry,line width=.5pt] (27,-44.78)--(62.81,-44.78);\filldraw[fill=berry,draw=white,line width=.4pt] (62.81,-44.78) circle (.85);\node[anchor=east,inner sep=.7mm,text width=26mm,align=right,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (27,-44.78) {볼트 기둥};
+\draw[white,line width=1.3pt] (101,-4.99)--(67.62,-4.99);\draw[berry,line width=.5pt] (101,-4.99)--(67.62,-4.99);\filldraw[fill=berry,draw=white,line width=.4pt] (67.62,-4.99) circle (.85);\node[anchor=west,inner sep=.7mm,text width=26mm,align=left,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (101,-4.99) {두 선을 먼저 구멍으로};
+\end{tikzpicture}}
+%@ end
+\Do{두 선을 화분 바닥의 둥근 구멍으로 빼고 화분 틀을 내린다. 어느 쪽으로 돌려도 맞는다. 화분 틀과 받침단 사이에 선이 끼지 않게 한다.}
+\end{step}
+\begin{step}{뒤집어서 볼트 3개}
+%@ fig step_bolts3|bolt*3,key,foot*6|key<렌치의 긴 쪽을 넣는다|bolt>M3 × 10|hole>깊은 구멍 세 곳
+\begin{tikzpicture}[x=1mm,y=1mm]
+\draw[partline,line width=.6pt,rounded corners=1mm] (0,0) rectangle (42.22,8);
+\node[inner sep=0] at (2.84,4) {\includegraphics[width=2.69mm,height=6mm]{figures/icon_bolt.jpg}};
+\node[anchor=west,inner sep=0,font=\bfseries] at (5.19,4) {×3};
+\node[inner sep=0] at (18.19,4) {\includegraphics[width=13mm,height=4.98mm]{figures/icon_key.jpg}};
+\node[anchor=west,inner sep=0,font=\bfseries] at (25.69,4) {};
+\node[inner sep=0] at (30.46,4) {\includegraphics[width=8.54mm,height=6mm]{figures/icon_foot.jpg}};
+\node[anchor=west,inner sep=0,font=\bfseries] at (35.72,4) {×6};
+\end{tikzpicture}\par
+\StepPic{\begin{tikzpicture}[x=1mm,y=1mm,font=\small]
+\path[use as bounding box] (0,0) rectangle (128,-58);
+\node[inner sep=0] at (64,-29) {\includegraphics[width=50.79mm,height=58mm]{figures/step_bolts3.jpg}};
+\draw[white,line width=1.3pt] (27,-10.09)--(48.22,-10.09);\draw[berry,line width=.5pt] (27,-10.09)--(48.22,-10.09);\filldraw[fill=berry,draw=white,line width=.4pt] (48.22,-10.09) circle (.85);\node[anchor=east,inner sep=.7mm,text width=26mm,align=right,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (27,-10.09) {렌치의 긴 쪽을 넣는다};
+\draw[white,line width=1.3pt] (101,-17.38)--(78.95,-17.38);\draw[berry,line width=.5pt] (101,-17.38)--(78.95,-17.38);\filldraw[fill=berry,draw=white,line width=.4pt] (78.95,-17.38) circle (.85);\node[anchor=west,inner sep=.7mm,text width=26mm,align=left,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (101,-17.38) {깊은 구멍 세 곳};
+\draw[white,line width=1.3pt] (101,-23.63)--(69.22,-23.63);\draw[berry,line width=.5pt] (101,-23.63)--(69.22,-23.63);\filldraw[fill=berry,draw=white,line width=.4pt] (69.22,-23.63) circle (.85);\node[anchor=west,inner sep=.7mm,text width=26mm,align=left,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (101,-23.63) {M3 × 10};
+\end{tikzpicture}}
+%@ end
+\Do{선이 빠지지 않게 잡고 뒤집어서 깊은 구멍 세 곳에 볼트를 조인다. 구멍이 깊어서 렌치의 긴 쪽을 넣는다. 고무발은 동그란 자국 여섯 곳에 붙인다.}
+\end{step}
+\begin{step}{반사통 넣기}
+%@ fig step_liner|liner|wires<두 선을 살 사이로|liner>흰 반사통|rib>가운데에서 뻗은~살
+\begin{tikzpicture}[x=1mm,y=1mm]
+\draw[partline,line width=.6pt,rounded corners=1mm] (0,0) rectangle (15.96,8);
+\node[inner sep=0] at (4.98,4) {\includegraphics[width=6.96mm,height=6mm]{figures/icon_liner.jpg}};
+\node[anchor=west,inner sep=0,font=\bfseries] at (9.46,4) {×1};
+\end{tikzpicture}\par
+\StepPic{\begin{tikzpicture}[x=1mm,y=1mm,font=\small]
+\path[use as bounding box] (0,0) rectangle (128,-58);
+\node[inner sep=0] at (64,-29) {\includegraphics[width=44.16mm,height=58mm]{figures/step_liner.jpg}};
+\draw[white,line width=1.3pt] (27,-13.62)--(67.61,-13.62);\draw[berry,line width=.5pt] (27,-13.62)--(67.61,-13.62);\filldraw[fill=berry,draw=white,line width=.4pt] (67.61,-13.62) circle (.85);\node[anchor=east,inner sep=.7mm,text width=26mm,align=right,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (27,-13.62) {두 선을 살 사이로};
+\draw[white,line width=1.3pt] (101,-11.36)--(76.7,-11.36);\draw[berry,line width=.5pt] (101,-11.36)--(76.7,-11.36);\filldraw[fill=berry,draw=white,line width=.4pt] (76.7,-11.36) circle (.85);\node[anchor=west,inner sep=.7mm,text width=26mm,align=left,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (101,-11.36) {흰 반사통};
+\draw[white,line width=1.3pt] (101,-21.65)--(67.97,-21.65);\draw[berry,line width=.5pt] (101,-21.65)--(67.97,-21.65);\filldraw[fill=berry,draw=white,line width=.4pt] (67.97,-21.65) circle (.85);\node[anchor=west,inner sep=.7mm,text width=26mm,align=left,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (101,-21.65) {가운데에서 뻗은~살};
+\end{tikzpicture}}
+%@ end
+\Do{두 선을 살 사이로 빼면서 반사통을 바닥까지 내린다. 다 들어가면 화분 기둥보다 낮다.}
+\end{step}
+\begin{step}{루돌프 코 끼우기}
+%@ fig step_nose|nose|nose<빨간 코. 넓은 쪽이 뒤|hole>코 구멍|back<루돌프 창의 뒷면
+\begin{tikzpicture}[x=1mm,y=1mm]
+\draw[partline,line width=.6pt,rounded corners=1mm] (0,0) rectangle (16.44,8);
+\node[inner sep=0] at (5.22,4) {\includegraphics[width=7.44mm,height=6mm]{figures/icon_nose.jpg}};
+\node[anchor=west,inner sep=0,font=\bfseries] at (9.94,4) {×1};
+\end{tikzpicture}\par
+\StepPic{\begin{tikzpicture}[x=1mm,y=1mm,font=\small]
+\path[use as bounding box] (0,0) rectangle (128,-58);
+\node[inner sep=0] at (64,-29) {\includegraphics[width=57.83mm,height=58mm]{figures/step_nose.jpg}};
+\draw[white,line width=1.3pt] (27,-11.48)--(55.2,-11.48);\draw[berry,line width=.5pt] (27,-11.48)--(55.2,-11.48);\filldraw[fill=berry,draw=white,line width=.4pt] (55.2,-11.48) circle (.85);\node[anchor=east,inner sep=.7mm,text width=26mm,align=right,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (27,-11.48) {루돌프 창의 뒷면};
+\draw[white,line width=1.3pt] (27,-27.03)--(38.41,-27.03);\draw[berry,line width=.5pt] (27,-27.03)--(38.41,-27.03);\filldraw[fill=berry,draw=white,line width=.4pt] (38.41,-27.03) circle (.85);\node[anchor=east,inner sep=.7mm,text width=26mm,align=right,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (27,-27.03) {빨간 코. 넓은 쪽이 뒤};
+\draw[white,line width=1.3pt] (101,-22.27)--(62.77,-22.27);\draw[berry,line width=.5pt] (101,-22.27)--(62.77,-22.27);\filldraw[fill=berry,draw=white,line width=.4pt] (62.77,-22.27) circle (.85);\node[anchor=west,inner sep=.7mm,text width=26mm,align=left,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (101,-22.27) {코 구멍};
+\end{tikzpicture}}
+%@ end
+\Do{루돌프 창을 뒤집어서 빨간 코를 구멍에 밀어 넣는다.}
+\end{step}
+\begin{step}{그림 창 여섯 장 꽂기}\label{e:1}
+%@ fig step_windows|windows*6|w2<산타|w3>순록|w4>루돌프|w5>마을|w6<눈사람|w1<사슴과 달|flake>눈송이가 새겨진 면 위가 산타
+\begin{tikzpicture}[x=1mm,y=1mm]
+\draw[partline,line width=.6pt,rounded corners=1mm] (0,0) rectangle (22,8);
+\node[inner sep=0] at (8,4) {\includegraphics[width=13mm,height=5.71mm]{figures/icon_windows.jpg}};
+\node[anchor=west,inner sep=0,font=\bfseries] at (15.5,4) {×6};
+\end{tikzpicture}\par
+\StepPic{\begin{tikzpicture}[x=1mm,y=1mm,font=\small]
+\path[use as bounding box] (0,0) rectangle (128,-58);
+\node[inner sep=0] at (64,-29) {\includegraphics[width=50.05mm,height=58mm]{figures/step_windows.jpg}};
+\draw[white,line width=1.3pt] (27,-10.19)--(50.29,-10.19);\draw[berry,line width=.5pt] (27,-10.19)--(50.29,-10.19);\filldraw[fill=berry,draw=white,line width=.4pt] (50.29,-10.19) circle (.85);\node[anchor=east,inner sep=.7mm,text width=26mm,align=right,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (27,-10.19) {눈사람};
+\draw[white,line width=1.3pt] (27,-20.87)--(49.19,-20.87);\draw[berry,line width=.5pt] (27,-20.87)--(49.19,-20.87);\filldraw[fill=berry,draw=white,line width=.4pt] (49.19,-20.87) circle (.85);\node[anchor=east,inner sep=.7mm,text width=26mm,align=right,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (27,-20.87) {사슴과 달};
+\draw[white,line width=1.3pt] (27,-26.84)--(64.9,-26.84);\draw[berry,line width=.5pt] (27,-26.84)--(64.9,-26.84);\filldraw[fill=berry,draw=white,line width=.4pt] (64.9,-26.84) circle (.85);\node[anchor=east,inner sep=.7mm,text width=26mm,align=right,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (27,-26.84) {산타};
+\draw[white,line width=1.3pt] (101,-4.86)--(64.9,-5.39);\draw[berry,line width=.5pt] (101,-4.86)--(64.9,-5.39);\filldraw[fill=berry,draw=white,line width=.4pt] (64.9,-5.39) circle (.85);\node[anchor=west,inner sep=.7mm,text width=26mm,align=left,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (101,-4.86) {마을};
+\draw[white,line width=1.3pt] (101,-10.73)--(79.52,-10.19);\draw[berry,line width=.5pt] (101,-10.73)--(79.52,-10.19);\filldraw[fill=berry,draw=white,line width=.4pt] (79.52,-10.19) circle (.85);\node[anchor=west,inner sep=.7mm,text width=26mm,align=left,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (101,-10.73) {루돌프};
+\draw[white,line width=1.3pt] (101,-20.87)--(80.62,-20.87);\draw[berry,line width=.5pt] (101,-20.87)--(80.62,-20.87);\filldraw[fill=berry,draw=white,line width=.4pt] (80.62,-20.87) circle (.85);\node[anchor=west,inner sep=.7mm,text width=26mm,align=left,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (101,-20.87) {순록};
+\draw[white,line width=1.3pt] (101,-47.18)--(64.9,-47.18);\draw[berry,line width=.5pt] (101,-47.18)--(64.9,-47.18);\filldraw[fill=berry,draw=white,line width=.4pt] (64.9,-47.18) circle (.85);\node[anchor=west,inner sep=.7mm,text width=26mm,align=left,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (101,-47.18) {눈송이가 새겨진 면 위가 산타};
+\end{tikzpicture}}
+%@ end
+\Do{검은 그림이 바깥으로 오게 해서 위에서 홈에 꽂는다. 눈송이 위가 산타이고, 위에서 볼 때 시계 반대 방향으로 순록, 루돌프, 마을, 눈사람, 사슴과 달이다.}
+\StepCheck{여섯 장 모두 화분 틀 윗면보다 낮다.}
+\end{step}
+
+% ------------------------------------------------------------------ 2
+\Part{2}{받침 보드}
+\begin{step}{중심 기둥 세우기}\label{p:2}
+%@ fig step_core|base,core|core<중심 기둥|notch>비스듬히 파인 곳|J2>배터리 소켓|socket<검은 소켓 여섯 개
+\begin{tikzpicture}[x=1mm,y=1mm]
+\draw[partline,line width=.6pt,rounded corners=1mm] (0,0) rectangle (26.62,8);
+\node[inner sep=0] at (5.75,4) {\includegraphics[width=8.5mm,height=6mm]{figures/icon_base.jpg}};
+\node[anchor=west,inner sep=0,font=\bfseries] at (11,4) {×1};
+\node[inner sep=0] at (18.31,4) {\includegraphics[width=1.62mm,height=6mm]{figures/icon_core.jpg}};
+\node[anchor=west,inner sep=0,font=\bfseries] at (20.12,4) {×1};
+\end{tikzpicture}\par
+\StepPic{\begin{tikzpicture}[x=1mm,y=1mm,font=\small]
+\path[use as bounding box] (0,0) rectangle (128,-58);
+\node[inner sep=0] at (64,-29) {\includegraphics[width=41.53mm,height=58mm]{figures/step_core.jpg}};
+\draw[white,line width=1.3pt] (27,-9.96)--(64.98,-9.96);\draw[berry,line width=.5pt] (27,-9.96)--(64.98,-9.96);\filldraw[fill=berry,draw=white,line width=.4pt] (64.98,-9.96) circle (.85);\node[anchor=east,inner sep=.7mm,text width=26mm,align=right,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (27,-9.96) {중심 기둥};
+\draw[white,line width=1.3pt] (27,-40.8)--(58.54,-40.8);\draw[berry,line width=.5pt] (27,-40.8)--(58.54,-40.8);\filldraw[fill=berry,draw=white,line width=.4pt] (58.54,-40.8) circle (.85);\node[anchor=east,inner sep=.7mm,text width=26mm,align=right,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (27,-40.8) {검은 소켓 여섯 개};
+\draw[white,line width=1.3pt] (101,-31.36)--(66.05,-31.36);\draw[berry,line width=.5pt] (101,-31.36)--(66.05,-31.36);\filldraw[fill=berry,draw=white,line width=.4pt] (66.05,-31.36) circle (.85);\node[anchor=west,inner sep=.7mm,text width=26mm,align=left,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (101,-31.36) {비스듬히 파인 곳};
+\draw[white,line width=1.3pt] (101,-49.87)--(68.17,-49.87);\draw[berry,line width=.5pt] (101,-49.87)--(68.17,-49.87);\filldraw[fill=berry,draw=white,line width=.4pt] (68.17,-49.87) circle (.85);\node[anchor=west,inner sep=.7mm,text width=26mm,align=left,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (101,-49.87) {배터리 소켓};
+\end{tikzpicture}}
+%@ end
+\Do{보드를 책상에 놓고 소켓 여섯 개 한가운데에 기둥을 세운다. 발에 비스듬히 파인 쪽이 배터리 소켓으로 간다.}
+\StepCheck{발의 납작한 면 여섯 개가 소켓 여섯 개와 마주 본다.}
+\end{step}
+\begin{step}{눈언덕을 잠깐 씌우기}\label{s:jig}
+%@ fig step_jig|snow|snow<눈언덕|slot>길쭉한 홈 여섯 개|core>중심 기둥
+\begin{tikzpicture}[x=1mm,y=1mm]
+\draw[partline,line width=.6pt,rounded corners=1mm] (0,0) rectangle (18.47,8);
+\node[inner sep=0] at (6.23,4) {\includegraphics[width=9.47mm,height=6mm]{figures/icon_snow.jpg}};
+\node[anchor=west,inner sep=0,font=\bfseries] at (11.97,4) {×1};
+\end{tikzpicture}\par
+\StepPic{\begin{tikzpicture}[x=1mm,y=1mm,font=\small]
+\path[use as bounding box] (0,0) rectangle (128,-58);
+\node[inner sep=0] at (64,-29) {\includegraphics[width=63.29mm,height=58mm]{figures/step_jig.jpg}};
+\draw[white,line width=1.3pt] (27,-17.47)--(59.02,-17.47);\draw[berry,line width=.5pt] (27,-17.47)--(59.02,-17.47);\filldraw[fill=berry,draw=white,line width=.4pt] (59.02,-17.47) circle (.85);\node[anchor=east,inner sep=.7mm,text width=26mm,align=right,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (27,-17.47) {눈언덕};
+\draw[white,line width=1.3pt] (101,-2.88)--(66.81,-2.88);\draw[berry,line width=.5pt] (101,-2.88)--(66.81,-2.88);\filldraw[fill=berry,draw=white,line width=.4pt] (66.81,-2.88) circle (.85);\node[anchor=west,inner sep=.7mm,text width=26mm,align=left,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (101,-2.88) {중심 기둥};
+\draw[white,line width=1.3pt] (101,-12.23)--(67.8,-12.23);\draw[berry,line width=.5pt] (101,-12.23)--(67.8,-12.23);\filldraw[fill=berry,draw=white,line width=.4pt] (67.8,-12.23) circle (.85);\node[anchor=west,inner sep=.7mm,text width=26mm,align=left,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (101,-12.23) {길쭉한 홈 여섯 개};
+\end{tikzpicture}}
+%@ end
+\Do{눈언덕을 기둥에 끼워 내린다. 볼트를 조이는 동안 기둥이 안 돌게 잡는 용도라 \ref{s:jigoff}단계에서 다시 뺀다.}
+\end{step}
+\begin{step}{뒤집어서 볼트 1개}
+%@ fig step_corebolt|bolt,key|bolt>M3 × 10|hole<보드 한가운데 구멍|snow<눈언덕을 같이 쥔다|key<렌치
+\begin{tikzpicture}[x=1mm,y=1mm]
+\draw[partline,line width=.6pt,rounded corners=1mm] (0,0) rectangle (26.19,8);
+\node[inner sep=0] at (2.84,4) {\includegraphics[width=2.69mm,height=6mm]{figures/icon_bolt.jpg}};
+\node[anchor=west,inner sep=0,font=\bfseries] at (5.19,4) {×1};
+\node[inner sep=0] at (18.19,4) {\includegraphics[width=13mm,height=4.98mm]{figures/icon_key.jpg}};
+\node[anchor=west,inner sep=0,font=\bfseries] at (25.69,4) {};
+\end{tikzpicture}\par
+\StepPic{\begin{tikzpicture}[x=1mm,y=1mm,font=\small]
+\path[use as bounding box] (0,0) rectangle (128,-58);
+\node[inner sep=0] at (64,-29) {\includegraphics[width=66.48mm,height=58mm]{figures/step_corebolt.jpg}};
+\draw[white,line width=1.3pt] (27,-7.56)--(53.34,-7.56);\draw[berry,line width=.5pt] (27,-7.56)--(53.34,-7.56);\filldraw[fill=berry,draw=white,line width=.4pt] (53.34,-7.56) circle (.85);\node[anchor=east,inner sep=.7mm,text width=26mm,align=right,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (27,-7.56) {렌치};
+\draw[white,line width=1.3pt] (27,-25.9)--(65.54,-25.9);\draw[berry,line width=.5pt] (27,-25.9)--(65.54,-25.9);\filldraw[fill=berry,draw=white,line width=.4pt] (65.54,-25.9) circle (.85);\node[anchor=east,inner sep=.7mm,text width=26mm,align=right,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (27,-25.9) {보드 한가운데 구멍};
+\draw[white,line width=1.3pt] (27,-47.03)--(72.37,-47.03);\draw[berry,line width=.5pt] (27,-47.03)--(72.37,-47.03);\filldraw[fill=berry,draw=white,line width=.4pt] (72.37,-47.03) circle (.85);\node[anchor=east,inner sep=.7mm,text width=26mm,align=right,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (27,-47.03) {눈언덕을 같이 쥔다};
+\draw[white,line width=1.3pt] (101,-14.95)--(65.54,-14.95);\draw[berry,line width=.5pt] (101,-14.95)--(65.54,-14.95);\filldraw[fill=berry,draw=white,line width=.4pt] (65.54,-14.95) circle (.85);\node[anchor=west,inner sep=.7mm,text width=26mm,align=left,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (101,-14.95) {M3 × 10};
+\end{tikzpicture}}
+%@ end
+\Do{보드와 기둥, 눈언덕을 한 손에 쥐고 뒤집어서 가운데 구멍에 볼트를 조인다. 기둥이 보드에서 뜨지 않게 누른 채 조인다.}
+\end{step}
+\begin{step}{눈언덕 다시 빼기}\label{s:jigoff}
+%@ fig step_jigoff||snow<똑바로 위로|core>기둥은 그대로
+\StepPic{\begin{tikzpicture}[x=1mm,y=1mm,font=\small]
+\path[use as bounding box] (0,0) rectangle (128,-58);
+\node[inner sep=0] at (64,-29) {\includegraphics[width=66.34mm,height=58mm]{figures/step_jigoff.jpg}};
+\draw[white,line width=1.3pt] (27,-17.47)--(59.97,-17.47);\draw[berry,line width=.5pt] (27,-17.47)--(59.97,-17.47);\filldraw[fill=berry,draw=white,line width=.4pt] (59.97,-17.47) circle (.85);\node[anchor=east,inner sep=.7mm,text width=26mm,align=right,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (27,-17.47) {똑바로 위로};
+\draw[white,line width=1.3pt] (101,-2.88)--(67.76,-2.88);\draw[berry,line width=.5pt] (101,-2.88)--(67.76,-2.88);\filldraw[fill=berry,draw=white,line width=.4pt] (67.76,-2.88) circle (.85);\node[anchor=west,inner sep=.7mm,text width=26mm,align=left,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (101,-2.88) {기둥은 그대로};
+\end{tikzpicture}}
+%@ end
+\Do{바로 세우고 눈언덕을 위로 뺀다. 걸리면 볼트를 반 바퀴 풀어 기둥을 바로잡고 다시 조인다.}
+\end{step}
+\begin{step}{배터리 선을 보드 위로 올리기}
+%@ fig step_wires||hole<보드의 네모 구멍|red>빨간 선|black>검은 선|J2>배터리 소켓|usb<USB-C
+\StepPic{\begin{tikzpicture}[x=1mm,y=1mm,font=\small]
+\path[use as bounding box] (0,0) rectangle (128,-58);
+\node[inner sep=0] at (64,-29) {\includegraphics[width=53.01mm,height=58mm]{figures/step_wires.jpg}};
+\draw[white,line width=1.3pt] (27,-20.64)--(64.61,-22.74);\draw[berry,line width=.5pt] (27,-20.64)--(64.61,-22.74);\filldraw[fill=berry,draw=white,line width=.4pt] (64.61,-22.74) circle (.85);\node[anchor=east,inner sep=.7mm,text width=26mm,align=right,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (27,-20.64) {보드의 네모 구멍};
+\draw[white,line width=1.3pt] (27,-28.54)--(50.2,-26.44);\draw[berry,line width=.5pt] (27,-28.54)--(50.2,-26.44);\filldraw[fill=berry,draw=white,line width=.4pt] (50.2,-26.44) circle (.85);\node[anchor=east,inner sep=.7mm,text width=26mm,align=right,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (27,-28.54) {USB-C};
+\draw[white,line width=1.3pt] (101,-16.5)--(67.45,-19.02);\draw[berry,line width=.5pt] (101,-16.5)--(67.45,-19.02);\filldraw[fill=berry,draw=white,line width=.4pt] (67.45,-19.02) circle (.85);\node[anchor=west,inner sep=.7mm,text width=26mm,align=left,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (101,-16.5) {검은 선};
+\draw[white,line width=1.3pt] (101,-22.37)--(65.68,-19.85);\draw[berry,line width=.5pt] (101,-22.37)--(65.68,-19.85);\filldraw[fill=berry,draw=white,line width=.4pt] (65.68,-19.85) circle (.85);\node[anchor=west,inner sep=.7mm,text width=26mm,align=left,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (101,-22.37) {빨간 선};
+\draw[white,line width=1.3pt] (101,-28.36)--(68.56,-28.36);\draw[berry,line width=.5pt] (101,-28.36)--(68.56,-28.36);\filldraw[fill=berry,draw=white,line width=.4pt] (68.56,-28.36) circle (.85);\node[anchor=west,inner sep=.7mm,text width=26mm,align=left,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (101,-28.36) {배터리 소켓};
+\end{tikzpicture}}
+%@ end
+\Do{보드를 화분 위에 들고 두 선을 하나씩 밑에서 네모 구멍으로 올린다.}
+\end{step}
+\begin{step}{핀 두 개 꽂기}
+%@ fig step_pins||red<빨간 선은 + RED 쪽|plus<보드의 글자 +|black>검은 선은 − BLACK 쪽|J2>네 칸 중 안쪽~두~칸
+\StepPic{\begin{tikzpicture}[x=1mm,y=1mm,font=\small]
+\path[use as bounding box] (0,0) rectangle (128,-58);
+\node[inner sep=0] at (64,-28) {\includegraphics[width=80mm,height=56mm]{figures/step_pins.jpg}};
+\draw[white,line width=1.3pt] (27,-19.91)--(60.67,-19.91);\draw[berry,line width=.5pt] (27,-19.91)--(60.67,-19.91);\filldraw[fill=berry,draw=white,line width=.4pt] (60.67,-19.91) circle (.85);\node[anchor=east,inner sep=.7mm,text width=26mm,align=right,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (27,-19.91) {빨간 선은 + RED 쪽};
+\draw[white,line width=1.3pt] (27,-32.93)--(54.94,-32.93);\draw[berry,line width=.5pt] (27,-32.93)--(54.94,-32.93);\filldraw[fill=berry,draw=white,line width=.4pt] (54.94,-32.93) circle (.85);\node[anchor=east,inner sep=.7mm,text width=26mm,align=right,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (27,-32.93) {보드의 글자 +};
+\draw[white,line width=1.3pt] (101,-16.96)--(63.03,-16.96);\draw[berry,line width=.5pt] (101,-16.96)--(63.03,-16.96);\filldraw[fill=berry,draw=white,line width=.4pt] (63.03,-16.96) circle (.85);\node[anchor=west,inner sep=.7mm,text width=26mm,align=left,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (101,-16.96) {검은 선은 − BLACK 쪽};
+\draw[white,line width=1.3pt] (101,-37.43)--(67.37,-37.43);\draw[berry,line width=.5pt] (101,-37.43)--(67.37,-37.43);\filldraw[fill=berry,draw=white,line width=.4pt] (67.37,-37.43) circle (.85);\node[anchor=west,inner sep=.7mm,text width=26mm,align=left,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (101,-37.43) {네 칸 중 안쪽~두~칸};
+\end{tikzpicture}}
+%@ end
+\Do{\textbf{빨강은 +, 검정은 −}이다. 소켓 네 칸 가운데 안쪽 두 칸에 꽂고, 은색 핀이 안 보일 때까지 민다.}
+\StepCheck{선 색이 보드에 적힌 RED, BLACK과 같다.}
+\end{step}
+\begin{step}{핀을 접착제로 붙이기}
+%@ fig step_glue||pins>두 핀과 소켓이 만나는 곳|legs>소켓 뒤의 은색 다리 네 개
+\StepPic{\begin{tikzpicture}[x=1mm,y=1mm,font=\small]
+\path[use as bounding box] (0,0) rectangle (128,-58);
+\node[inner sep=0] at (52,-29) {\includegraphics[width=82.86mm,height=58mm]{figures/step_glue.jpg}};
+\draw[white,line width=1.3pt] (101,-26.74)--(52.11,-26.74);\draw[berry,line width=.5pt] (101,-26.74)--(52.11,-26.74);\filldraw[fill=berry,draw=white,line width=.4pt] (52.11,-26.74) circle (.85);\node[anchor=west,inner sep=.7mm,text width=26mm,align=left,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (101,-26.74) {두 핀과 소켓이 만나는 곳};
+\draw[white,line width=1.3pt] (101,-39.51)--(55.27,-39.51);\draw[berry,line width=.5pt] (101,-39.51)--(55.27,-39.51);\filldraw[fill=berry,draw=white,line width=.4pt] (55.27,-39.51) circle (.85);\node[anchor=west,inner sep=.7mm,text width=26mm,align=left,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (101,-39.51) {소켓 뒤의 은색 다리 네 개};
+\end{tikzpicture}}
+%@ end
+\Do{B-7000을 핀 위에 한 방울씩 찍고 소켓 뒤로 나온 은색 다리 네 개도 덮는다. 안 덮으면 빠진 핀이나 떨어진 볼트가 다리에 닿아 합선된다.}
+\StepCheck{몇 분 두어 겉이 굳은 뒤에 선을 살짝 당겨도 핀이 안 움직인다.}
+\end{step}
+\begin{step}{보드를 화분에 얹기}\label{e:2}
+%@ fig step_board||lever<스위치 레버를 왼쪽 끝으로 밀어 둔다|usb>USB-C|sign>받침단의 사인|cable<남는 선은 반사통 속으로
+\StepPic{\begin{tikzpicture}[x=1mm,y=1mm,font=\small]
+\path[use as bounding box] (0,0) rectangle (128,-58);
+\node[inner sep=0] at (64,-29) {\includegraphics[width=39.59mm,height=58mm]{figures/step_board.jpg}};
+\draw[white,line width=1.3pt] (27,-23.55)--(53.37,-26.89);\draw[berry,line width=.5pt] (27,-23.55)--(53.37,-26.89);\filldraw[fill=berry,draw=white,line width=.4pt] (53.37,-26.89) circle (.85);\node[anchor=east,inner sep=.7mm,text width=26mm,align=right,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (27,-23.55) {스위치 레버를 왼쪽 끝으로 밀어 둔다};
+\draw[white,line width=1.3pt] (27,-35.52)--(67.3,-32.18);\draw[berry,line width=.5pt] (27,-35.52)--(67.3,-32.18);\filldraw[fill=berry,draw=white,line width=.4pt] (67.3,-32.18) circle (.85);\node[anchor=east,inner sep=.7mm,text width=26mm,align=right,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (27,-35.52) {남는 선은 반사통 속으로};
+\draw[white,line width=1.3pt] (101,-28.7)--(66.23,-28.7);\draw[berry,line width=.5pt] (101,-28.7)--(66.23,-28.7);\filldraw[fill=berry,draw=white,line width=.4pt] (66.23,-28.7) circle (.85);\node[anchor=west,inner sep=.7mm,text width=26mm,align=left,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (101,-28.7) {USB-C};
+\draw[white,line width=1.3pt] (101,-49.62)--(66.28,-49.62);\draw[berry,line width=.5pt] (101,-49.62)--(66.28,-49.62);\filldraw[fill=berry,draw=white,line width=.4pt] (66.28,-49.62) circle (.85);\node[anchor=west,inner sep=.7mm,text width=26mm,align=left,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (101,-49.62) {받침단의 사인};
+\end{tikzpicture}}
+%@ end
+\Do{보드 옆의 스위치 레버를 밖에서 볼 때 왼쪽(켜짐) 끝으로 밀어 둔다. USB-C가 사인 위에 오게 맞추고 보드를 내린다.}
+\StepCheck{보드의 모서리 구멍과 화분 기둥의 구멍이 맞고, 반사통 가운데 기둥 위에 선이 끼지 않았다.}
+\end{step}
+
+% ------------------------------------------------------------------ 3
+\Part{3}{금테와 눈언덕}
+\begin{step}{금테 씌우기}\label{s:rim}\label{p:3}
+%@ fig step_rim|rim|rim<금테|usb>USB 구멍|conn>USB-C
+\begin{tikzpicture}[x=1mm,y=1mm]
+\draw[partline,line width=.6pt,rounded corners=1mm] (0,0) rectangle (17.41,8);
+\node[inner sep=0] at (5.7,4) {\includegraphics[width=8.41mm,height=6mm]{figures/icon_rim.jpg}};
+\node[anchor=west,inner sep=0,font=\bfseries] at (10.91,4) {×1};
+\end{tikzpicture}\par
+\StepPic{\begin{tikzpicture}[x=1mm,y=1mm,font=\small]
+\path[use as bounding box] (0,0) rectangle (128,-58);
+\node[inner sep=0] at (64,-29) {\includegraphics[width=48.53mm,height=58mm]{figures/step_rim.jpg}};
+\draw[white,line width=1.3pt] (27,-23)--(59.05,-23);\draw[berry,line width=.5pt] (27,-23)--(59.05,-23);\filldraw[fill=berry,draw=white,line width=.4pt] (59.05,-23) circle (.85);\node[anchor=east,inner sep=.7mm,text width=26mm,align=right,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (27,-23) {금테};
+\draw[white,line width=1.3pt] (101,-22.1)--(67.54,-22.1);\draw[berry,line width=.5pt] (101,-22.1)--(67.54,-22.1);\filldraw[fill=berry,draw=white,line width=.4pt] (67.54,-22.1) circle (.85);\node[anchor=west,inner sep=.7mm,text width=26mm,align=left,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (101,-22.1) {USB 구멍};
+\draw[white,line width=1.3pt] (101,-33.8)--(66.87,-33.8);\draw[berry,line width=.5pt] (101,-33.8)--(66.87,-33.8);\filldraw[fill=berry,draw=white,line width=.4pt] (66.87,-33.8) circle (.85);\node[anchor=west,inner sep=.7mm,text width=26mm,align=left,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (101,-33.8) {USB-C};
+\end{tikzpicture}}
+%@ end
+\Do{금테의 USB 구멍을 USB-C에 맞추고 위에서 똑바로 내린다.}
+\StepCheck{금테가 보드에 닿아 있고 구멍 속에 USB-C가 똑바로 보인다.}
+\end{step}
+\begin{step}{눈언덕 얹기}
+%@ fig step_snow|snow|snow<눈언덕|hole>모서리의 귀~여섯~개|core>기둥
+\begin{tikzpicture}[x=1mm,y=1mm]
+\draw[partline,line width=.6pt,rounded corners=1mm] (0,0) rectangle (18.47,8);
+\node[inner sep=0] at (6.23,4) {\includegraphics[width=9.47mm,height=6mm]{figures/icon_snow.jpg}};
+\node[anchor=west,inner sep=0,font=\bfseries] at (11.97,4) {×1};
+\end{tikzpicture}\par
+\StepPic{\begin{tikzpicture}[x=1mm,y=1mm,font=\small]
+\path[use as bounding box] (0,0) rectangle (128,-58);
+\node[inner sep=0] at (64,-29) {\includegraphics[width=48.33mm,height=58mm]{figures/step_snow.jpg}};
+\draw[white,line width=1.3pt] (27,-15.06)--(66.03,-15.06);\draw[berry,line width=.5pt] (27,-15.06)--(66.03,-15.06);\filldraw[fill=berry,draw=white,line width=.4pt] (66.03,-15.06) circle (.85);\node[anchor=east,inner sep=.7mm,text width=26mm,align=right,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (27,-15.06) {눈언덕};
+\draw[white,line width=1.3pt] (101,-3.84)--(65.46,-3.84);\draw[berry,line width=.5pt] (101,-3.84)--(65.46,-3.84);\filldraw[fill=berry,draw=white,line width=.4pt] (65.46,-3.84) circle (.85);\node[anchor=west,inner sep=.7mm,text width=26mm,align=left,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (101,-3.84) {기둥};
+\draw[white,line width=1.3pt] (101,-16.53)--(74.59,-16.53);\draw[berry,line width=.5pt] (101,-16.53)--(74.59,-16.53);\filldraw[fill=berry,draw=white,line width=.4pt] (74.59,-16.53) circle (.85);\node[anchor=west,inner sep=.7mm,text width=26mm,align=left,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (101,-16.53) {모서리의 귀~여섯~개};
+\end{tikzpicture}}
+%@ end
+\Do{눈언덕을 기둥에 끼워 내린다. 어느 쪽으로 돌려도 된다.}
+\StepCheck{귀 여섯 개가 금테 모서리의 둥근 자리에 들어갔고 홈 속으로 소켓 구멍이 보인다.}
+\end{step}
+\begin{step}{볼트 4개로 한꺼번에 조이기}
+%@ fig step_bolts4|bolt*4,key|b3<볼트|b0>볼트|b4<육각렌치|b5>볼트|no1>비운다(앞)|no2<비운다(앞)
+\begin{tikzpicture}[x=1mm,y=1mm]
+\draw[partline,line width=.6pt,rounded corners=1mm] (0,0) rectangle (26.19,8);
+\node[inner sep=0] at (2.84,4) {\includegraphics[width=2.69mm,height=6mm]{figures/icon_bolt.jpg}};
+\node[anchor=west,inner sep=0,font=\bfseries] at (5.19,4) {×4};
+\node[inner sep=0] at (18.19,4) {\includegraphics[width=13mm,height=4.98mm]{figures/icon_key.jpg}};
+\node[anchor=west,inner sep=0,font=\bfseries] at (25.69,4) {};
+\end{tikzpicture}\par
+\StepPic{\begin{tikzpicture}[x=1mm,y=1mm,font=\small]
+\path[use as bounding box] (0,0) rectangle (128,-58);
+\node[inner sep=0] at (64,-29) {\includegraphics[width=50.64mm,height=58mm]{figures/step_bolts4.jpg}};
+\draw[white,line width=1.3pt] (27,-8.94)--(55.42,-11.76);\draw[berry,line width=.5pt] (27,-8.94)--(55.42,-11.76);\filldraw[fill=berry,draw=white,line width=.4pt] (55.42,-11.76) circle (.85);\node[anchor=east,inner sep=.7mm,text width=26mm,align=right,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (27,-8.94) {비운다(앞)};
+\draw[white,line width=1.3pt] (27,-14.81)--(47.6,-11.99);\draw[berry,line width=.5pt] (27,-14.81)--(47.6,-11.99);\filldraw[fill=berry,draw=white,line width=.4pt] (47.6,-11.99) circle (.85);\node[anchor=east,inner sep=.7mm,text width=26mm,align=right,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (27,-14.81) {볼트};
+\draw[white,line width=1.3pt] (27,-31.21)--(58.45,-31.21);\draw[berry,line width=.5pt] (27,-31.21)--(58.45,-31.21);\filldraw[fill=berry,draw=white,line width=.4pt] (58.45,-31.21) circle (.85);\node[anchor=east,inner sep=.7mm,text width=26mm,align=right,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (27,-31.21) {육각렌치};
+\draw[white,line width=1.3pt] (101,-6.56)--(82.17,-8.71);\draw[berry,line width=.5pt] (101,-6.56)--(82.17,-8.71);\filldraw[fill=berry,draw=white,line width=.4pt] (82.17,-8.71) circle (.85);\node[anchor=west,inner sep=.7mm,text width=26mm,align=left,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (101,-6.56) {볼트};
+\draw[white,line width=1.3pt] (101,-12.43)--(70.87,-10.28);\draw[berry,line width=.5pt] (101,-12.43)--(70.87,-10.28);\filldraw[fill=berry,draw=white,line width=.4pt] (70.87,-10.28) circle (.85);\node[anchor=west,inner sep=.7mm,text width=26mm,align=left,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (101,-12.43) {비운다(앞)};
+\draw[white,line width=1.3pt] (101,-20.17)--(76.42,-20.17);\draw[berry,line width=.5pt] (101,-20.17)--(76.42,-20.17);\filldraw[fill=berry,draw=white,line width=.4pt] (76.42,-20.17) circle (.85);\node[anchor=west,inner sep=.7mm,text width=26mm,align=left,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (101,-20.17) {볼트};
+\end{tikzpicture}}
+%@ end
+\Do{뒤쪽 두 곳과 좌우 두 곳에 볼트를 반쯤 넣고 번갈아 조인다. 이 볼트 네 개가 눈언덕과 금테, 보드를 한꺼번에 잡는다. 산타 쪽 두 구멍은 비운다.}
+\end{step}
+\begin{step}{금색 구슬 6개}
+%@ fig step_plugs|plug*6|plug<금색 구슬|hole<볼트 구멍
+\begin{tikzpicture}[x=1mm,y=1mm]
+\draw[partline,line width=.6pt,rounded corners=1mm] (0,0) rectangle (14.25,8);
+\node[inner sep=0] at (4.12,4) {\includegraphics[width=5.25mm,height=6mm]{figures/icon_plug.jpg}};
+\node[anchor=west,inner sep=0,font=\bfseries] at (7.75,4) {×6};
+\end{tikzpicture}\par
+\StepPic{\begin{tikzpicture}[x=1mm,y=1mm,font=\small]
+\path[use as bounding box] (0,0) rectangle (128,-58);
+\node[inner sep=0] at (76,-29) {\includegraphics[width=47.92mm,height=58mm]{figures/step_plugs.jpg}};
+\draw[white,line width=1.3pt] (27,-20.5)--(71.88,-23.32);\draw[berry,line width=.5pt] (27,-20.5)--(71.88,-23.32);\filldraw[fill=berry,draw=white,line width=.4pt] (71.88,-23.32) circle (.85);\node[anchor=east,inner sep=.7mm,text width=26mm,align=right,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (27,-20.5) {금색 구슬};
+\draw[white,line width=1.3pt] (27,-26.37)--(61.67,-23.55);\draw[berry,line width=.5pt] (27,-26.37)--(61.67,-23.55);\filldraw[fill=berry,draw=white,line width=.4pt] (61.67,-23.55) circle (.85);\node[anchor=east,inner sep=.7mm,text width=26mm,align=right,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (27,-26.37) {볼트 구멍};
+\end{tikzpicture}}
+%@ end
+\Do{볼트 구멍 여섯 곳에 구슬을 눌러 끼운다. 비워 둔 앞쪽 두 곳에도 끼운다.}
+\end{step}
+\begin{step}{선물 상자 6개}\label{e:3}
+%@ fig step_gifts|gifts*6|gift>선물 상자|peg<눈 위의 꼭지
+\begin{tikzpicture}[x=1mm,y=1mm]
+\draw[partline,line width=.6pt,rounded corners=1mm] (0,0) rectangle (22,8);
+\node[inner sep=0] at (8,4) {\includegraphics[width=13mm,height=5.33mm]{figures/icon_gifts.jpg}};
+\node[anchor=west,inner sep=0,font=\bfseries] at (15.5,4) {×6};
+\end{tikzpicture}\par
+\StepPic{\begin{tikzpicture}[x=1mm,y=1mm,font=\small]
+\path[use as bounding box] (0,0) rectangle (128,-58);
+\node[inner sep=0] at (64,-29) {\includegraphics[width=48.14mm,height=58mm]{figures/step_gifts.jpg}};
+\draw[white,line width=1.3pt] (27,-23.33)--(57.27,-23.33);\draw[berry,line width=.5pt] (27,-23.33)--(57.27,-23.33);\filldraw[fill=berry,draw=white,line width=.4pt] (57.27,-23.33) circle (.85);\node[anchor=east,inner sep=.7mm,text width=26mm,align=right,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (27,-23.33) {눈 위의 꼭지};
+\draw[white,line width=1.3pt] (101,-16.76)--(67.63,-16.76);\draw[berry,line width=.5pt] (101,-16.76)--(67.63,-16.76);\filldraw[fill=berry,draw=white,line width=.4pt] (67.63,-16.76) circle (.85);\node[anchor=west,inner sep=.7mm,text width=26mm,align=left,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (101,-16.76) {선물 상자};
+\end{tikzpicture}}
+%@ end
+\Do{상자 바닥의 구멍을 눈 위의 꼭지에 맞추고 누른다. 색은 마음대로 섞는다.}
+\end{step}
+
+% ------------------------------------------------------------------ 4
+\Part{4}{스위치와 버튼}
+\begin{step}{스위치 손잡이 끼우기}\label{p:4}
+%@ fig step_knob|knob|lever>구멍 속의 레버. 왼쪽 끝에 있다|fork<안쪽 갈래. 트인 쪽이 아래|knob<세로 골이 파인 쪽이 밖
+\begin{tikzpicture}[x=1mm,y=1mm]
+\draw[partline,line width=.6pt,rounded corners=1mm] (0,0) rectangle (16.14,8);
+\node[inner sep=0] at (5.07,4) {\includegraphics[width=7.14mm,height=6mm]{figures/icon_knob.jpg}};
+\node[anchor=west,inner sep=0,font=\bfseries] at (9.64,4) {×1};
+\end{tikzpicture}\par
+\StepPic{\begin{tikzpicture}[x=1mm,y=1mm,font=\small]
+\path[use as bounding box] (0,0) rectangle (128,-58);
+\node[inner sep=0] at (64,-29) {\includegraphics[width=78.47mm,height=58mm]{figures/step_knob.jpg}};
+\draw[white,line width=1.3pt] (27,-27.52)--(56.05,-31.75);\draw[berry,line width=.5pt] (27,-27.52)--(56.05,-31.75);\filldraw[fill=berry,draw=white,line width=.4pt] (56.05,-31.75) circle (.85);\node[anchor=east,inner sep=.7mm,text width=26mm,align=right,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (27,-27.52) {안쪽 갈래. 트인 쪽이 아래};
+\draw[white,line width=1.3pt] (27,-37.46)--(56.22,-33.23);\draw[berry,line width=.5pt] (27,-37.46)--(56.22,-33.23);\filldraw[fill=berry,draw=white,line width=.4pt] (56.22,-33.23) circle (.85);\node[anchor=east,inner sep=.7mm,text width=26mm,align=right,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (27,-37.46) {세로 골이 파인 쪽이 밖};
+\draw[white,line width=1.3pt] (101,-25.62)--(60.38,-25.62);\draw[berry,line width=.5pt] (101,-25.62)--(60.38,-25.62);\filldraw[fill=berry,draw=white,line width=.4pt] (60.38,-25.62) circle (.85);\node[anchor=west,inner sep=.7mm,text width=26mm,align=left,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (101,-25.62) {구멍 속의 레버. 왼쪽 끝에 있다};
+\end{tikzpicture}}
+%@ end
+\Do{레버가 왼쪽 끝에 있는지 보고, 루돌프 창 위의 네모 구멍에 손잡이의 갈래를 레버에 씌우면서 똑바로 민다.}
+\StepCheck{좌우로 밀면 딸깍 걸린다. 아예 안 들어가면 위아래가 뒤집힌 것이다.}
+\end{step}
+\begin{step}{ON/OFF 판 끼우기}
+%@ fig step_power|power|on<ON이 왼쪽|knob>손잡이가 창으로 나온다|pin<뒤의 핀 세 개|window>창
+\begin{tikzpicture}[x=1mm,y=1mm]
+\draw[partline,line width=.6pt,rounded corners=1mm] (0,0) rectangle (22,8);
+\node[inner sep=0] at (8,4) {\includegraphics[width=13mm,height=5.16mm]{figures/icon_power.jpg}};
+\node[anchor=west,inner sep=0,font=\bfseries] at (15.5,4) {×1};
+\end{tikzpicture}\par
+\StepPic{\begin{tikzpicture}[x=1mm,y=1mm,font=\small]
+\path[use as bounding box] (0,0) rectangle (128,-58);
+\node[inner sep=0] at (64,-29) {\includegraphics[width=73.08mm,height=58mm]{figures/step_power.jpg}};
+\draw[white,line width=1.3pt] (27,-30.71)--(42.76,-32.68);\draw[berry,line width=.5pt] (27,-30.71)--(42.76,-32.68);\filldraw[fill=berry,draw=white,line width=.4pt] (42.76,-32.68) circle (.85);\node[anchor=east,inner sep=.7mm,text width=26mm,align=right,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (27,-30.71) {ON이 왼쪽};
+\draw[white,line width=1.3pt] (27,-36.58)--(38.94,-34.61);\draw[berry,line width=.5pt] (27,-36.58)--(38.94,-34.61);\filldraw[fill=berry,draw=white,line width=.4pt] (38.94,-34.61) circle (.85);\node[anchor=east,inner sep=.7mm,text width=26mm,align=right,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (27,-36.58) {뒤의 핀 세 개};
+\draw[white,line width=1.3pt] (101,-26.13)--(56.91,-26.54);\draw[berry,line width=.5pt] (101,-26.13)--(56.91,-26.54);\filldraw[fill=berry,draw=white,line width=.4pt] (56.91,-26.54) circle (.85);\node[anchor=west,inner sep=.7mm,text width=26mm,align=left,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (101,-26.13) {손잡이가 창으로 나온다};
+\draw[white,line width=1.3pt] (101,-34.03)--(57.23,-33.62);\draw[berry,line width=.5pt] (101,-34.03)--(57.23,-33.62);\filldraw[fill=berry,draw=white,line width=.4pt] (57.23,-33.62) circle (.85);\node[anchor=west,inner sep=.7mm,text width=26mm,align=left,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (101,-34.03) {창};
+\end{tikzpicture}}
+%@ end
+\Do{손잡이를 판의 창으로 빼고 뒤의 핀 세 개를 구멍에 맞춘 다음 양 끝을 번갈아 누른다.}
+\end{step}
+\begin{step}{MODE/EFFECT 판 끼우기}
+%@ fig step_keys|keys|mode<MODE가 왼쪽|effect>EFFECT|hole>보드의 단추가 보이는 구멍
+\begin{tikzpicture}[x=1mm,y=1mm]
+\draw[partline,line width=.6pt,rounded corners=1mm] (0,0) rectangle (22,8);
+\node[inner sep=0] at (8,4) {\includegraphics[width=13mm,height=5.16mm]{figures/icon_keys.jpg}};
+\node[anchor=west,inner sep=0,font=\bfseries] at (15.5,4) {×1};
+\end{tikzpicture}\par
+\StepPic{\begin{tikzpicture}[x=1mm,y=1mm,font=\small]
+\path[use as bounding box] (0,0) rectangle (128,-58);
+\node[inner sep=0] at (64,-29) {\includegraphics[width=69.19mm,height=58mm]{figures/step_keys.jpg}};
+\draw[white,line width=1.3pt] (27,-33.04)--(43.91,-33.04);\draw[berry,line width=.5pt] (27,-33.04)--(43.91,-33.04);\filldraw[fill=berry,draw=white,line width=.4pt] (43.91,-33.04) circle (.85);\node[anchor=east,inner sep=.7mm,text width=26mm,align=right,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (27,-33.04) {MODE가 왼쪽};
+\draw[white,line width=1.3pt] (101,-26.34)--(59.28,-26.34);\draw[berry,line width=.5pt] (101,-26.34)--(59.28,-26.34);\filldraw[fill=berry,draw=white,line width=.4pt] (59.28,-26.34) circle (.85);\node[anchor=west,inner sep=.7mm,text width=26mm,align=left,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (101,-26.34) {보드의 단추가 보이는 구멍};
+\draw[white,line width=1.3pt] (101,-35.26)--(58.51,-35.26);\draw[berry,line width=.5pt] (101,-35.26)--(58.51,-35.26);\filldraw[fill=berry,draw=white,line width=.4pt] (58.51,-35.26) circle (.85);\node[anchor=west,inner sep=.7mm,text width=26mm,align=left,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (101,-35.26) {EFFECT};
+\end{tikzpicture}}
+%@ end
+\Do{사슴과 달 창 위에 핀 세 개를 맞추고 판의 양 끝을 누른다. 글자가 있는 가운데는 버튼이라 누르지 않는다.}
+\StepCheck{MODE와 EFFECT를 누르면 딸깍하고 다시 올라온다.}
+\end{step}
+\begin{step}{C타입 속통 넣기}
+%@ fig step_usbcup|usbcup|cup<막힌 바닥이 안쪽|ear>귀 두 개가 위|hole<마을 창 위의 구멍
+\begin{tikzpicture}[x=1mm,y=1mm]
+\draw[partline,line width=.6pt,rounded corners=1mm] (0,0) rectangle (18.67,8);
+\node[inner sep=0] at (6.34,4) {\includegraphics[width=9.67mm,height=6mm]{figures/icon_usbcup.jpg}};
+\node[anchor=west,inner sep=0,font=\bfseries] at (12.17,4) {×1};
+\end{tikzpicture}\par
+\StepPic{\begin{tikzpicture}[x=1mm,y=1mm,font=\small]
+\path[use as bounding box] (0,0) rectangle (128,-58);
+\node[inner sep=0] at (64,-29) {\includegraphics[width=67.92mm,height=58mm]{figures/step_usbcup.jpg}};
+\draw[white,line width=1.3pt] (27,-22.96)--(50.76,-23.12);\draw[berry,line width=.5pt] (27,-22.96)--(50.76,-23.12);\filldraw[fill=berry,draw=white,line width=.4pt] (50.76,-23.12) circle (.85);\node[anchor=east,inner sep=.7mm,text width=26mm,align=right,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (27,-22.96) {마을 창 위의 구멍};
+\draw[white,line width=1.3pt] (27,-32.89)--(49.89,-32.73);\draw[berry,line width=.5pt] (27,-32.89)--(49.89,-32.73);\filldraw[fill=berry,draw=white,line width=.4pt] (49.89,-32.73) circle (.85);\node[anchor=east,inner sep=.7mm,text width=26mm,align=right,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (27,-32.89) {막힌 바닥이 안쪽};
+\draw[white,line width=1.3pt] (101,-29.35)--(59.73,-29.35);\draw[berry,line width=.5pt] (101,-29.35)--(59.73,-29.35);\filldraw[fill=berry,draw=white,line width=.4pt] (59.73,-29.35) circle (.85);\node[anchor=west,inner sep=.7mm,text width=26mm,align=left,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (101,-29.35) {귀 두 개가 위};
+\end{tikzpicture}}
+%@ end
+\Do{마을 창 위의 구멍에 속통을 민다. 커넥터 자리만 뚫린 바닥이 먼저 들어가고 옆의 귀 두 개가 위로 간다.}
+\StepCheck{속통 바닥의 구멍으로 USB-C 입이 보인다.}
+\end{step}
+\begin{step}{C타입 앞판 끼우기}
+%@ fig step_usbplate|usb|chg<CHG가 왼쪽|full>FULL|pin<뒤의 핀 두 개
+\begin{tikzpicture}[x=1mm,y=1mm]
+\draw[partline,line width=.6pt,rounded corners=1mm] (0,0) rectangle (22,8);
+\node[inner sep=0] at (8,4) {\includegraphics[width=13mm,height=5.5mm]{figures/icon_usb.jpg}};
+\node[anchor=west,inner sep=0,font=\bfseries] at (15.5,4) {×1};
+\end{tikzpicture}\par
+\StepPic{\begin{tikzpicture}[x=1mm,y=1mm,font=\small]
+\path[use as bounding box] (0,0) rectangle (128,-58);
+\node[inner sep=0] at (64,-29) {\includegraphics[width=69.37mm,height=58mm]{figures/step_usbplate.jpg}};
+\draw[white,line width=1.3pt] (27,-29.63)--(38.68,-31.63);\draw[berry,line width=.5pt] (27,-29.63)--(38.68,-31.63);\filldraw[fill=berry,draw=white,line width=.4pt] (38.68,-31.63) circle (.85);\node[anchor=east,inner sep=.7mm,text width=26mm,align=right,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (27,-29.63) {CHG가 왼쪽};
+\draw[white,line width=1.3pt] (27,-35.5)--(36.71,-33.51);\draw[berry,line width=.5pt] (27,-35.5)--(36.71,-33.51);\filldraw[fill=berry,draw=white,line width=.4pt] (36.71,-33.51) circle (.85);\node[anchor=east,inner sep=.7mm,text width=26mm,align=right,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (27,-35.5) {뒤의 핀 두 개};
+\draw[white,line width=1.3pt] (101,-35.45)--(62.81,-35.45);\draw[berry,line width=.5pt] (101,-35.45)--(62.81,-35.45);\filldraw[fill=berry,draw=white,line width=.4pt] (62.81,-35.45) circle (.85);\node[anchor=west,inner sep=.7mm,text width=26mm,align=left,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (101,-35.45) {FULL};
+\end{tikzpicture}}
+%@ end
+\Do{핀 두 개를 구멍에 맞추고 판의 양 끝을 누른다.}
+\end{step}
+\begin{step}{이름판 세 개 끼우기}\label{e:4}
+%@ fig step_plates|plates*3|p1>\textit{Merry Christmas}: 산타 위|p2<\textit{Taeraemon}: 순록 위|p3>\textit{ChristmaSMTree}: 눈사람 위
+\begin{tikzpicture}[x=1mm,y=1mm]
+\draw[partline,line width=.6pt,rounded corners=1mm] (0,0) rectangle (17.3,8);
+\node[inner sep=0] at (5.65,4) {\includegraphics[width=8.3mm,height=6mm]{figures/icon_plates.jpg}};
+\node[anchor=west,inner sep=0,font=\bfseries] at (10.8,4) {×3};
+\end{tikzpicture}\par
+\StepPic{\begin{tikzpicture}[x=1mm,y=1mm,font=\small]
+\path[use as bounding box] (0,0) rectangle (128,-58);
+\node[inner sep=0] at (64,-29) {\includegraphics[width=70.07mm,height=58mm]{figures/step_plates.jpg}};
+\draw[white,line width=1.3pt] (27,-35.66)--(90.38,-35.66);\draw[berry,line width=.5pt] (27,-35.66)--(90.38,-35.66);\filldraw[fill=berry,draw=white,line width=.4pt] (90.38,-35.66) circle (.85);\node[anchor=east,inner sep=.7mm,text width=26mm,align=right,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (27,-35.66) {\textit{Taeraemon}: 순록 위};
+\draw[white,line width=1.3pt] (101,-9.18)--(40.41,-9.18);\draw[berry,line width=.5pt] (101,-9.18)--(40.41,-9.18);\filldraw[fill=berry,draw=white,line width=.4pt] (40.41,-9.18) circle (.85);\node[anchor=west,inner sep=.7mm,text width=26mm,align=left,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (101,-9.18) {\textit{ChristmaSMTree}: 눈사람 위};
+\draw[white,line width=1.3pt] (101,-48.95)--(63.22,-48.95);\draw[berry,line width=.5pt] (101,-48.95)--(63.22,-48.95);\filldraw[fill=berry,draw=white,line width=.4pt] (63.22,-48.95) circle (.85);\node[anchor=west,inner sep=.7mm,text width=26mm,align=left,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (101,-48.95) {\textit{Merry Christmas}: 산타 위};
+\end{tikzpicture}}
+%@ end
+\Do{이름판을 금테의 오목한 자리에 눌러 끼운다.}
+\end{step}
+
+% ------------------------------------------------------------------ 5
+\Part{5}{나무}
+\begin{step}{첫 날개를 기둥의 홈에 넣기}\label{p:5}
+%@ fig step_wing1|wing|groove>기둥의 홈|hold<발 바로 위를 잡는다|slot<눈언덕의 홈
+\begin{tikzpicture}[x=1mm,y=1mm]
+\draw[partline,line width=.6pt,rounded corners=1mm] (0,0) rectangle (10.9,8);
+\node[inner sep=0] at (2.45,4) {\includegraphics[width=1.9mm,height=6mm]{figures/icon_wing.jpg}};
+\node[anchor=west,inner sep=0,font=\bfseries] at (4.4,4) {×1};
+\end{tikzpicture}\par
+\StepPic{\begin{tikzpicture}[x=1mm,y=1mm,font=\small]
+\path[use as bounding box] (0,0) rectangle (128,-58);
+\node[inner sep=0] at (64,-29) {\includegraphics[width=26.11mm,height=58mm]{figures/step_wing1.jpg}};
+\draw[white,line width=1.3pt] (27,-29.92)--(61.39,-30.44);\draw[berry,line width=.5pt] (27,-29.92)--(61.39,-30.44);\filldraw[fill=berry,draw=white,line width=.4pt] (61.39,-30.44) circle (.85);\node[anchor=east,inner sep=.7mm,text width=26mm,align=right,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (27,-29.92) {발 바로 위를 잡는다};
+\draw[white,line width=1.3pt] (27,-37.82)--(61.88,-37.29);\draw[berry,line width=.5pt] (27,-37.82)--(61.88,-37.29);\filldraw[fill=berry,draw=white,line width=.4pt] (61.88,-37.29) circle (.85);\node[anchor=east,inner sep=.7mm,text width=26mm,align=right,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (27,-37.82) {눈언덕의 홈};
+\draw[white,line width=1.3pt] (101,-31.22)--(64.21,-31.22);\draw[berry,line width=.5pt] (101,-31.22)--(64.21,-31.22);\filldraw[fill=berry,draw=white,line width=.4pt] (64.21,-31.22) circle (.85);\node[anchor=west,inner sep=.7mm,text width=26mm,align=left,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (101,-31.22) {기둥의 홈};
+\end{tikzpicture}}
+%@ end
+\Do{날개 안쪽 모서리를 기둥의 홈에 넣고 똑바로 내린다. 여섯 장이 똑같아서 아무 홈에나 넣어도 된다. 날개의 발은 눈언덕의 길쭉한 홈으로 들어간다.}
+\end{step}
+\begin{step}{핀 네 개를 소켓에 꽂기}
+%@ fig step_edge||pins<핀 네 개|socket>소켓|core<기둥의 홈|head>검은 몸통이 소켓에 닿을 때까지
+\StepPic{\begin{tikzpicture}[x=1mm,y=1mm,font=\small]
+\path[use as bounding box] (0,0) rectangle (128,-58);
+\node[inner sep=0] at (64,-27.14) {\includegraphics[width=80mm,height=54.29mm]{figures/step_edge.jpg}};
+\draw[white,line width=1.3pt] (27,-1.93)--(45.98,-1.54);\draw[berry,line width=.5pt] (27,-1.93)--(45.98,-1.54);\filldraw[fill=berry,draw=white,line width=.4pt] (45.98,-1.54) circle (.85);\node[anchor=east,inner sep=.7mm,text width=26mm,align=right,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (27,-1.93) {기둥의 홈};
+\draw[white,line width=1.3pt] (27,-22.62)--(59.88,-22.62);\draw[berry,line width=.5pt] (27,-22.62)--(59.88,-22.62);\filldraw[fill=berry,draw=white,line width=.4pt] (59.88,-22.62) circle (.85);\node[anchor=east,inner sep=.7mm,text width=26mm,align=right,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (27,-22.62) {핀 네 개};
+\draw[white,line width=1.3pt] (101,-15.86)--(65.22,-15.86);\draw[berry,line width=.5pt] (101,-15.86)--(65.22,-15.86);\filldraw[fill=berry,draw=white,line width=.4pt] (65.22,-15.86) circle (.85);\node[anchor=west,inner sep=.7mm,text width=26mm,align=left,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (101,-15.86) {검은 몸통이 소켓에 닿을 때까지};
+\draw[white,line width=1.3pt] (101,-40.99)--(65.16,-40.99);\draw[berry,line width=.5pt] (101,-40.99)--(65.16,-40.99);\filldraw[fill=berry,draw=white,line width=.4pt] (65.16,-40.99) circle (.85);\node[anchor=west,inner sep=.7mm,text width=26mm,align=left,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (101,-40.99) {소켓};
+\end{tikzpicture}}
+%@ end
+\Do{핀이 소켓에 닿으면 발 바로 위를 잡고 지그시 누른다. 그림은 안쪽이 보이게 눈언덕을 뺀 것이다.}
+\StepCheck{날개의 발이 기둥의 발에 얹혀 더 내려가지 않는다.}
+\Warn{안 들어가면 빼서 핀이 휘었는지 본다. 휜 핀은 손톱으로 편다.}
+\end{step}
+\begin{step}{나머지 다섯 장 꽂기}
+%@ fig step_wings|wing*5|last>같은 방법으로 하나씩|star<별의 높이가 모두 같다
+\begin{tikzpicture}[x=1mm,y=1mm]
+\draw[partline,line width=.6pt,rounded corners=1mm] (0,0) rectangle (10.9,8);
+\node[inner sep=0] at (2.45,4) {\includegraphics[width=1.9mm,height=6mm]{figures/icon_wing.jpg}};
+\node[anchor=west,inner sep=0,font=\bfseries] at (4.4,4) {×5};
+\end{tikzpicture}\par
+\StepPic{\begin{tikzpicture}[x=1mm,y=1mm,font=\small]
+\path[use as bounding box] (0,0) rectangle (128,-58);
+\node[inner sep=0] at (64,-29) {\includegraphics[width=24.95mm,height=58mm]{figures/step_wings.jpg}};
+\draw[white,line width=1.3pt] (27,-14.76)--(64.42,-14.76);\draw[berry,line width=.5pt] (27,-14.76)--(64.42,-14.76);\filldraw[fill=berry,draw=white,line width=.4pt] (64.42,-14.76) circle (.85);\node[anchor=east,inner sep=.7mm,text width=26mm,align=right,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (27,-14.76) {별의 높이가 모두 같다};
+\draw[white,line width=1.3pt] (101,-23.38)--(66.24,-23.38);\draw[berry,line width=.5pt] (101,-23.38)--(66.24,-23.38);\filldraw[fill=berry,draw=white,line width=.4pt] (66.24,-23.38) circle (.85);\node[anchor=west,inner sep=.7mm,text width=26mm,align=left,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (101,-23.38) {같은 방법으로 하나씩};
+\end{tikzpicture}}
+%@ end
+\Do{나머지도 똑같이 꽂는다.}
+\StepCheck{옆에서 볼 때 별 여섯 장의 높이가 같다. 높은 것은 덜 꽂혔다.}
+\end{step}
+\begin{step}{USB로 불 켜 보기}\label{e:5}
+%@ fig step_light||usb<USB-C만 꽂는다|on<스위치는 ON|star>별까지 켜지는지
+\StepPic{\begin{tikzpicture}[x=1mm,y=1mm,font=\small]
+\path[use as bounding box] (0,0) rectangle (128,-58);
+\node[inner sep=0] at (64,-29) {\includegraphics[width=25.6mm,height=58mm]{figures/step_light.jpg}};
+\draw[white,line width=1.3pt] (27,-30.46)--(54.78,-31.12);\draw[berry,line width=.5pt] (27,-30.46)--(54.78,-31.12);\filldraw[fill=berry,draw=white,line width=.4pt] (54.78,-31.12) circle (.85);\node[anchor=east,inner sep=.7mm,text width=26mm,align=right,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (27,-30.46) {스위치는 ON};
+\draw[white,line width=1.3pt] (27,-36.32)--(57.88,-35.66);\draw[berry,line width=.5pt] (27,-36.32)--(57.88,-35.66);\filldraw[fill=berry,draw=white,line width=.4pt] (57.88,-35.66) circle (.85);\node[anchor=east,inner sep=.7mm,text width=26mm,align=right,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (27,-36.32) {USB-C만 꽂는다};
+\draw[white,line width=1.3pt] (101,-2.88)--(64.91,-2.88);\draw[berry,line width=.5pt] (101,-2.88)--(64.91,-2.88);\filldraw[fill=berry,draw=white,line width=.4pt] (64.91,-2.88) circle (.85);\node[anchor=west,inner sep=.7mm,text width=26mm,align=left,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (101,-2.88) {별까지 켜지는지};
+\end{tikzpicture}}
+%@ end
+\Do{셀 없이 USB만 꽂고 스위치를 켠다. 날개 앞뒤와 화분의 창이 다 켜지는지 보고 MODE와 EFFECT도 눌러 본다. 셀이 없으면 충전 표시등의 초록불에 빨간불이 희미하게 깜빡인다.}
+\Warn{다 봤으면 \textbf{USB를 뽑고 스위치를 끈다.}}
+\end{step}
+
+% ------------------------------------------------------------------ 6
+\Part{6}{별}
+\begin{step}{꼭대기 캡 씌우기}\label{p:6}
+%@ fig step_cap|cap|cap>꼭대기 캡. 홈이 아래를 본다|tip<별 여섯 장의 맨 위 꼭지
+\begin{tikzpicture}[x=1mm,y=1mm]
+\draw[partline,line width=.6pt,rounded corners=1mm] (0,0) rectangle (16.15,8);
+\node[inner sep=0] at (5.08,4) {\includegraphics[width=7.15mm,height=6mm]{figures/icon_cap.jpg}};
+\node[anchor=west,inner sep=0,font=\bfseries] at (9.65,4) {×1};
+\end{tikzpicture}\par
+\StepPic{\begin{tikzpicture}[x=1mm,y=1mm,font=\small]
+\path[use as bounding box] (0,0) rectangle (128,-58);
+\node[inner sep=0] at (64,-29) {\includegraphics[width=36.07mm,height=58mm]{figures/step_cap.jpg}};
+\draw[white,line width=1.3pt] (27,-20.34)--(64.41,-20.34);\draw[berry,line width=.5pt] (27,-20.34)--(64.41,-20.34);\filldraw[fill=berry,draw=white,line width=.4pt] (64.41,-20.34) circle (.85);\node[anchor=east,inner sep=.7mm,text width=26mm,align=right,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (27,-20.34) {별 여섯 장의 맨 위 꼭지};
+\draw[white,line width=1.3pt] (101,-6.78)--(65.6,-6.78);\draw[berry,line width=.5pt] (101,-6.78)--(65.6,-6.78);\filldraw[fill=berry,draw=white,line width=.4pt] (65.6,-6.78) circle (.85);\node[anchor=west,inner sep=.7mm,text width=26mm,align=left,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (101,-6.78) {꼭대기 캡. 홈이 아래를 본다};
+\end{tikzpicture}}
+%@ end
+\Do{별 여섯 장을 손끝으로 모으고 꼭지가 캡의 홈에 하나씩 들어가게 위에서 누른다.}
+\end{step}
+\begin{step}{별 덮개의 뒤쪽 반}
+%@ fig step_starback|star,pin*4|half<별 덮개 반쪽|pin<딸깍 핀 네 개|collar<턱이 별의 다리 밑으로|neck>나무의 목
+\begin{tikzpicture}[x=1mm,y=1mm]
+\draw[partline,line width=.6pt,rounded corners=1mm] (0,0) rectangle (31.49,8);
+\node[inner sep=0] at (4.03,4) {\includegraphics[width=5.06mm,height=6mm]{figures/icon_star.jpg}};
+\node[anchor=west,inner sep=0,font=\bfseries] at (7.56,4) {×1};
+\node[inner sep=0] at (19.03,4) {\includegraphics[width=9.93mm,height=6mm]{figures/icon_pin.jpg}};
+\node[anchor=west,inner sep=0,font=\bfseries] at (24.99,4) {×4};
+\end{tikzpicture}\par
+\StepPic{\begin{tikzpicture}[x=1mm,y=1mm,font=\small]
+\path[use as bounding box] (0,0) rectangle (128,-58);
+\node[inner sep=0] at (64,-29) {\includegraphics[width=58.21mm,height=58mm]{figures/step_starback.jpg}};
+\draw[white,line width=1.3pt] (27,-10.63)--(42.26,-10.63);\draw[berry,line width=.5pt] (27,-10.63)--(42.26,-10.63);\filldraw[fill=berry,draw=white,line width=.4pt] (42.26,-10.63) circle (.85);\node[anchor=east,inner sep=.7mm,text width=26mm,align=right,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (27,-10.63) {별 덮개 반쪽};
+\draw[white,line width=1.3pt] (27,-18.31)--(54.49,-20.87);\draw[berry,line width=.5pt] (27,-18.31)--(54.49,-20.87);\filldraw[fill=berry,draw=white,line width=.4pt] (54.49,-20.87) circle (.85);\node[anchor=east,inner sep=.7mm,text width=26mm,align=right,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (27,-18.31) {딸깍 핀 네 개};
+\draw[white,line width=1.3pt] (27,-26.21)--(50.63,-23.65);\draw[berry,line width=.5pt] (27,-26.21)--(50.63,-23.65);\filldraw[fill=berry,draw=white,line width=.4pt] (50.63,-23.65) circle (.85);\node[anchor=east,inner sep=.7mm,text width=26mm,align=right,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (27,-26.21) {턱이 별의 다리 밑으로};
+\draw[white,line width=1.3pt] (101,-26.72)--(71.36,-26.72);\draw[berry,line width=.5pt] (101,-26.72)--(71.36,-26.72);\filldraw[fill=berry,draw=white,line width=.4pt] (71.36,-26.72) circle (.85);\node[anchor=west,inner sep=.7mm,text width=26mm,align=left,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (101,-26.72) {나무의 목};
+\end{tikzpicture}}
+%@ end
+\Do{딸깍 핀 네 개를 납작하게 눕혀 구멍에 걸릴 때까지 꽂는다. USB 쪽에서 밀어 아래쪽 턱을 별 보드의 다리 밑으로 넣는다. 턱이 다리에 걸리면 앞쪽 반을 끼울 때까지 손으로 받친다.}
+\end{step}
+\begin{step}{별 덮개의 앞쪽 반}\label{e:6}
+%@ fig step_starfront|star|half>나머지 반쪽|pin<딸깍 핀|back<뒤쪽 반
+\begin{tikzpicture}[x=1mm,y=1mm]
+\draw[partline,line width=.6pt,rounded corners=1mm] (0,0) rectangle (14.06,8);
+\node[inner sep=0] at (4.03,4) {\includegraphics[width=5.06mm,height=6mm]{figures/icon_star.jpg}};
+\node[anchor=west,inner sep=0,font=\bfseries] at (7.56,4) {×1};
+\end{tikzpicture}\par
+\StepPic{\begin{tikzpicture}[x=1mm,y=1mm,font=\small]
+\path[use as bounding box] (0,0) rectangle (128,-58);
+\node[inner sep=0] at (64,-29) {\includegraphics[width=51.31mm,height=58mm]{figures/step_starfront.jpg}};
+\draw[white,line width=1.3pt] (27,-10.69)--(58.64,-12.68);\draw[berry,line width=.5pt] (27,-10.69)--(58.64,-12.68);\filldraw[fill=berry,draw=white,line width=.4pt] (58.64,-12.68) circle (.85);\node[anchor=east,inner sep=.7mm,text width=26mm,align=right,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (27,-10.69) {딸깍 핀};
+\draw[white,line width=1.3pt] (27,-16.56)--(51.48,-14.58);\draw[berry,line width=.5pt] (27,-16.56)--(51.48,-14.58);\filldraw[fill=berry,draw=white,line width=.4pt] (51.48,-14.58) circle (.85);\node[anchor=east,inner sep=.7mm,text width=26mm,align=right,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (27,-16.56) {뒤쪽 반};
+\draw[white,line width=1.3pt] (101,-14.76)--(80.65,-14.76);\draw[berry,line width=.5pt] (101,-14.76)--(80.65,-14.76);\filldraw[fill=berry,draw=white,line width=.4pt] (80.65,-14.76) circle (.85);\node[anchor=west,inner sep=.7mm,text width=26mm,align=left,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (101,-14.76) {나머지 반쪽};
+\end{tikzpicture}}
+%@ end
+\Do{앞쪽 반을 핀 네 개에 맞추고 두 쪽이 틈 없이 붙을 때까지 누른다. 접착제는 쓰지 않는다.}
+\end{step}
+
+% ------------------------------------------------------------------ 7
+\Part{7}{배터리}
+\begin{step}{빈 홀더에 합선이 없는지 재기}\label{p:7}
+%@ fig step_meter||minus<용수철(−)|plus>납작한 금속(+)|black<검은 봉|red>빨간 봉
+\StepPic{\begin{tikzpicture}[x=1mm,y=1mm,font=\small]
+\path[use as bounding box] (0,0) rectangle (128,-58);
+\node[inner sep=0] at (64,-29) {\includegraphics[width=69.17mm,height=58mm]{figures/step_meter.jpg}};
+\draw[white,line width=1.3pt] (27,-32.95)--(42.63,-32.95);\draw[berry,line width=.5pt] (27,-32.95)--(42.63,-32.95);\filldraw[fill=berry,draw=white,line width=.4pt] (42.63,-32.95) circle (.85);\node[anchor=east,inner sep=.7mm,text width=26mm,align=right,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (27,-32.95) {용수철(−)};
+\draw[white,line width=1.3pt] (27,-43.15)--(42.88,-43.15);\draw[berry,line width=.5pt] (27,-43.15)--(42.88,-43.15);\filldraw[fill=berry,draw=white,line width=.4pt] (42.88,-43.15) circle (.85);\node[anchor=east,inner sep=.7mm,text width=26mm,align=right,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (27,-43.15) {검은 봉};
+\draw[white,line width=1.3pt] (101,-25)--(83.85,-25);\draw[berry,line width=.5pt] (101,-25)--(83.85,-25);\filldraw[fill=berry,draw=white,line width=.4pt] (83.85,-25) circle (.85);\node[anchor=west,inner sep=.7mm,text width=26mm,align=left,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (101,-25) {납작한 금속(+)};
+\draw[white,line width=1.3pt] (101,-37.07)--(75.73,-37.07);\draw[berry,line width=.5pt] (101,-37.07)--(75.73,-37.07);\filldraw[fill=berry,draw=white,line width=.4pt] (75.73,-37.07) circle (.85);\node[anchor=west,inner sep=.7mm,text width=26mm,align=left,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (101,-37.07) {빨간 봉};
+\end{tikzpicture}}
+%@ end
+\Do{\textbf{USB를 뽑고 스위치를 끈다.} 트리를 눕히고 멀티미터를 도통 시험(삐 소리)에 놓은 뒤 홀더의 두 금속에 댄다.}
+\Warn{삐 소리가 나면 셀을 넣지 말고, 핀끼리 닿았거나 선이 눌린 곳을 찾아 고친다.}
+\end{step}
+\begin{wide}{셀 고르기}
+\textbf{3.6 V나 3.7 V라고 적힌 리튬이온 18650}을 쓴다. 태양광 정원등에 많이 든 3.2 V 셀(LiFePO4)은 이 트리에 넣으면 4.2 V까지 과충전되므로 쓰지 않는다.
+
+보호 회로가 달린 셀은 69 mm라서 안 들어간다. 65 mm짜리를 쓰고, 노트북에서 나온 것(5--10 A)이면 된다. 전동공구용(20 A 이상)은 합선됐을 때 더 위험하다.
+
+\textbf{2.5 V 아래로 내려간 셀은 버린다.} 껍질이나 + 쪽의 하얀 고리가 찢어졌거나, 찌그러졌거나, 녹이나 샌 자국이 있는 셀도 버린다.
+
+보호 칩이 받침 보드에 있어서 홀더와 선, 배터리 소켓에서 생긴 합선은 끊지 못한다. \textbf{앞으로 보드를 들거나 볼트를 풀거나 핀을 뺄 때는 먼저 USB를 뽑고, 스위치를 끄고, 셀을 뺀다.}
+\end{wide}
+\begin{step}{셀 넣기}\label{s:cell}
+%@ fig step_cell|cell|minus<납작한 끝(−)|spring<용수철 쪽|plus>볼록한 끝(+)|tape>비닐 테이프 띠. 끝을 밖으로 남긴다
+\begin{tikzpicture}[x=1mm,y=1mm]
+\draw[partline,line width=.6pt,rounded corners=1mm] (0,0) rectangle (22,8);
+\node[inner sep=0] at (8,4) {\includegraphics[width=13mm,height=5.52mm]{figures/icon_cell.jpg}};
+\node[anchor=west,inner sep=0,font=\bfseries] at (15.5,4) {×1};
+\end{tikzpicture}\par
+\StepPic{\begin{tikzpicture}[x=1mm,y=1mm,font=\small]
+\path[use as bounding box] (0,0) rectangle (128,-58);
+\node[inner sep=0] at (64,-29) {\includegraphics[width=50.22mm,height=58mm]{figures/step_cell.jpg}};
+\draw[white,line width=1.3pt] (27,-29.95)--(48.49,-29.95);\draw[berry,line width=.5pt] (27,-29.95)--(48.49,-29.95);\filldraw[fill=berry,draw=white,line width=.4pt] (48.49,-29.95) circle (.85);\node[anchor=east,inner sep=.7mm,text width=26mm,align=right,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (27,-29.95) {용수철 쪽};
+\draw[white,line width=1.3pt] (27,-41.99)--(48.51,-41.99);\draw[berry,line width=.5pt] (27,-41.99)--(48.51,-41.99);\filldraw[fill=berry,draw=white,line width=.4pt] (48.51,-41.99) circle (.85);\node[anchor=east,inner sep=.7mm,text width=26mm,align=right,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (27,-41.99) {납작한 끝(−)};
+\draw[white,line width=1.3pt] (101,-29.94)--(60,-32.12);\draw[berry,line width=.5pt] (101,-29.94)--(60,-32.12);\filldraw[fill=berry,draw=white,line width=.4pt] (60,-32.12) circle (.85);\node[anchor=west,inner sep=.7mm,text width=26mm,align=left,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (101,-29.94) {비닐 테이프 띠. 끝을 밖으로 남긴다};
+\draw[white,line width=1.3pt] (101,-39.88)--(79.13,-37.69);\draw[berry,line width=.5pt] (101,-39.88)--(79.13,-37.69);\filldraw[fill=berry,draw=white,line width=.4pt] (79.13,-37.69) circle (.85);\node[anchor=west,inner sep=.7mm,text width=26mm,align=left,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (101,-39.88) {볼록한 끝(+)};
+\end{tikzpicture}}
+%@ end
+\Do{셀 밑에 비닐 테이프를 띠처럼 깔고 \textbf{납작한 끝(−)을 용수철 쪽}으로 밀어 넣은 다음 눌러 끼운다.}
+\StepCheck{테이프 끝이 밖에 남아 있다. 셀을 뺄 때 이 띠를 당긴다. 금속 도구로 파내면 합선될 수 있다.}
+\end{step}
+\begin{step}{뚜껑 닫고 볼트 1개}
+%@ fig step_lid|lid,bolt,key|slot>혀가 걸리는 쪽|tongue<뚜껑의 혀를 먼저|bolt>M3 × 10
+\begin{tikzpicture}[x=1mm,y=1mm]
+\draw[partline,line width=.6pt,rounded corners=1mm] (0,0) rectangle (46.69,8);
+\node[inner sep=0] at (8,4) {\includegraphics[width=13mm,height=5.85mm]{figures/icon_lid.jpg}};
+\node[anchor=west,inner sep=0,font=\bfseries] at (15.5,4) {×1};
+\node[inner sep=0] at (23.34,4) {\includegraphics[width=2.69mm,height=6mm]{figures/icon_bolt.jpg}};
+\node[anchor=west,inner sep=0,font=\bfseries] at (25.69,4) {×1};
+\node[inner sep=0] at (38.69,4) {\includegraphics[width=13mm,height=4.98mm]{figures/icon_key.jpg}};
+\node[anchor=west,inner sep=0,font=\bfseries] at (46.19,4) {};
+\end{tikzpicture}\par
+\StepPic{\begin{tikzpicture}[x=1mm,y=1mm,font=\small]
+\path[use as bounding box] (0,0) rectangle (128,-58);
+\node[inner sep=0] at (64,-29) {\includegraphics[width=49.95mm,height=58mm]{figures/step_lid.jpg}};
+\draw[white,line width=1.3pt] (27,-35.41)--(62.24,-35.41);\draw[berry,line width=.5pt] (27,-35.41)--(62.24,-35.41);\filldraw[fill=berry,draw=white,line width=.4pt] (62.24,-35.41) circle (.85);\node[anchor=east,inner sep=.7mm,text width=26mm,align=right,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (27,-35.41) {뚜껑의 혀를 먼저};
+\draw[white,line width=1.3pt] (101,-23.92)--(62.1,-23.92);\draw[berry,line width=.5pt] (101,-23.92)--(62.1,-23.92);\filldraw[fill=berry,draw=white,line width=.4pt] (62.1,-23.92) circle (.85);\node[anchor=west,inner sep=.7mm,text width=26mm,align=left,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (101,-23.92) {혀가 걸리는 쪽};
+\draw[white,line width=1.3pt] (101,-53.09)--(66.04,-53.09);\draw[berry,line width=.5pt] (101,-53.09)--(66.04,-53.09);\filldraw[fill=berry,draw=white,line width=.4pt] (66.04,-53.09) circle (.85);\node[anchor=west,inner sep=.7mm,text width=26mm,align=left,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (101,-53.09) {M3 × 10};
+\end{tikzpicture}}
+%@ end
+\Do{테이프 끝을 접어 넣고 뚜껑의 혀를 먼저 걸어 닫은 뒤 볼트를 조인다.}
+\end{step}
+\begin{step}{USB를 한 번 꽂고 켜기}\label{e:7}
+%@ fig step_done||usb<USB-C|lamp>충전 표시등. 빨강은 충전 중, 초록은 완료|on<스위치
+\StepPic{\begin{tikzpicture}[x=1mm,y=1mm,font=\small]
+\path[use as bounding box] (0,0) rectangle (128,-58);
+\node[inner sep=0] at (64,-29) {\includegraphics[width=25.18mm,height=58mm]{figures/step_done.jpg}};
+\draw[white,line width=1.3pt] (27,-31.2)--(55.01,-32.85);\draw[berry,line width=.5pt] (27,-31.2)--(55.01,-32.85);\filldraw[fill=berry,draw=white,line width=.4pt] (55.01,-32.85) circle (.85);\node[anchor=east,inner sep=.7mm,text width=26mm,align=right,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (27,-31.2) {스위치};
+\draw[white,line width=1.3pt] (27,-37.07)--(59.94,-35.43);\draw[berry,line width=.5pt] (27,-37.07)--(59.94,-35.43);\filldraw[fill=berry,draw=white,line width=.4pt] (59.94,-35.43) circle (.85);\node[anchor=east,inner sep=.7mm,text width=26mm,align=right,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (27,-37.07) {USB-C};
+\draw[white,line width=1.3pt] (101,-35.12)--(62.21,-35.12);\draw[berry,line width=.5pt] (101,-35.12)--(62.21,-35.12);\filldraw[fill=berry,draw=white,line width=.4pt] (62.21,-35.12) circle (.85);\node[anchor=west,inner sep=.7mm,text width=26mm,align=left,fill=white,fill opacity=.82,text opacity=1,rounded corners=.6mm] at (101,-35.12) {충전 표시등. 빨강은 충전 중, 초록은 완료};
+\end{tikzpicture}}
+%@ end
+\Do{USB를 한 번 꽂았다 빼고 스위치를 켠다. 새 셀을 넣은 직후에는 보호 칩이 전원을 막고 있을 때가 있는데 USB를 꽂으면 풀린다.}
+\StepCheck{USB를 뽑아도 불이 들어오고, 따로 뽑은 QR 꼬리표를 휴대폰으로 찍으면 조종 페이지가 열린다.}
+\Warn{첫 충전은 딱딱한 바닥에서 하고 끝날 때까지 지켜본다.}
+\end{step}
+
+% =====================================================================
+\plainhead{날개 바꾸기와 막힐 때}
+\textbf{USB를 뽑고, 스위치를 끄고, 바닥 뚜껑을 열어 셀을 뺀다.} 별 덮개의 앞뒤를 벌려 떼고 꼭대기 캡을 위로 뺀 다음, 날개의 발 바로 위를 잡고 똑바로 뽑는다. 좌우로 흔들면 핀이 휜다. 눈언덕과 금테는 풀지 않는다. 스위치 판과 버튼 판, 이름판은 판의 짧은 쪽 끝과 금테 사이에 얇은 플라스틱을 넣어 들어 올린다. 다 만든 뒤에 불이 안 켜지거나 충전이 안 되면 설계 문서의 “안 될 때”를 본다.
+
+\begin{doctable}{조립할 때 생기는 문제}{L{124bp}Y}
+\hd{증상} & \hd{볼 것} \\\HR
+눈언덕이 끝까지 안 내려간다 & 중심 기둥이 돌아갔다. 기둥 볼트를 반 바퀴 풀고 눈언덕을 씌운 채로 다시 조인다 \\\RK
+금테가 안 내려간다 & USB-C와 구멍이 어긋났거나 보드가 덜 내려갔다. 보드 밑에 선이 끼었는지 본다 \\\RR
+손잡이가 안 움직인다 & ON/OFF 판을 빼고 손잡이를 뺀다. 구멍 속 레버를 왼쪽 끝으로 민 뒤 갈래를 레버에 다시 씌운다 \\\RR
+버튼이 눌린 채로 있다 & 판이 비뚤게 꽂혔다. 양 끝을 눌러서 바로잡는다. 판 둘레의 좁은 틈에 출력할 때 생긴 실이 남아 있으면 칼로 뗀다 \\\RR
+버튼을 눌러도 반응이 없다 & 딸깍 소리가 나면 버튼 판은 맞게 끼운 것이다. 전원 스위치와 펌웨어를 본다 \\\RR
+날개 하나가 안 켜진다 & 끝까지 다시 꽂는다. 그래도 안 되면 다른 자리에 꽂아 본다. 거기서 켜지면 소켓이 문제이다 \\\RR
+캡이 안 들어간다 & 높이가 다른 날개가 있다. 덜 꽂힌 날개를 끝까지 누른다 \\\RR
+\end{doctable}
+
+\end{document}

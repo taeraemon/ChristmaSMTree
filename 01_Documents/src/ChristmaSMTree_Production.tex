@@ -1,0 +1,245 @@
+% =====================================================================
+% CSM-PR-001  ChristmaSMTree 제작 자료
+% 글은 이 파일에서 고치고, 양식은 devdoc.cls와 csmt.sty에서 고친다.
+% 빌드: python 01_Documents/src/scripts/doc.py  (표, 비용, 그림 이름표를 지금 파일에 맞게 채우고 01_Documents에 PDF를 만든다)
+% '%@ 종류' 줄과 '%@ end' 줄 사이는 doc.py가 다시 쓴다.
+% =====================================================================
+\documentclass{devdoc}
+\usepackage{csmt}
+
+\DocId{CSM-PR-001}
+\DocTitle{ChristmaSMTree 제작 자료}
+\DocSubtitle{비용, 주문, 부품, 출력}
+\DocOrg{ChristmaSMTree}
+\DocClass{Public}
+\DocDate{Jan 02, 2027}
+
+\begin{document}
+%@ nums
+\def\Songs{18}
+\def\WonAll{약 45만 원}
+\def\WonOne{약 9만 원}
+\def\UsdBoards{310}
+\def\BaseTypes{33}
+\def\BaseFree{23}
+\def\PartsAll{946}
+%@ end
+
+\titleblock
+
+% =====================================================================
+\chapter{비용}
+5세트에 \WonAll{}, 세트당 \WonOne{}이다. 보드값은 2026-12-05에 주문 파일을 올려 받은 견적이고, 1달러는 그날 환율에 카드 수수료를 더해 1,350원으로 계산했다. 날개를 양면으로 조립하는 세팅비와 스텐실 68달러는 몇 세트를 만들어도 똑같이 든다.
+
+\begin{doctable}{보드값 (JLCPCB, 5세트)\label{t:boards}}{L{80bp}YR{46bp}}
+\hd{항목} & \hd{내용} & \hd{달러} \\\HR
+%@ cost_boards
+날개 PCB & 202 × 174 mm 5판, 무연 HASL, 제조 파일 확인 1.05 & 23.95 \\\RK
+날개 조립 & 양면 세팅 51.5 + 스텐실 16.5 + 납땜 12,720곳 21.8 + 부품 4종 수수료 6.2 + 배치 확인, 포장 1.0 & 97.05 \\\RR
+날개 부품 & 꼬마전구 1,680개 38.1, 오너먼트 LED 420개 13.2, 커패시터 2,100개 3.4, 핀헤더 30개 1.7, 나머지 0.3 & 56.74 \\\RR
+받침 PCB & 99 × 86 mm 5장, 무연 HASL, 제조 파일 확인 1.05 & 6.35 \\\RR
+받침 조립 & 세팅 8.2 + 스텐실 1.6 + 납땜 1,555곳 3.0 + 부품 수수료 30.9(33종 가운데 10종) + 배치 확인, 질소 납땜 1.4 & 45.08 \\\RR
+받침 부품 & ESP32 5개 15.2, 소켓 30개 4.3, 랜턴 LED 60개 3.8, 나머지 11.7 & 35.08 \\\RR\TR
+LED 굽기 & 심사가 끝난 뒤 따로 청구 & 7.94 \\\RR
+소계 & 견적 화면에는 날개 177.74, 받침 86.52 & 272.20 \\\RR
+배송 & UPS. 두 주문을 합쳐 2.9 kg. S.F는 20, FedEx는 28, DHL은 63달러 & 9.80 \\\RR
+부가세 10\% & 150달러를 넘어서 붙는다. 품목에 따라 관세 8\%가 더 붙을 수 있다 & 28.20 \\\RK\TR
+\textbf{합계} &  & \textbf{310} \\\RR
+%@ end
+\end{doctable}
+
+\begin{doctable}{따로 산 것 (5세트)}{L{108bp}R{28bp}YL{37bp}R{46bp}}
+\hd{품목} & \hd{수량} & \hd{내용} & \hd{근거} & \hd{원} \\\HR
+%@ cost_buy
+18650 한 칸 홀더 (점퍼핀) & 5 & 디바이스마트 VLT-BH066. 개당 990원, 배송 2,700원. 크기 75.6 × 21.1 × 18.4 mm, 전선 15 cm & 판매가 & 7,650 \\\RK
+18650 셀 & 5 & 보호 회로가 없는 65 mm짜리 & 있는 것 & 0 \\\RR
+M3 × 10 렌치볼트 & 45 & 한 세트에 9개(금테 4, 기둥 1, 받침단 3, 배터리 뚜껑 1). 머리 지름 5.5 mm, 육각렌치 2.5 mm & 있는 것 & 0 \\\RR
+투명 접착제 & 1 & B-7000 같은 것. 배터리 핀과 헐거운 출력물에 & 어림 & 4,000 \\\RR
+PLA & 1 & 약 1 kg & 어림 & 20,000 \\\RR\TR
+\textbf{합계} &  &  &  & \textbf{31,650} \\\RR\TR
+고무발 & 30 & 선택. 지름 10 mm 이하 & 어림 & (3,000) \\\RK
+USB-C 어댑터 & 5 & 선택. 5 V 2 A 이상. 휴대폰 충전기로도 된다 & 어림 & (35,000) \\\RR
+%@ end
+\end{doctable}
+
+% =====================================================================
+\chapter{JLCPCB 주문}
+\url{https://cart.jlcpcb.com/quote}에서 날개와 받침의 견적을 따로 내고 장바구니에 담아 한꺼번에 결제한다. 주문 파일은 \texttt{02\_Hardware/\allowbreak Electrical} 아래 \texttt{Tree/fab}와 \texttt{Base/fab}에 있다. 표 \ref{t:order}의 굵은 글씨가 기본값에서 바꾼 것이다. Economic과 Standard의 차이는 \href{https://jlcpcb.com/capabilities/pcb-assembly-capabilities}{조립 사양}, 값은 \href{https://jlcpcb.com/help/article/pcb-assembly-price}{조립 요금}에 있다.
+
+\begin{doctable}{주문 설정\label{t:order}}{L{112bp}YL{142bp}}
+\hd{항목} & \hd{날개} & \hd{받침} \\\HR\endhead
+Add gerber file & \texttt{Tree\_gerber.zip}(업로드 1–2분) & \texttt{Base\_gerber.zip} \\\RK
+PCB Qty, Different Design & 5, 1 & 5, 1 \\\RR
+Delivery Format & \textbf{Panel by Customer}. Panel Format은 \textbf{Column 6, Row 1} & Single PCB \\\RR
+Surface Finish & \textbf{LeadFree HASL}(기본값 OSP) & \textbf{LeadFree HASL} \\\RR
+Confirm Production file & \textbf{Yes}. 팝업에서 \textbf{Do not confirm automatically}에 체크 & 같음 \\\RR
+PCB Assembly & \textbf{켠다} & \textbf{켠다} \\\RR
+PCBA Type, Side, Qty & \textbf{Standard}, \textbf{Both Sides}, 5 & Economic, Top Side, 5 \\\RR
+틀과 작업 구멍 & Edge Rails/Fiducials: \textbf{Added by Customer} & Tooling holes: \textbf{Added by Customer} \\\RR
+Confirm Parts Placement & \textbf{Yes}. \textbf{Do not confirm automatically}에 체크 & 같음 \\\RR
+Advanced Options의 Bake Components & \textbf{Yes}. 창에 \texttt{Please bake the RGB LEDs: C41413181 and C51933368.} & 선택 불가 \\\RR
+Advanced Options의 Assembly remark & \textbf{Yes}. 표 \ref{t:remark}의 문구 & 같음 \\\RR
+NEXT 두 번, BOM과 CPL & \textbf{Complete File, just proceed with my own files}를 고르고 \texttt{Tree\_BOM.csv}, \texttt{Tree\_CPL.csv} & \texttt{Base\_BOM.csv}, \texttt{Base\_CPL.csv} \\\RR
+부품 화면 & 4종 모두 체크 & 33종 모두 체크 \\\RR
+Product Description & Reserch/Education/DIY 아래의 DIY Hobby Circuit Board & 같음 \\\RK\TR
+예상 견적 & 177.74달러, 2.16 kg & 86.52달러, 0.76 kg \\\RR
+\end{doctable}
+
+\begin{doctable}{Assembly remark에 넣는 문구\label{t:remark}}{L{34bp}Y}
+\hd{보드} & \hd{문구} \\\HR
+날개 & \ttfamily\footnotesize LED POLARITY: a white silkscreen dot marks the polarity side of each LED, on both sides. C41413181: the side with the green mark is next to the dot. C51933368: the cut corner (pin 3, GND) is next to the dot. No dot (no space), place by CPL: D35, D56, D105, D126, D175, D196, D245, D266, D315, D336, D385, D406. Please check the first panel against the dots. J1-J6: the header pins overhang the board edge by 6 mm on purpose. \\\RR
+받침 & \ttfamily\footnotesize LED POLARITY: D3-D14 (C5378731) are reverse-mount LEDs: the lens goes down into the board hole and shines to the bottom side. The cut-corner lead (pin 3, GND) is next to the white dot. J1, U4, SW1, SW2 and SW3 sit at the board edge on purpose. The opening of J2 faces the square hole. Please solder the four shell tabs of J1. \\\RR
+\end{doctable}
+
+\begin{itemize}
+\item 주문할 때마다 파일을 새로 올린다. Projects의 Quotes에 저장한 견적을 열면 조립 종류가 초기화되고 작은 LED 줄의 체크가 풀려서, LED 1,680개가 빠진 채 온다.
+\item 배송은 기본인 DHL을 UPS로 바꾼다. 50달러 넘게 차이 난다. 금액이 150달러를 넘어서 개인통관고유부호를 넣는다. 받기까지 12--17일이다.
+\item \href{https://jlcpcb.com/help/article/common-pcba-after-sales-issues-and-faq}{LED를 굽지(Bake Components) 않으면 습기로 죽어도 보상이 없다}. 지그값 16달러가 심사에서 붙을 수 있다. 날개를 낱장으로 떼는 Depanel은 깨질 수 있어서 고르지 않았다.
+\end{itemize}
+
+\section{결제한 다음}
+제작 파일과 부품 배치를 확인해 달라는 메일이 따로 온다. Order History에서 승인해야 제작이 시작된다. 제작 파일은 없던 구멍이나 틀이 생기지 않았는지 보고, 배치는 아래를 본다.
+
+\begin{itemize}
+\item 받침: ESP32의 안테나, USB-C 입구, 배터리 소켓(J2)의 금색 다리가 보드 바깥쪽에 있다. J2의 입구는 네모 구멍 쪽이다.
+\item 받침: U1, U2, U3, U5, Q7은 1번 핀의 점이 보드의 세모와 같은 쪽이고, D1, D15, D17은 줄무늬가 설계 문서의 받침 보드 그림과 같은 쪽이다.
+\item 받침: D3--D14가 구멍에 들어가서 흰 뒷면이 위로 보인다.
+\item 날개: 핀헤더의 핀이 보드 아래로 나와 있고, LED 방향이 흰 점과 맞고, 여섯 장이 똑같다.
+\end{itemize}
+
+JLCPCB 도면을 주문 좌표에 올리면 패드가 날개에서 0.07 mm, 받침의 충전 칩에서 0.43 mm까지 어긋나 보인다. 도면마다 패드 길이가 달라서이다.
+
+\begin{csfig}{납품 형태와 날개 확대}{f:panel}
+\panel{119mm}{%
+%@ pic panels|72|19|top>받침 보드, 윗면|bottom>같은 보드, 아랫면|tree<날개 판. 한 판이 트리 한 그루
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\node[anchor=north west,inner sep=0] at (0,0) {\includegraphics[width=72mm]{figures/panels.jpg}};
+\draw[berry!80,line width=.35pt] (-3,-14.39)--(25.13,-14.39);\fill[berry] (25.13,-14.39) circle (.65);\node[anchor=east,inner sep=.6mm,text width=19mm,align=right] at (-3,-14.39) {날개 판. 한 판이 트리 한 그루};
+\draw[berry!80,line width=.35pt] (75,-6.59)--(57.07,-6.59);\fill[berry] (57.07,-6.59) circle (.65);\node[anchor=west,inner sep=.6mm,text width=19mm,align=left] at (75,-6.59) {받침 보드, 윗면};
+\draw[berry!80,line width=.35pt] (75,-21.78)--(58.69,-21.78);\fill[berry] (58.69,-21.78) circle (.65);\node[anchor=west,inner sep=.6mm,text width=19mm,align=left] at (75,-21.78) {같은 보드, 아랫면};
+\end{tikzpicture}
+%@ end
+}{날개 판과 받침 보드}\hfill
+\panel{54mm}{\includegraphics[width=52mm]{figures/wing_close.jpg}}{날개 앞면의 LED, 흰 점, 핀헤더}
+\end{csfig}
+
+% =====================================================================
+\chapter{부품}
+데이터시트는 \texttt{jlcpcb.com/partdetail/}LCSC 번호의 페이지에 있다. 표에 없는 저항과 커패시터는 \code{Base\_BOM.csv}에 있다. 2026-12-05에 날개 소켓(C55218895) 재고가 738개였다. 품절이면 C48641754로 바꾼다.
+
+\begin{doctable}{부품 목록}{L{42bp}L{130bp}L{104bp}R{36bp}Y}
+\hd{보드} & \hd{부품} & \hd{LCSC} & \hd{1세트} & \hd{쓰는 곳} \\\HR\endhead
+날개 & XL-0807RGBC-2812B-S & C41413181 & 336 & 꼬마전구. 한 색에 5 mA \\\RK
+날개 & GL5050RGB01H-W & C51933368 & 84 & 오너먼트. 한 색에 11.5 mA \\\RR
+날개 & KH-2.54PH-1X4P-L13.5-WT & C20610213 & 6 & J1 핀헤더 \\\RR
+날개, 받침 & 100 nF 0402 & C1525 & 420 + 16 & LED마다 하나씩 \\\RR
+받침 & PM2.54-1x4PLT-H8.5-R & C55218895 & 6 & J3–J8 소켓 \\\RR
+받침 & SK6812MINI-EA & C5378731 & 12 & 랜턴. 한 색에 12 mA \\\RR
+받침 & ESP32-C3-WROOM-02-N4 & C2934560 & 1 & U4 MCU \\\RR
+받침 & TP4056-42-ESOP8 & C16581 & 1 & U1 충전기 \\\RR
+받침 & DW01A / HJ8205 & C351410 / C20069150 & 1, 1 & U2 배터리 보호 칩, Q7 스위치 \\\RR
+받침 & AP2112K-3.3 & C51118 & 1 & U3 3.3 V \\\RR
+받침 & SRV05-4A / SMF6.0A & C20615829 / C19077499 & 1, 1 & U5 USB 정전기 보호, D17 서지 보호 \\\RR
+받침 & AO3401A & C15127 & 3 & Q1 역삽입 보호, Q2 배터리 전원 전환, Q3 LED 전원 \\\RR
+받침 & AO3400A / BSS138 & C20917 / C7420339 & 3, 1 & Q4 LED 전원, Q6 버저, Q8 역삽입 검출, Q5 랜턴 신호 \\\RR
+받침 & SS34 / 1N4148W & C8678 / C81598 & 1, 1 & D1 USB, D15 버저 \\\RR
+받침 & MLT-8530 & C94599 & 1 & BZ1 버저 \\\RR
+받침 & TYPE-C-31-M-12 & C165948 & 1 & J1 USB-C \\\RR
+받침 & HX PM2.54-1x4P WT & C46061768 & 1 & J2 배터리 소켓. 옆으로 꽂는다 \\\RR
+받침 & MSK12C02-HB / TSA002A3512A02 & C431541 / C2888932 & 1, 2 & SW1 전원, SW2·SW3 버튼 \\\RR
+받침 & 10 µF 0805 & C15850 & 9 & 전원별 \\\RK
+받침 & LED 빨강 / 초록 & C2286 / C2297 & 1, 1 & D2 충전 중, D16 충전 완료 \\\RR
+\end{doctable}
+
+날개 소켓은 몸통이 8.5 mm인데 공개된 도면이 없어서, 같은 제품군 도면을 보고 다리까지 8.8 mm로 잡았다. 받침의 소켓은 다리가 나오는 쪽이 제품마다 달라서 양쪽에 패드를 만들었다.
+
+LED마다 극성 쪽에 흰 점을 찍었다. 전에 만든 보드에서 LED 하나가 거꾸로 붙어 온 적이 있다. 날개의 D35와 D56은 점을 찍을 자리가 없었다. 날개 판의 다리를 끊으면 0.2--0.3 mm 자국이 남지만 기둥의 홈에는 들어간다. 데이터선은 다리에서 0.8 mm 넘게 떨어뜨렸다.
+
+배터리 홀더(\href{https://www.devicemart.co.kr/goods/view?no=15959748}{디바이스마트 Voltly VLT-BH066}, 2026-12-05에 990원, 배송 2,700원)는 납땜이 없게 점퍼핀이 달린 것을 샀다. 보드에 바로 붙이면 셀이 랜턴 빛을 가려서 받침단 아래에 두었다.
+
+% =====================================================================
+\chapter{3D 출력}
+P1S 0.4 노즐, PLA, 0.16 mm로 뽑는다. 베드는 Textured PEI 55도이고 서포트는 별 덮개에만 들어간다. 그림 창과 이름판은 도중에 필라멘트를 바꿔 두 색으로 뽑는데 바꾸는 높이(0.52 mm, 0.84 mm)는 3mf에 들어 있다. 3mf는 \code{plates.py}가 만들고 저장소에는 올리지 않는다. 3mf를 열면 필라멘트 색부터 AMS에 맞춘다. 낱개로 뽑을 때는 \code{02\_Hardware/Mechanical/print}의 STL을 쓰고, 눈언덕은 넓은 밑면을, 꼬리표는 QR이 있는 앞면을 바닥에 댄다.
+
+\begin{doctable}{5세트 출력판 (\texttt{print/plates\_5sets})}{L{78bp}L{58bp}R{52bp}R{36bp}Y}
+\hd{파일} & \hd{색} & \hd{시간} & \hd{무게} & \hd{들어 있는 것} \\\HR
+%@ plates 5
+\texttt{1\_red\_a} & 빨강 & 6시간 53분 & 147 g & 화분 틀 4, 루돌프 코 5, 선물(빨강) 10 \\\RK
+\texttt{1\_red\_b} & 빨강 & 1시간 38분 & 35 g & 화분 틀 \\\RR
+\texttt{2\_white\_a} & 흰색 & 6시간 38분 & 192 g & 받침단 4, 배터리 뚜껑 2, 중심 기둥 3 \\\RR
+\texttt{2\_white\_b} & 흰색 & 7시간 26분 & 183 g & 받침단, 눈언덕 3, 배터리 뚜껑 2, 중심 기둥 3 \\\RR
+\texttt{2\_white\_c} & 흰색 & 5시간 19분 & 130 g & 눈언덕 2, 반사통 2, 배터리 뚜껑, 중심 기둥, 선물(흰색) 8 \\\RR
+\texttt{2\_white\_d} & 흰색 & 1시간 47분 & 56 g & 반사통 3, 선물(흰색) 2 \\\RR
+\texttt{3\_gold\_a} & 금색 & 2시간 57분 & 80 g & 금테 3, 구슬, C타입 속통 4 \\\RR
+\texttt{3\_gold\_b} & 금색 & 3시간 41분 & 78 g & 금테 2, 구슬 31, 스위치 손잡이 7, 꼭대기 캡 7, 선물(금색) 10, C타입 속통 \\\RR
+\texttt{4\_windows\_a} & 흰색 → 검정 & 1시간 48분 & 41 g & 그림 창 12, QR 꼬리표 5 \\\RR
+\texttt{4\_windows\_b} & 흰색 → 검정 & 1시간 23분 & 28 g & 그림 창 18 \\\RR
+\texttt{5\_nameplates} & 빨강 → 금색 & 1시간 36분 & 28 g & 이름판 15, MODE/EFFECT 판 5, ON/OFF 판 5, C타입 앞판 5 \\\RR
+\texttt{6\_star} & 흰색 & 3시간 52분 & 47 g & 별 덮개 반쪽 10, 딸깍 핀 24 \\\RK\TR
+\textbf{합계} & 12판 & \textbf{44시간 58분} & \textbf{1046 g} &  \\\RR
+%@ end
+\end{doctable}
+
+\begin{doctable}{1세트 출력판 (\texttt{print/plates})}{L{78bp}L{58bp}R{52bp}R{36bp}Y}
+\hd{파일} & \hd{색} & \hd{시간} & \hd{무게} & \hd{들어 있는 것} \\\HR
+%@ plates 1
+\texttt{1\_red} & 빨강 & 1시간 45분 & 36 g & 화분 틀, 루돌프 코, 선물(빨강) 2 \\\RK
+\texttt{2\_white} & 흰색 & 4시간 27분 & 114 g & 받침단, 눈언덕, 반사통, 배터리 뚜껑, 중심 기둥 2, 선물(흰색) 2 \\\RR
+\texttt{3\_gold} & 금색 & 1시간 23분 & 32 g & 금테, 구슬 7, 스위치 손잡이 2, 꼭대기 캡 2, 선물(금색) 2, C타입 속통 \\\RR
+\texttt{4\_windows} & 흰색 → 검정 & 40분 & 14 g & 그림 창 6, QR 꼬리표 \\\RR
+\texttt{5\_nameplates} & 빨강 → 금색 & 23분 & 6 g & 이름판 3, MODE/EFFECT 판, ON/OFF 판, C타입 앞판 \\\RR
+\texttt{6\_star} & 흰색 & 43분 & 9 g & 별 덮개 반쪽 2, 딸깍 핀 6 \\\RK\TR
+\textbf{합계} & 6판 & \textbf{9시간 20분} & \textbf{213 g} &  \\\RR
+%@ end
+\end{doctable}
+
+전원 손잡이와 버튼은 KiCad 모델의 치수가 실물과 달라서 안 맞았었다. 눈언덕처럼 얇은 조각은 세워 뽑으면 휜다. 속통을 앞판에 붙여 만들면 바닥이 허공에 찍혀서 따로 뽑는다. 날개(두께 1.6 mm)가 들어가는 기둥의 홈은 1.86 mm이고, 버튼 판의 팔과 버튼 사이는 0.33 mm, 스위치 손잡이의 갈래가 레버를 무는 깊이는 1 mm이다.
+
+% =====================================================================
+\chapter{사인과 카드}
+사인은 여섯 군데이고 글꼴은 Brush Script이다. 선물할 때는 그림 \ref{f:card}의 카드를 같이 넣는다.
+
+\begin{csfig}{사인 위치}{f:sign}
+\panel[t]{28mm}{\includegraphics[width=28mm,height=20mm,keepaspectratio]{figures/sign_front.jpg}}{날개 앞면. 폭 11 mm}\hfill
+\panel[t]{28mm}{\includegraphics[width=28mm,height=20mm,keepaspectratio]{figures/sign_back.jpg}}{날개 뒷면}\hfill
+\panel[t]{28mm}{\includegraphics[width=28mm,height=20mm,keepaspectratio]{figures/sign_base.jpg}}{받침 보드 아랫면. 폭 46 mm}\hfill
+\panel[t]{28mm}{\includegraphics[width=28mm,height=20mm,keepaspectratio]{figures/sign_plate.jpg}}{순록 창 위의 이름판}\hfill
+\panel[t]{28mm}{\includegraphics[width=28mm,height=20mm,keepaspectratio]{figures/sign_plinth.jpg}}{받침단 뒷벽. 깊이 0.7 mm}\hfill
+\panel[t]{28mm}{\includegraphics[width=28mm,height=20mm,keepaspectratio]{figures/sign_lid.jpg}}{배터리 뚜껑. \textit{Taeraemon 2026}, 깊이 0.5 mm}
+\end{csfig}
+
+\begin{csfig}{선물할 때 같이 넣는 카드}{f:card}
+\begin{tikzpicture}
+\node[draw=tree,line width=1.2pt,rounded corners=2mm,inner sep=4mm,text width=150mm,align=left,font=\small] (c) {%
+{\Large\bfseries Christma\textcolor{berry}{S}\textcolor{tree}{MT}ree}\hfill{\color{gray}메리 크리스마스! Taeraemon}\\[2mm]
+\textbf{켜기} \; 금테의 스위치를 ON 쪽으로 밀어 주세요. MODE를 누르면 효과가, EFFECT를 누르면 밝기가 바뀌어요. EFFECT를 길게 누르면 캐럴이 나와요.\\[.8mm]
+\textbf{휴대폰} \; Wi-Fi \texttt{ChristmaSMTree}, 비밀번호 \texttt{merryxmas}\\[.8mm]
+\textbf{충전} \; 휴대폰 충전기(5 V 2 A)와 USB-C 케이블로 하면 돼요. 빨간불은 충전 중, 초록불은 다 된 거예요. 자는 동안에는 충전하지 말고, 이불 위 말고 딱딱한 바닥에 놓아 주세요. 아주 추운 곳이나 뜨거운 차 안에서도 하지 마세요. 12시간이 지나도 빨간불이거나 바닥이 뜨거우면 뽑고 저한테 알려 주세요.\\[.8mm]
+\textbf{조심} \; 작은 구슬이 있어서 아기나 강아지, 고양이가 닿지 않는 곳에 놓아 주세요. 촛불, 난로, 햇볕, 물을 피하고 금속 장식은 걸지 마세요.\\[.8mm]
+\textbf{떨어뜨리거나 젖었을 때} \; 충전기를 뽑고 스위치를 끈 다음, 2.5 mm 육각렌치로 바닥 뚜껑을 열어서 배터리를 빼 주세요. 쉭 소리나 냄새, 연기가 나면 만지지 말고 떨어져서 119에 전화하세요.\\[.8mm]
+\textbf{크리스마스가 지나면} \; 반쯤 충전해서 끄고, 배터리는 빼서 양 끝에 테이프를 붙여 두세요.};
+\draw[dashed,black!35] ([xshift=-2mm,yshift=2mm]c.north west) rectangle ([xshift=2mm,yshift=-2mm]c.south east);
+\end{tikzpicture}
+\end{csfig}
+
+% =====================================================================
+\chapter{스크립트}
+나무 모양과 LED 위치, 랜턴 그림, 캐럴 악보, 사인은 표의 위 네 파일에 있고 보드와 출력물, 펌웨어 데이터는 여기서 만들어진다. 폴더가 다른 스크립트끼리는 \code{03\_Software/tools/paths.py}로 import한다.
+
+\begin{doctable}{스크립트}{L{210bp}Y}
+\hd{파일} & \hd{하는 일} \\\HR
+\texttt{02\_Hardware/Electrical/scripts/geometry.py} & 나무 모양과 LED 위치 \\\RR
+\texttt{02\_Hardware/Mechanical/scripts/lantern.py} & 랜턴 그림 \\\RR
+\texttt{03\_Software/tools/songs.py} & 캐럴 악보 \\\RR
+\texttt{02\_Hardware/Electrical/scripts/sign.py} & 사인 \\\RR
+\texttt{02\_Hardware/Electrical/scripts/cost.py} & 지금 가격으로 \texttt{cost.json}을 다시 계산한다 \\\RR
+\texttt{01\_Documents/src/scripts/doc.py} & 문서의 표와 그림 이름표를 채우고 PDF를 만든다 \\\RR
+\texttt{03\_Software/tools/build\_all.py} & 회로도부터 주문 파일, 비용까지 다시 만들고 검사한다(약 15분). KiCad에서 손으로 고친 것은 지워진다. \texttt{-{}-plates}는 출력판, \texttt{-{}-pictures}는 그림까지 만든다 \\
+\end{doctable}
+
+\chapter{회로도}\label{s:sch}
+받침 보드의 회로도이다.
+\begin{center}
+\includegraphics[trim=10mm 74mm 184mm 10mm,clip,angle=90,width=\linewidth,height=.74\textheight,keepaspectratio]{figures/schematic_base.pdf}
+\end{center}
+\end{document}

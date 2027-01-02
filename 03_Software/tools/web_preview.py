@@ -22,7 +22,7 @@ FXN = re.findall(r'"([^"]*)"', re.search(r"NAMES\[[^]]*\] = \{(.*?)\};", text("s
 SONGS = [(n, float(s)) for n, s in re.findall(r'\{"([^"]*)", SCORE\d+, \d+, ([\d.]+)f', text("songs.h"))][:int(re.search(r"SONGS = (\d+)", text("songs.h")).group(1))]
 SCORES = [[[int(ms), int(p), int(v) & 127, int(v) >> 7] for ms, p, v in re.findall(r"\{(\d+),(\d+),(\d+)\}", body)] for body in re.findall(r"SCORE\d+\[\] = \{(.*?)\};", text("songs.h"))]
 # 버저 흉내는 미리보기(preview_template.html)의 것을 가져다 쓴다. 페이지가 받는 /api 대답을 엿보고 곡과 소리 크기를 따라간다(크기는 PC에서 들리게 비례로 했다. 트리의 곡선과 다르다)
-BUZZ = re.search(r"^const hits = .*?(?=^const hush)", (Path(__file__).resolve().parents[2] / "01_Documents/scripts/preview_template.html").read_text(encoding="utf8"), re.S | re.M).group(0)
+BUZZ = re.search(r"^const hits = .*?(?=^const hush)", (Path(__file__).resolve().parents[2] / "01_Documents/src/scripts/preview_template.html").read_text(encoding="utf8"), re.S | re.M).group(0)
 SOUND = """<script>(async()=>{const FS=32000,bufs={},G={songs:await(await fetch("/__songs")).json()};let ac,node,vol,now=-1;
 """ + BUZZ + """
 addEventListener("pointerdown",()=>{if(!ac){ac=new AudioContext({sampleRate:FS});vol=ac.createGain();vol.connect(ac.destination)}ac.resume()},true);

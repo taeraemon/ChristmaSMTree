@@ -29,7 +29,7 @@ _autosave-*
 *.xdv
 
 # Document fonts (Aptos, NanumSquare, Jost): local only
-01_Documents/fonts/
+01_Documents/src/fonts/
 
 # Bambu Studio plates: made by 02_Hardware/Mechanical/scripts/plates.py
 *.3mf
