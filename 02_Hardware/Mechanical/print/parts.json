@@ -1,0 +1,302 @@
+{
+ "pot": {
+  "color": "red",
+  "count": 1,
+  "cm3": 31.09,
+  "size": [
+   107.4,
+   93.0,
+   35.9
+  ]
+ },
+ "liner": {
+  "color": "white",
+  "count": 1,
+  "cm3": 16.63,
+  "size": [
+   91.1,
+   83.1,
+   33.4
+  ]
+ },
+ "rim": {
+  "color": "gold",
+  "count": 1,
+  "cm3": 27.85,
+  "size": [
+   113.6,
+   98.4,
+   18.5
+  ]
+ },
+ "plinth": {
+  "color": "white",
+  "count": 1,
+  "cm3": 38.29,
+  "size": [
+   109.7,
+   95.0,
+   24.0
+  ]
+ },
+ "lid": {
+  "color": "white",
+  "count": 1,
+  "cm3": 4.22,
+  "size": [
+   73.6,
+   36.2,
+   5.6
+  ]
+ },
+ "core": {
+  "color": "white",
+  "count": 1,
+  "cm3": 3.6,
+  "size": [
+   15.1,
+   17.4,
+   73.4
+  ]
+ },
+ "snow": {
+  "color": "white",
+  "count": 1,
+  "cm3": 56.9,
+  "size": [
+   103.6,
+   91.9,
+   18.1
+  ]
+ },
+ "usb_cup": {
+  "color": "gold",
+  "count": 1,
+  "cm3": 0.18,
+  "size": [
+   19.6,
+   9.3,
+   4.9
+  ]
+ },
+ "nose": {
+  "color": "red",
+  "count": 1,
+  "cm3": 0.01,
+  "size": [
+   3.9,
+   3.9,
+   1.6
+  ]
+ },
+ "knob": {
+  "color": "gold",
+  "count": 1,
+  "cm3": 0.21,
+  "size": [
+   9.5,
+   10.4,
+   4.2
+  ]
+ },
+ "plug": {
+  "color": "gold",
+  "count": 6,
+  "cm3": 0.39,
+  "size": [
+   8.8,
+   8.8,
+   9.4
+  ]
+ },
+ "cap": {
+  "color": "gold",
+  "count": 1,
+  "cm3": 0.54,
+  "size": [
+   12.0,
+   12.0,
+   6.6
+  ]
+ },
+ "gift1": {
+  "color": "mixed",
+  "count": 2,
+  "cm3": 0.82,
+  "size": [
+   10.8,
+   10.8,
+   10.5
+  ]
+ },
+ "gift2": {
+  "color": "mixed",
+  "count": 2,
+  "cm3": 0.73,
+  "size": [
+   9.3,
+   9.3,
+   12.4
+  ]
+ },
+ "gift3": {
+  "color": "mixed",
+  "count": 2,
+  "cm3": 0.63,
+  "size": [
+   11.8,
+   9.3,
+   9.1
+  ]
+ },
+ "window1": {
+  "color": "white/black",
+  "count": 1,
+  "cm3": 1.27,
+  "size": [
+   46.0,
+   28.4,
+   1.6
+  ]
+ },
+ "window2": {
+  "color": "white/black",
+  "count": 1,
+  "cm3": 1.29,
+  "size": [
+   46.0,
+   28.4,
+   1.6
+  ]
+ },
+ "window3": {
+  "color": "white/black",
+  "count": 1,
+  "cm3": 1.21,
+  "size": [
+   46.0,
+   28.4,
+   1.6
+  ]
+ },
+ "window4": {
+  "color": "white/black",
+  "count": 1,
+  "cm3": 1.11,
+  "size": [
+   46.0,
+   28.4,
+   1.6
+  ]
+ },
+ "window5": {
+  "color": "white/black",
+  "count": 1,
+  "cm3": 1.33,
+  "size": [
+   46.0,
+   28.4,
+   1.6
+  ]
+ },
+ "window6": {
+  "color": "white/black",
+  "count": 1,
+  "cm3": 1.31,
+  "size": [
+   46.0,
+   28.4,
+   1.6
+  ]
+ },
+ "plate1": {
+  "color": "red/gold",
+  "count": 1,
+  "cm3": 0.6,
+  "size": [
+   51.0,
+   10.6,
+   1.6
+  ]
+ },
+ "plate2": {
+  "color": "red/gold",
+  "count": 1,
+  "cm3": 0.6,
+  "size": [
+   51.0,
+   10.6,
+   1.6
+  ]
+ },
+ "plate3": {
+  "color": "red/gold",
+  "count": 1,
+  "cm3": 0.61,
+  "size": [
+   51.0,
+   10.6,
+   1.6
+  ]
+ },
+ "keys": {
+  "color": "red/gold",
+  "count": 1,
+  "cm3": 0.83,
+  "size": [
+   51.0,
+   10.6,
+   6.7
+  ]
+ },
+ "power": {
+  "color": "red/gold",
+  "count": 1,
+  "cm3": 0.84,
+  "size": [
+   51.0,
+   10.6,
+   5.6
+  ]
+ },
+ "usb": {
+  "color": "red/gold",
+  "count": 1,
+  "cm3": 0.89,
+  "size": [
+   51.0,
+   12.4,
+   5.6
+  ]
+ },
+ "tag": {
+  "color": "white/black",
+  "count": 1,
+  "cm3": 3.5,
+  "size": [
+   42.6,
+   55.6,
+   1.6
+  ]
+ },
+ "star": {
+  "color": "star",
+  "count": 2,
+  "cm3": 3.3,
+  "size": [
+   41.1,
+   40.0,
+   15.2
+  ]
+ },
+ "starpin": {
+  "color": "star",
+  "count": 4,
+  "cm3": 0.05,
+  "size": [
+   12.0,
+   4.0,
+   2.1
+  ]
+ }
+}

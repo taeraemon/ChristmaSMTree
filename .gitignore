@@ -3,7 +3,7 @@ __pycache__/
 *.pyc
 
 # Sound continuation data stays local
-assets/sound/*.dat
+06_References/sound/*.dat
 
 # Editor
 .vscode/
@@ -28,5 +28,8 @@ _autosave-*
 *.fdb_latexmk
 *.xdv
 
-# Bambu Studio plates: made by tools/plates.py
+# Document fonts (Aptos, NanumSquare, Jost): local only
+01_Documents/fonts/
+
+# Bambu Studio plates: made by 02_Hardware/Mechanical/scripts/plates.py
 *.3mf
